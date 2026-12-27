@@ -28,17 +28,17 @@ Right now your account shows `🔒` (protected posts). Founders cannot see your 
 
 *(Do **not** buy X Premium right now — keep \$0 upfront spend.)*
 
-## 5. First Pinned Post (Upload `docs/assets/demo_launch_16x9.mp4` Natively)
+## 5. First Pinned Post (Upload `docs/assets/demo_launch_16x9.mp4` Natively — 269 chars)
 ```
 Launching a dev tool, SaaS, or CLI?
 
-I render code-first launch videos with kinetic type, terminal/code-diff reveals, live charts & beat-synced audio — delivered in 16:9 + 9:16 within 48h.
+I build code-first launch videos with kinetic type, terminal/code diffs, live charts & beat-synced audio — 16:9 + 9:16 in 48h.
 
-Founding rate: $25 (15–20s).
+Founding rate: $25.
 
 Drop your repo or site below — I'll render a free 8s preview of YOUR product first.
 ```
-Click `•••` on the post → **Pin to your profile**.
+Reply underneath with your portfolio link (`https://ikarusops.github.io/ContentCreation/`) for better reach and to stay under 280 chars. Then click `•••` on the main post → **Pin to your profile**.
 
 ## 6. Warm Up Your Feed (Day 1)
 Follow 15–20 real developer/launch accounts so `0 Following` looks active and your feed surfaces daily outreach targets:
