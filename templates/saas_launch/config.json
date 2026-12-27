@@ -1,40 +1,30 @@
 {
-  "brand": "PulseDB",
-  "badge": "v2.4 RELEASE",
-  "headline": "Sub-millisecond SQLite\nreplicated globally.",
-  "subline": "Zero-config edge sync, instant WAL diffing, and built-in observability for fast dev teams.",
-  "accent": "#38BDF8",
-  "accent2": "#A78BFA",
-  "bg": "#07090F",
+  "brand_white": "IKARUS",
+  "brand_red": "MOTION",
+  "brand": "IKARUS MOTION",
+  "tagline": "Code-first launch videos for dev tools & SaaS",
+  "accent": "#FF2338",
+  "accent_soft": "#FF5768",
+  "bg": "#060607",
   "aspect": "16:9",
-  "duration": 16,
+  "duration": 24,
   "fps": 30,
-  "terminal_title": "pulse-cli — zsh",
-  "terminal_cmd": "npx pulsedb deploy --region global",
-  "terminal_lines": [
-    ["✓", "Schema migrated in 14 ms (3 tables)", "#34D399"],
-    ["✓", "Edge replicas live: SIN · FRA · IAD", "#34D399"],
-    ["⚡", "p99 read latency: 0.8 ms  (11.4× faster)", "#38BDF8"]
+  "wipe_title": "Transform",
+  "wipe_sub": "Flat screen capture vs. studio motion. One render.",
+  "wipe_off": "Off",
+  "wipe_on": "Studio on",
+  "ui_title": "Code-first",
+  "ui_sub": "Edit one JSON config. Re-render every frame cleanly.",
+  "terminal_cmd": "ikarus render launch.json --4k",
+  "bento_title": "And there's more",
+  "checklist": [
+    "48-hour turnaround",
+    "Free 8s custom preview",
+    "Zero copyright claims",
+    "Founding rate: $25"
   ],
-  "diff_file": "pulsedb.config.ts",
-  "diff_before": [
-    "replicas: ['us-east-1'],",
-    "syncIntervalMs: 500,"
-  ],
-  "diff_after": [
-    "replicas: 'global-auto',",
-    "syncIntervalMs: 0, // instant WAL"
-  ],
-  "metrics": [
-    {"label": "P99 LATENCY", "prefix": "", "value": 0.8, "decimals": 1, "suffix": " ms", "delta": "11.4× faster"},
-    {"label": "THROUGHPUT", "prefix": "", "value": 148, "decimals": 0, "suffix": "k/s", "delta": "+312% YoY"},
-    {"label": "COLD START", "prefix": "", "value": 4.2, "decimals": 1, "suffix": " ms", "delta": "Zero pooler"}
-  ],
-  "chart_title": "GLOBAL THROUGHPUT (k req/sec)",
-  "chart_y_label": "148k/s",
-  "chart_values": [28, 36, 49, 64, 88, 112, 134, 148],
-  "cta_text": "Deploy Free in 30s",
-  "cta_url": "pulsedb.dev",
-  "cta_note": "MIT Open Source · Node, Go & Python",
+  "cta_domain": "ikarusops.github.io",
+  "cta_path": "/ContentCreation",
+  "cta_note": "Code-First Launch & 3D Videos · Free 8s Preview",
   "watermark": ""
 }

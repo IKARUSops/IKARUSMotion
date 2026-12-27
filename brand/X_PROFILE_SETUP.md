@@ -15,8 +15,8 @@ Right now your account shows `🔒` (protected posts). Founders cannot see your 
 - **Username (`@handle`):** Settings → Your account → Account information → Username  
   Try in order: `@IKARUSmotion` · `@ikarusops` · `@sharif_motion`
 - **Display Name:** `Sharif · IKARUS Motion` (or `IKARUS Motion`)
-- **Avatar:** Upload `brand/x_avatar_800x800.png`
-- **Header Banner:** Upload `brand/x_banner_1500x500.png` (bottom-left kept clear for your circular avatar crop)
+- **Avatar:** Upload refreshed `brand/x_avatar_800x800.png` (White + Signal Vermilion `#FF2338`)
+- **Header Banner:** Upload refreshed `brand/x_banner_1500x500.png` (Obsidian + White + `#FF2338`, bottom-left kept clear for your circular avatar crop)
 
 ## 4. Copy-Paste Profile Text
 - **Bio (136 chars):**

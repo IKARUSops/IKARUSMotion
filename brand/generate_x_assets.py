@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate crisp X (Twitter) avatar (800x800) and banner (1500x500) matching IKARUS Motion."""
+"""Generate White + Obsidian + Signal Vermilion (#FF2338) X avatar (800x800) and banner (1500x500)."""
 import pathlib
 from playwright.sync_api import sync_playwright
 
@@ -8,30 +8,28 @@ OUT = pathlib.Path(__file__).resolve().parent
 AVATAR_HTML = """<!doctype html>
 <html><head><meta charset="utf-8"><style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 800px; height: 800px; overflow: hidden; background: #07090F; }
+  html, body { width: 800px; height: 800px; overflow: hidden; background: #FFFFFF; }
   .canvas {
     position: relative; width: 800px; height: 800px;
     display: flex; align-items: center; justify-content: center;
     background:
-      radial-gradient(460px circle at 28% 24%, rgba(56,189,248,0.28), transparent 68%),
-      radial-gradient(460px circle at 76% 78%, rgba(167,139,250,0.26), transparent 68%),
-      #07090F;
+      radial-gradient(460px circle at 50% 50%, rgba(255,35,56,0.10), transparent 70%),
+      #FFFFFF;
   }
   .grid {
     position: absolute; inset: 0;
-    background-image: radial-gradient(rgba(148,163,184,0.22) 1.6px, transparent 1.6px);
-    background-size: 40px 40px;
+    background-image: radial-gradient(rgba(10,10,12,0.09) 1.6px, transparent 1.6px);
+    background-size: 38px 38px;
     mask-image: radial-gradient(circle at 50% 50%, #000 38%, transparent 82%);
     -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 38%, transparent 82%);
   }
   .badge {
-    position: relative; width: 430px; height: 430px; border-radius: 108px;
-    background: linear-gradient(135deg, #38BDF8 0%, #60A5FA 48%, #A78BFA 100%);
+    position: relative; width: 428px; height: 428px; border-radius: 108px;
+    background: linear-gradient(140deg, #FF2338 0%, #E0162B 60%, #C81028 100%);
     box-shadow:
-      0 0 110px rgba(56,189,248,0.42),
-      0 0 170px rgba(167,139,250,0.25),
-      inset 0 4px 10px rgba(255,255,255,0.42),
-      0 32px 70px rgba(0,0,0,0.65);
+      0 34px 72px rgba(255,35,56,0.34),
+      0 18px 36px rgba(10,10,12,0.16),
+      inset 0 4px 10px rgba(255,255,255,0.28);
     display: flex; align-items: center; justify-content: center;
   }
 </style></head>
@@ -41,8 +39,8 @@ AVATAR_HTML = """<!doctype html>
     <div class="badge">
       <svg width="248" height="248" viewBox="0 0 48 48" fill="none">
         <path d="M24 4.5L41.5 14.5V33.5L24 43.5L6.5 33.5V14.5L24 4.5Z"
-              stroke="#07090F" stroke-width="3.8" stroke-linejoin="round"/>
-        <path d="M24 14L33 19.2V28.8L24 34L15 28.8V19.2L24 14Z" fill="#07090F"/>
+              stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M24 14L33 19.2V28.8L24 34L15 28.8V19.2L24 14Z" fill="#0A0A0C"/>
       </svg>
     </div>
   </div>
@@ -52,86 +50,79 @@ BANNER_HTML = """<!doctype html>
 <html><head><meta charset="utf-8"><style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
-    width: 1500px; height: 500px; overflow: hidden; background: #07090F;
+    width: 1500px; height: 500px; overflow: hidden; background: #060607;
     font-family: 'Liberation Sans', 'DejaVu Sans', sans-serif;
-    color: #F8FAFC; -webkit-font-smoothing: antialiased;
+    color: #FFFFFF; -webkit-font-smoothing: antialiased;
   }
   .mono { font-family: 'Liberation Mono', 'DejaVu Sans Mono', monospace; }
   .canvas {
     position: relative; width: 1500px; height: 500px;
     background:
-      radial-gradient(640px circle at 22% 18%, rgba(56,189,248,0.18), transparent 68%),
-      radial-gradient(620px circle at 84% 82%, rgba(167,139,250,0.18), transparent 66%),
-      #07090F;
+      radial-gradient(640px circle at 76% 32%, rgba(255,35,56,0.22), transparent 64%),
+      radial-gradient(480px circle at 46% 88%, rgba(255,35,56,0.10), transparent 62%),
+      #060607;
   }
   .grid {
     position: absolute; inset: 0;
-    background-image: radial-gradient(rgba(148,163,184,0.18) 1.4px, transparent 1.4px);
+    background-image: radial-gradient(rgba(255,255,255,0.09) 1.3px, transparent 1.3px);
     background-size: 36px 36px;
-    mask-image: radial-gradient(ellipse 84% 82% at 62% 48%, #000 32%, transparent 100%);
-    -webkit-mask-image: radial-gradient(ellipse 84% 82% at 62% 48%, #000 32%, transparent 100%);
+    mask-image: radial-gradient(ellipse 84% 84% at 62% 48%, #000 32%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 84% 84% at 62% 48%, #000 32%, transparent 100%);
   }
   .accent-line {
-    position: absolute; top: 0; left: 0; right: 0; height: 4px;
-    background: linear-gradient(90deg, #38BDF8, #A78BFA, transparent 88%);
+    position: absolute; top: 0; left: 0; right: 0; height: 5px;
+    background: linear-gradient(90deg, #FF2338 0%, #C81028 45%, transparent 88%);
   }
-  .vignette {
-    position: absolute; inset: 0;
-    background: radial-gradient(ellipse 95% 95% at 55% 50%, transparent 55%, rgba(0,0,0,0.48) 100%);
-  }
-  /* Subtle decorative terminal card peeking top-right */
-  .decor {
-    position: absolute; right: 56px; top: 52px; width: 290px; padding: 16px 18px;
-    border-radius: 14px; background: rgba(14,19,32,0.72);
-    border: 1px solid rgba(148,163,184,0.20);
-    box-shadow: 0 24px 60px rgba(0,0,0,0.55);
-    opacity: 0.72;
-  }
-  .dots { display: flex; gap: 6px; margin-bottom: 12px; }
-  .dots span { width: 9px; height: 9px; border-radius: 50%; }
-  .code { font-size: 13px; line-height: 1.75; color: #94A3B8; }
-  .code b { color: #38BDF8; font-weight: 700; }
-  .code em { color: #34D399; font-style: normal; }
-  /* Bottom-left (x < 360, y > 260) intentionally empty for X avatar crop */
+  /* Bottom-left (x < 360, y > 260) intentionally clear for X avatar crop */
   .content {
-    position: absolute; left: 380px; top: 0; bottom: 0; right: 340px;
+    position: absolute; left: 380px; top: 0; bottom: 0; right: 350px;
     display: flex; flex-direction: column; justify-content: center;
   }
   .eyebrow {
     display: inline-flex; width: fit-content; align-items: center; gap: 9px;
-    font-size: 13px; font-weight: 700; letter-spacing: 0.14em; color: #38BDF8;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.14em; color: #FF5768;
     padding: 7px 14px; border-radius: 999px; margin-bottom: 20px;
-    background: rgba(15,23,42,0.85);
-    border: 1px solid rgba(56,189,248,0.36);
+    background: rgba(255,35,56,0.12); border: 1px solid rgba(255,35,56,0.40);
   }
-  .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: #34D399; box-shadow: 0 0 10px #34D399; }
+  .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: #FF2338; box-shadow: 0 0 10px #FF2338; }
   h1 {
-    font-size: 74px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.02;
-    background: linear-gradient(180deg, #FFFFFF 22%, #CBD5E1 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    margin-bottom: 16px;
+    font-size: 76px; font-weight: 800; letter-spacing: -0.045em; line-height: 1.0;
+    margin-bottom: 16px; display: flex; align-items: baseline; gap: 18px;
   }
-  .sub { font-size: 24px; color: #94A3B8; line-height: 1.38; margin-bottom: 30px; max-width: 720px; }
+  h1 .w { color: #FFFFFF; }
+  h1 .r { color: #FF2338; text-shadow: 0 0 42px rgba(255,35,56,0.45); }
+  .sub { font-size: 24px; color: #B4B4BC; line-height: 1.38; margin-bottom: 30px; max-width: 720px; }
   .pills { display: flex; gap: 12px; flex-wrap: nowrap; }
   .pill {
-    font-size: 14px; font-weight: 700; color: #E2E8F0;
+    font-size: 14px; font-weight: 700; color: #F4F4F5;
     padding: 10px 18px; border-radius: 10px; white-space: nowrap;
-    background: rgba(15,23,42,0.84); border: 1px solid rgba(148,163,184,0.24);
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16);
   }
   .pill.hi {
-    color: #07090F; background: linear-gradient(135deg, #38BDF8, #BAE6FD);
-    border-color: transparent; box-shadow: 0 0 28px rgba(56,189,248,0.35);
+    color: #FFFFFF; background: #FF2338;
+    border-color: transparent; box-shadow: 0 0 30px rgba(255,35,56,0.48);
   }
+  .decor {
+    position: absolute; right: 54px; top: 96px; width: 280px; padding: 20px;
+    border-radius: 16px; background: #101013;
+    border: 1px solid rgba(255,35,56,0.34);
+    box-shadow: 0 28px 70px rgba(0,0,0,0.68), 0 0 42px rgba(255,35,56,0.12);
+  }
+  .decor-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .decor-tag { font-size: 11px; font-weight: 700; color: #FFFFFF; background: #FF2338; padding: 3px 9px; border-radius: 6px; letter-spacing: 0.08em; }
+  .chk { font-size: 14px; color: #E4E4E7; line-height: 2.05; display: flex; align-items: center; gap: 10px; }
+  .chk b { color: #FF2338; font-weight: 800; }
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: 34px; margin-top: 14px; }
+  .bars span { flex: 1; border-radius: 4px; background: linear-gradient(180deg, #FFFFFF, #FF2338); }
 </style></head>
 <body>
   <div class="canvas">
     <div class="accent-line"></div>
     <div class="grid"></div>
-    <div class="vignette"></div>
 
     <div class="content">
-      <div class="eyebrow mono"><i></i> DETERMINISTIC CODE2VIDEO STUDIO</div>
-      <h1>IKARUS Motion</h1>
+      <div class="eyebrow mono"><i></i> CODE-FIRST LAUNCH STUDIO</div>
+      <h1><span class="w">IKARUS</span><span class="r">MOTION</span></h1>
       <div class="sub">Code-First Launch Videos for Dev Tools, SaaS &amp; 3D Products</div>
       <div class="pills mono">
         <span class="pill hi">Free 8s Custom Preview</span>
@@ -141,16 +132,22 @@ BANNER_HTML = """<!doctype html>
     </div>
 
     <div class="decor mono">
-      <div class="dots">
-        <span style="background:#FF5F57"></span>
-        <span style="background:#FEBC2E"></span>
-        <span style="background:#28C840"></span>
+      <div class="decor-top">
+        <span style="font-size:12px;color:#9A9AA2">launch.json</span>
+        <span class="decor-tag">4K · 60</span>
       </div>
-      <div class="code">
-        <div><b>$</b> render launch.json</div>
-        <div><em>✓</em> 16:9 &amp; 9:16 synced</div>
-        <div><em>✓</em> audio mastered</div>
-        <div><em>⚡</em> ready in 48h</div>
+      <div class="chk"><b>✓</b> Split-wipe showcase</div>
+      <div class="chk"><b>✓</b> Live UI + zoom</div>
+      <div class="chk"><b>✓</b> 120 BPM synced audio</div>
+      <div class="chk"><b>✓</b> Ready in 48 hours</div>
+      <div class="bars">
+        <span style="height:35%"></span>
+        <span style="height:75%"></span>
+        <span style="height:55%"></span>
+        <span style="height:100%"></span>
+        <span style="height:68%"></span>
+        <span style="height:88%"></span>
+        <span style="height:45%"></span>
       </div>
     </div>
   </div>

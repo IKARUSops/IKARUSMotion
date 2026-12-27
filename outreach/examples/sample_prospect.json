@@ -1,38 +1,30 @@
 {
-  "brand": "ShipFast CLI",
-  "badge": "v1.2 LAUNCH",
-  "headline": "Zero-downtime deploys\nin one terminal line.",
-  "subline": "Automated rollbacks, instant SSL, and live logs from your laptop.",
-  "accent": "#22C55E",
-  "accent2": "#38BDF8",
-  "bg": "#060B09",
+  "brand_white": "SHIPFAST",
+  "brand_red": "2.0",
+  "brand": "SHIPFAST CLI",
+  "tagline": "Zero-downtime deploys in one command",
+  "accent": "#FF2338",
+  "accent_soft": "#FF5768",
+  "bg": "#060607",
   "aspect": "16:9",
   "duration": 8,
   "fps": 30,
-  "terminal_title": "shipfast — bash",
-  "terminal_cmd": "shipfast push --prod",
-  "terminal_lines": [
-    ["✓", "Container built in 2.1s", "#34D399"],
-    ["✓", "Health check passed (200 OK)", "#34D399"],
-    ["⚡", "Live at https://app.shipfast.dev", "#38BDF8"]
+  "wipe_title": "Upgrade",
+  "wipe_sub": "Manual rollbacks vs. instant zero-downtime.",
+  "wipe_off": "Before",
+  "wipe_on": "ShipFast on",
+  "ui_title": "One command",
+  "ui_sub": "Push straight from your terminal.",
+  "terminal_cmd": "shipfast deploy --prod",
+  "bento_title": "And there's more",
+  "checklist": [
+    "2.1s container builds",
+    "Automatic SSL & health",
+    "Instant rollback",
+    "Zero YAML sprawl"
   ],
-  "diff_file": "shipfast.yaml",
-  "diff_before": [
-    "strategy: recreate"
-  ],
-  "diff_after": [
-    "strategy: zero-downtime"
-  ],
-  "metrics": [
-    {"label": "DEPLOY TIME", "prefix": "", "value": 2.1, "decimals": 1, "suffix": "s", "delta": "9× faster"},
-    {"label": "UPTIME", "prefix": "", "value": 99.99, "decimals": 2, "suffix": "%", "delta": "Zero drops"},
-    {"label": "CONFIG LINES", "prefix": "", "value": 6, "decimals": 0, "suffix": "", "delta": "No YAML hell"}
-  ],
-  "chart_title": "DEPLOY SPEED (deploys/day)",
-  "chart_y_label": "42/day",
-  "chart_values": [4, 7, 11, 16, 23, 30, 37, 42],
-  "cta_text": "Try ShipFast Free",
-  "cta_url": "shipfast.dev",
-  "cta_note": "Free teaser preview · Full 20s 16:9 + 9:16 cut in 48h",
+  "cta_domain": "shipfast.dev",
+  "cta_path": "/cli",
+  "cta_note": "Free 8s preview · Full unwatermarked cut $25",
   "watermark": "PREVIEW · FULL CUT $25"
 }
