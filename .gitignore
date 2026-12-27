@@ -1,0 +1,16 @@
+# Build & scratch outputs
+build/
+out/
+target/
+__pycache__/
+*.py[cod]
+*.wav
+.DS_Store
+*.log
+nanolize-runs/
+
+# Keep published portfolio assets tracked
+!docs/assets/
+!docs/assets/*.mp4
+!docs/assets/*.jpg
+!docs/assets/*.png

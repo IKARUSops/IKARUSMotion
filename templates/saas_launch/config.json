@@ -1,0 +1,40 @@
+{
+  "brand": "PulseDB",
+  "badge": "v2.4 RELEASE",
+  "headline": "Sub-millisecond SQLite\nreplicated globally.",
+  "subline": "Zero-config edge sync, instant WAL diffing, and built-in observability for fast dev teams.",
+  "accent": "#38BDF8",
+  "accent2": "#A78BFA",
+  "bg": "#07090F",
+  "aspect": "16:9",
+  "duration": 16,
+  "fps": 30,
+  "terminal_title": "pulse-cli — zsh",
+  "terminal_cmd": "npx pulsedb deploy --region global",
+  "terminal_lines": [
+    ["✓", "Schema migrated in 14 ms (3 tables)", "#34D399"],
+    ["✓", "Edge replicas live: SIN · FRA · IAD", "#34D399"],
+    ["⚡", "p99 read latency: 0.8 ms  (11.4× faster)", "#38BDF8"]
+  ],
+  "diff_file": "pulsedb.config.ts",
+  "diff_before": [
+    "replicas: ['us-east-1'],",
+    "syncIntervalMs: 500,"
+  ],
+  "diff_after": [
+    "replicas: 'global-auto',",
+    "syncIntervalMs: 0, // instant WAL"
+  ],
+  "metrics": [
+    {"label": "P99 LATENCY", "prefix": "", "value": 0.8, "decimals": 1, "suffix": " ms", "delta": "11.4× faster"},
+    {"label": "THROUGHPUT", "prefix": "", "value": 148, "decimals": 0, "suffix": "k/s", "delta": "+312% YoY"},
+    {"label": "COLD START", "prefix": "", "value": 4.2, "decimals": 1, "suffix": " ms", "delta": "Zero pooler"}
+  ],
+  "chart_title": "GLOBAL THROUGHPUT (k req/sec)",
+  "chart_y_label": "148k/s",
+  "chart_values": [28, 36, 49, 64, 88, 112, 134, 148],
+  "cta_text": "Deploy Free in 30s",
+  "cta_url": "pulsedb.dev",
+  "cta_note": "MIT Open Source · Node, Go & Python",
+  "watermark": ""
+}

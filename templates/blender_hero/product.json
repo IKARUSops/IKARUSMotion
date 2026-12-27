@@ -1,0 +1,12 @@
+{
+  "brand": "IKARUS",
+  "tagline": "CODE-FIRST 3D STUDIO",
+  "accent_hex": "#38BDF8",
+  "bg_hex": "#06080E",
+  "model_path": "",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "duration": 12,
+  "samples": 48
+}
