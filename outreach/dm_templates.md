@@ -1,50 +1,42 @@
-# Outreach DM & Email Templates (Attach the Free 8s Preview!)
+# Outreach DM and Email Templates
 
-Always generate the prospect's custom 8-second preview first:
+Attach the prospect's custom 8s preview every time:
 ```bash
 bash outreach/make_preview.sh outreach/PROSPECT.json out/PROSPECT.mp4
 ```
 
----
+## 1. Global SaaS or Indie Founder (X Reply, DM, or Email)
 
-## 1. Global SaaS / Indie Founder (X DM or Email)
+**Subject (if email):** Quick 8s preview for {{PRODUCT}}
 
-**Subject (if email):** Made a quick 8s launch teaser for {{PRODUCT}}
-
-> Hey {{NAME}} — saw you're launching **{{PRODUCT}}** soon, really clean idea.
+> Hey {{NAME}}, saw {{PRODUCT}} launching soon.
 >
-> I make code-first launch videos for dev tools & SaaS, so I plugged {{PRODUCT}} into my engine and rendered a quick **8-second preview** for you (attached).
+> I make launch videos using real product screens and synced sound. I put together an 8-second preview with {{PRODUCT}} (attached).
 >
-> If you like the style, I can finish the full **20s cut (16:9 + 9:16 + beat-synced sound)** in 48 hours for **\$25** (or full 40s walkthrough for \$50). Zero obligation if it's not a fit — keep me in mind for launch day!
+> If you want the full 20s cut in 16:9 and 9:16 with audio, I deliver in 48 hours for $25 (or $50 for a full 40s walkthrough). No pressure if you already have video sorted.
 >
-> Portfolio: https://ikarusops.github.io/ContentCreation/
+> Work: https://ikarusops.github.io/ContentCreation/
 
----
+## 2. Open-Source or CLI Maintainer
 
-## 2. Open-Source / GitHub Maintainer (Email or X Reply/DM)
-
-> Hey {{NAME}} — just came across **{{REPO}}**, love how clean the CLI workflow is.
+> Hey {{NAME}}, came across {{REPO}} today and liked the CLI flow.
 >
-> I rendered a quick **8-second animated terminal teaser** using your real command (`{{COMMAND}}`) — attached here.
+> Attached is an 8-second teaser cut using your actual command (`{{COMMAND}}`).
 >
-> Happy to deliver the full unwatermarked **16:9 + 9:16 MP4** with custom audio in 48h for **\$25** (great for your README hero or release tweet on X/HN). Let me know if you want the full cut!
+> If it is useful for your README or launch tweet, I can send the unwatermarked 16:9 and 9:16 MP4s with custom audio within 48 hours for $25.
 
----
+## 3. Local Bangladesh Startup or Brand (Facebook, LinkedIn, or Email)
 
-## 3. Local Bangladesh Startup / E-Commerce Brand (Facebook / LinkedIn / Email)
-
-> Assalamu Alaikum {{NAME}}, saw **{{BRAND}}**'s recent launch — great work!
+> Assalamu Alaikum {{NAME}}, saw {{BRAND}}'s latest launch.
 >
-> I build custom motion-graphics launch reels and **3D studio product reveal videos** (rendered locally on RTX 3060 OptiX). I put together a quick **8-second sample teaser** for {{BRAND}} (attached).
+> I produce motion launch reels and Blender 3D product videos (rendered locally on RTX 3060). Attached is a quick 8-second sample for {{BRAND}}.
 >
-> Founding rate for Bangladeshi brands:
-> - **2,500 BDT** — 15–20s launch reel (16:9 + 9:16 + synced audio, 48h delivery)
-> - **6,000 BDT** — 15s 3D studio product hero video (72h delivery)
+> Local rates:
+> - 2,500 BDT for a 15 to 20s launch reel (16:9 + 9:16, 48h delivery)
+> - 6,000 BDT for a 12 to 20s 3D studio product render (72h delivery)
 >
-> Payment via **bKash / Nagad / bank transfer**. Would you like me to finish the full unwatermarked cut?
-
----
+> Payment via bKash, Nagad, or bank transfer. Let me know if you want the full cut.
 
 ## 4. Day-3 Follow-Up (Send Once)
 
-> Quick bump on the {{PRODUCT}} teaser above — happy to tweak the colors, headline, or CLI snippet if you'd like to use it for your upcoming launch!
+> Following up once on the {{PRODUCT}} clip above. Happy to swap colors, copy, or screenshots if you want it ready for launch day.

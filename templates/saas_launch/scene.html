@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>IKARUS Motion — 5-Act Launch Template</title>
+<title>IKARUS Motion | Real-UI 5-Act Launch Template</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -14,231 +14,136 @@
   .mono { font-family: 'Liberation Mono', 'DejaVu Sans Mono', monospace; }
   #stage {
     position: relative; width: 100%; height: 100%; overflow: hidden;
-    --red: #FF2338; --red-soft: #FF5768; --bg: #060607;
+    --red: #E61E32; --red-soft: #FF4D5E; --bg: #060607;
     background: var(--bg);
   }
   #ambient {
     position: absolute; inset: 0; pointer-events: none;
     background:
-      radial-gradient(640px circle at 72% 28%, rgba(255,35,56,0.11), transparent 65%),
-      radial-gradient(520px circle at 22% 82%, rgba(255,35,56,0.06), transparent 65%);
+      radial-gradient(620px circle at 50% 42%, rgba(230,30,50,0.16), transparent 64%);
   }
   .act {
     position: absolute; inset: 0;
-    padding: 46px 64px 52px;
+    padding: 40px 60px 44px;
     display: flex; flex-direction: column;
     opacity: 0; pointer-events: none;
   }
-  .tall .act { padding: 72px 38px 56px; }
+  .tall .act { padding: 72px 34px 56px; }
 
-  /* Inline editorial header (DFLIX style: Bold White + muted gray) */
+  /* DFLIX inline editorial header */
   .ed-head {
     display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
   }
-  .ed-title { font-size: 40px; font-weight: 700; letter-spacing: -0.035em; color: #FFFFFF; line-height: 1.05; }
-  .ed-sub { font-size: 22px; font-weight: 400; letter-spacing: -0.015em; color: #9A9AA2; line-height: 1.25; }
-  .tall .ed-head { flex-direction: column; gap: 8px; margin-bottom: 28px; }
-  .tall .ed-title { font-size: 44px; }
-  .tall .ed-sub { font-size: 20px; }
+  .ed-title { font-size: 38px; font-weight: 700; letter-spacing: -0.035em; color: #FFFFFF; line-height: 1.05; }
+  .ed-sub { font-size: 21px; font-weight: 400; letter-spacing: -0.015em; color: #9A9AA3; line-height: 1.25; }
+  .tall .ed-head { flex-direction: column; gap: 6px; margin-bottom: 22px; }
+  .tall .ed-title { font-size: 40px; }
+  .tall .ed-sub { font-size: 19px; }
 
-  /* Shared dark app window frame */
-  .app-win {
+  /* Crisp media viewport frame */
+  .media-win {
     position: relative; flex: 1; min-height: 0;
-    border-radius: 18px; overflow: hidden;
-    background: #0D0D10;
-    border: 1px solid rgba(255,255,255,0.13);
-    box-shadow: 0 32px 90px rgba(0,0,0,0.78), 0 0 0 1px rgba(255,255,255,0.04) inset;
+    border-radius: 16px; overflow: hidden;
+    background: #0A0A0D;
+    border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 32px 90px rgba(0,0,0,0.82);
+  }
+  .tall .media-win {
+    flex: none;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    margin: auto 0;
   }
 
-  /* ACT 1: Giant two-tone wordmark drop */
+  /* ACT 1: Giant DFLIX title drop */
   #act1 { align-items: center; justify-content: center; text-align: center; }
   #titleRow {
     display: flex; align-items: baseline; justify-content: center; gap: 22px; flex-wrap: nowrap;
   }
-  .tall #titleRow { flex-direction: column; align-items: center; gap: 4px; }
-  #wordWhite {
-    font-size: 118px; font-weight: 700; letter-spacing: -0.055em; line-height: 0.96; color: #FFFFFF;
-  }
+  .tall #titleRow { flex-direction: column; align-items: center; gap: 6px; }
+  #wordWhite { font-size: 118px; font-weight: 700; letter-spacing: -0.055em; line-height: 0.96; color: #FFFFFF; }
   #wordRed {
     font-size: 118px; font-weight: 700; letter-spacing: -0.055em; line-height: 0.96;
-    color: var(--red); text-shadow: 0 0 64px rgba(255,35,56,0.40);
+    color: var(--red); text-shadow: 0 0 64px rgba(230,30,50,0.44);
   }
-  .tall #wordWhite, .tall #wordRed { font-size: 86px; }
-  #a1Sub {
-    margin-top: 22px; font-size: 28px; font-weight: 400; letter-spacing: -0.015em; color: #B4B4BC;
-  }
-  .tall #a1Sub { font-size: 24px; max-width: 560px; line-height: 1.35; }
-  #a1Bar {
-    margin-top: 30px; width: 92px; height: 4px; border-radius: 99px; background: var(--red);
-    box-shadow: 0 0 22px rgba(255,35,56,0.75);
-  }
+  .tall #wordWhite, .tall #wordRed { font-size: 84px; }
+  #a1Sub { margin-top: 22px; font-size: 27px; font-weight: 400; letter-spacing: -0.015em; color: #B4B4BC; }
+  .tall #a1Sub { font-size: 22px; max-width: 540px; line-height: 1.35; }
+  #a1Bar { margin-top: 28px; width: 88px; height: 4px; border-radius: 99px; background: var(--red); }
 
-  /* ACT 2: Interactive split-wipe before/after */
+  /* ACT 2: Photorealistic studio hardware split-wipe */
   #wipeStage { position: relative; width: 100%; height: 100%; }
-  .wipe-layer {
-    position: absolute; inset: 0; padding: 38px 46px;
-    display: flex; flex-direction: column; justify-content: space-between;
+  .wipe-img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   }
-  .tall .wipe-layer { padding: 34px 28px; }
-  #wipeOff {
-    background: #141417;
-    filter: saturate(0.15) brightness(0.62) contrast(0.88);
-  }
-  #wipeOn {
-    background:
-      radial-gradient(560px circle at 78% 18%, rgba(255,35,56,0.22), transparent 62%),
-      radial-gradient(480px circle at 18% 92%, rgba(255,35,56,0.12), transparent 60%),
-      #0B0B0D;
+  #wipeOffImg { filter: saturate(0.16) brightness(0.56) contrast(0.84) blur(0.6px); }
+  #wipeOnWrap {
+    position: absolute; inset: 0; overflow: hidden;
     clip-path: inset(0 0 0 100%);
   }
-  .mock-top { display: flex; align-items: center; justify-content: space-between; }
-  .mock-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; letter-spacing: -0.02em; }
-  .hex-mini { width: 24px; height: 24px; border-radius: 7px; background: var(--red); display: grid; place-items: center; }
-  .mock-pill {
-    font-size: 12px; font-weight: 700; letter-spacing: 0.08em; padding: 5px 12px;
-    border-radius: 999px; background: rgba(255,35,56,0.16); color: #FF6B79; border: 1px solid rgba(255,35,56,0.42);
-  }
-  #wipeOff .mock-pill { background: rgba(255,255,255,0.08); color: #9A9AA2; border-color: rgba(255,255,255,0.12); }
-  #wipeOff .hex-mini { background: #52525B; }
-
-  .mock-body { display: grid; grid-template-columns: 1.08fr 1fr; gap: 28px; align-items: center; flex: 1; margin: 22px 0; }
-  .tall .mock-body { grid-template-columns: 1fr; gap: 24px; }
-  .mock-copy h3 { font-size: 46px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.04; margin-bottom: 14px; }
-  .tall .mock-copy h3 { font-size: 38px; }
-  .mock-copy p { font-size: 18px; color: #B4B4BC; line-height: 1.45; margin-bottom: 20px; }
-  .mock-kpis { display: flex; gap: 14px; }
-  .mk {
-    flex: 1; padding: 14px 16px; border-radius: 12px;
-    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10);
-  }
-  .mk b { display: block; font-size: 28px; letter-spacing: -0.03em; color: #FFFFFF; }
-  .mk span { font-size: 11px; color: #9A9AA2; letter-spacing: 0.08em; font-weight: 700; }
-  #wipeOn .mk.hi { border-color: rgba(255,35,56,0.48); background: rgba(255,35,56,0.10); }
-  #wipeOn .mk.hi b { color: #FF5768; }
-
-  .mock-card {
-    border-radius: 16px; padding: 20px; background: rgba(18,18,22,0.92);
-    border: 1px solid rgba(255,255,255,0.14);
-    box-shadow: 0 24px 60px rgba(0,0,0,0.55);
-  }
-  #wipeOn .mock-card { border-color: rgba(255,35,56,0.34); box-shadow: 0 24px 70px rgba(255,35,56,0.12); }
-  .mock-foot { display: flex; align-items: center; gap: 14px; }
-  .bar-bg { flex: 1; height: 5px; border-radius: 99px; background: rgba(255,255,255,0.10); overflow: hidden; }
-  .bar-fg { height: 100%; width: 72%; background: var(--red); border-radius: 99px; }
-  #wipeOff .bar-fg { background: #6B7280; }
-
-  /* Wipe curtain & pills */
+  #wipeOnImg { filter: saturate(1.12) contrast(1.06) brightness(1.03); }
   #curtain {
-    position: absolute; top: 0; bottom: 0; width: 3px; left: 0%;
+    position: absolute; top: 0; bottom: 0; width: 3px; left: 50%;
     background: #FFFFFF;
-    box-shadow: 0 0 18px rgba(255,255,255,0.85), 0 0 36px rgba(255,35,56,0.65);
+    box-shadow: 0 0 18px rgba(255,255,255,0.85), 0 0 36px rgba(230,30,50,0.70);
     z-index: 8;
   }
   .w-pill {
-    position: absolute; top: 20px; z-index: 9;
+    position: absolute; top: 18px; z-index: 9;
     padding: 7px 16px; border-radius: 999px; font-size: 14px; font-weight: 700;
-    letter-spacing: -0.01em; box-shadow: 0 10px 26px rgba(0,0,0,0.55);
+    letter-spacing: -0.01em; box-shadow: 0 10px 26px rgba(0,0,0,0.58);
   }
-  #pillOff { background: rgba(20,20,24,0.90); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.18); }
-  #pillOn { background: var(--red); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.22); }
+  #pillOff { background: rgba(16,16,20,0.92); color: #FFFFFF; }
+  #pillOn { background: var(--red); color: #FFFFFF; }
 
-  /* ACT 3: App UI + animated cursor + camera zoom */
-  #uiViewport { position: relative; width: 100%; height: 100%; overflow: hidden; }
+  /* ACT 3: REAL website screenshot + animated cursor + camera zoom */
+  #uiViewport { position: relative; width: 100%; height: 100%; overflow: hidden; background: #070709; }
   #uiCanvas {
     position: relative; width: 100%; height: 100%;
-    display: grid; grid-template-columns: 70px 1fr;
-    transform-origin: 50% 42%;
-    background: #0C0C0F;
+    transform-origin: 24% 48%;
   }
-  .tall #uiCanvas { grid-template-columns: 1fr; grid-template-rows: 52px 1fr; }
-  .ui-side {
-    background: #09090B; border-right: 1px solid rgba(255,255,255,0.08);
-    display: flex; flex-direction: column; align-items: center; padding: 20px 0; gap: 22px;
+  .shot-img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center;
   }
-  .tall .ui-side {
-    flex-direction: row; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08);
-    padding: 0 18px; justify-content: space-between;
-  }
-  .side-ic { width: 32px; height: 32px; border-radius: 9px; background: rgba(255,255,255,0.07); display: grid; place-items: center; color: #71717A; font-size: 13px; }
-  .side-ic.act { background: rgba(255,35,56,0.18); color: var(--red); border: 1px solid rgba(255,35,56,0.45); }
-  .ui-main { padding: 24px 30px; display: flex; flex-direction: column; gap: 18px; min-height: 0; }
-  .tall .ui-main { padding: 18px 20px; gap: 16px; }
-  .ui-search-row { display: flex; align-items: center; gap: 14px; }
-  .ui-logo { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; color: #FFFFFF; white-space: nowrap; }
-  .ui-logo span { color: var(--red); }
-  .search-box {
-    flex: 1; height: 46px; border-radius: 12px; padding: 0 16px;
-    background: #141418; border: 1.5px solid rgba(255,255,255,0.16);
-    display: flex; align-items: center; gap: 10px; font-size: 16px; color: #FFFFFF;
-    position: relative;
-  }
-  .search-box.focus { border-color: var(--red); box-shadow: 0 0 0 4px rgba(255,35,56,0.16); }
-  #searchCursorBar { width: 2px; height: 20px; background: var(--red); display: inline-block; margin-left: 1px; }
-  #uiLabel { font-size: 13px; color: #9A9AA2; font-weight: 700; letter-spacing: 0.08em; }
-  #uiGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; flex: 1; min-height: 0; }
-  .tall #uiGrid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .t-card {
-    border-radius: 14px; overflow: hidden; background: #141418;
-    border: 1px solid rgba(255,255,255,0.09);
-    display: flex; flex-direction: column; min-height: 0;
-  }
-  .t-card.hero { border-color: rgba(255,35,56,0.68); box-shadow: 0 0 40px rgba(255,35,56,0.18); }
-  .t-thumb {
-    flex: 1; min-height: 0; position: relative; padding: 14px;
-    display: flex; flex-direction: column; justify-content: space-between;
-    background: linear-gradient(155deg, #1E1E24, #0F0F12);
-  }
-  .t-card.hero .t-thumb { background: linear-gradient(155deg, rgba(255,35,56,0.34), #130B0D 70%); }
-  .t-tag {
-    align-self: flex-start; font-size: 10px; font-weight: 700; letter-spacing: 0.09em;
-    padding: 3px 8px; border-radius: 5px; background: rgba(255,255,255,0.10); color: #E4E4E7;
-  }
-  .t-card.hero .t-tag { background: var(--red); color: #FFFFFF; }
-  .t-meta { padding: 12px 14px; border-top: 1px solid rgba(255,255,255,0.06); }
-  .t-meta b { display: block; font-size: 14px; color: #FFFFFF; margin-bottom: 2px; }
-  .t-meta span { font-size: 11px; color: #9A9AA2; }
-  .tall .t-meta { padding: 10px 12px; }
-  .tall .t-meta b { font-size: 13px; }
-  .tall .t-meta span { font-size: 10px; }
-  /* Animated SVG mouse cursor & click ring */
+  #uiImgFiltered { opacity: 0; }
   #cursor {
     position: absolute; width: 28px; height: 28px; z-index: 20; pointer-events: none;
     transform: translate(-4px, -4px);
-    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.8));
+    filter: drop-shadow(0 5px 12px rgba(0,0,0,0.85));
   }
   #clickRing {
-    position: absolute; width: 38px; height: 38px; border-radius: 50%;
+    position: absolute; width: 42px; height: 42px; border-radius: 50%;
     border: 2.5px solid var(--red); transform: translate(-50%, -50%) scale(0);
     opacity: 0; pointer-events: none; z-index: 19;
   }
 
-  /* ACT 4: 5-card asymmetric Bento Grid */
+  /* ACT 4: DFLIX 5-card asymmetric Bento with REAL captured site miniatures */
   #bento {
-    flex: 1; display: grid; gap: 16px;
+    flex: 1; display: grid; gap: 14px;
     grid-template-columns: 1.05fr 0.92fr 1.05fr;
-    grid-template-rows: 1.08fr 1fr;
+    grid-template-rows: 1.12fr 1fr;
     min-height: 0;
   }
   .tall #bento {
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1.05fr 0.85fr 0.9fr 1.05fr;
-    gap: 14px;
+    grid-template-rows: 1.12fr 0.84fr 0.88fr 1.02fr;
+    gap: 12px;
   }
   .b-card {
-    background: #101013; border: 1px solid rgba(255,255,255,0.11);
-    border-radius: 18px; padding: 20px 22px;
+    background: #101013; border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 16px; padding: 18px 20px;
     display: flex; flex-direction: column; overflow: hidden; position: relative;
   }
-  .b-title { font-size: 20px; font-weight: 700; letter-spacing: -0.025em; color: #FFFFFF; margin-bottom: 12px; }
-  .tall .b-title { font-size: 18px; margin-bottom: 10px; }
+  .b-title { font-size: 19px; font-weight: 700; letter-spacing: -0.025em; color: #FFFFFF; margin-bottom: 12px; }
+  .tall .b-title { font-size: 17px; margin-bottom: 10px; }
   #b1 { grid-column: 1 / 3; }
   #b2 { grid-column: 3 / 4; }
   #b3 {
     background:
-      radial-gradient(280px circle at 50% 62%, rgba(255,35,56,0.42), rgba(255,35,56,0.08) 55%, transparent 78%),
+      radial-gradient(280px circle at 50% 62%, rgba(230,30,50,0.40), rgba(230,30,50,0.08) 55%, transparent 78%),
       #101013;
-    border-color: rgba(255,35,56,0.36);
+    border-color: rgba(230,30,50,0.34);
   }
   .tall #b1 { grid-column: 1 / 3; }
   .tall #b2 { grid-column: 1 / 3; }
@@ -246,95 +151,88 @@
   .tall #b4 { grid-column: 2 / 3; }
   .tall #b5 { grid-column: 1 / 3; }
 
-  .frames-row { display: flex; gap: 14px; flex: 1; align-items: stretch; }
-  .mini-frame {
-    border-radius: 12px; background: linear-gradient(155deg, #1E1E24, #0C0C0F);
-    border: 1px solid rgba(255,255,255,0.13); position: relative;
-    padding: 12px; display: flex; flex-direction: column; justify-content: flex-end;
+  .frames-row { display: grid; grid-template-columns: 1.25fr 1.15fr 1fr; gap: 12px; flex: 1; min-height: 0; }
+  .mini-shot {
+    position: relative; border-radius: 10px; overflow: hidden;
+    background: #070709; border: 1px solid rgba(255,255,255,0.12);
+    min-height: 0;
   }
-  .mini-frame.wide { flex: 1.5; }
-  .mini-frame.tallf { flex: 0.72; background: linear-gradient(155deg, rgba(255,35,56,0.30), #0D0D10); border-color: rgba(255,35,56,0.45); }
-  .mini-frame .nf-label { font-size: 12px; font-weight: 700; color: #FFFFFF; }
-  .mini-frame .nf-sub { font-size: 10px; color: #9A9AA2; }
-  .new-badge {
-    position: absolute; top: 10px; left: 10px;
-    font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
-    padding: 3px 8px; border-radius: 6px; background: var(--red); color: #FFFFFF;
-    box-shadow: 0 0 18px rgba(255,35,56,0.55);
+  .mini-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .mini-cap {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 18px 10px 8px;
+    background: linear-gradient(180deg, transparent, rgba(6,6,7,0.92));
+    font-size: 11px; font-weight: 700; color: #FFFFFF;
   }
+
   .b2-input {
-    border-radius: 10px; padding: 11px 14px; background: #18181D;
+    border-radius: 8px; padding: 11px 14px; background: #18181D;
     border: 1.5px solid rgba(255,255,255,0.16); font-size: 14px; color: #FFFFFF; margin-bottom: 12px;
   }
   .b2-swatch {
-    display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px;
-    background: rgba(255,35,56,0.11); border: 1px solid rgba(255,35,56,0.38);
+    display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 10px;
+    background: rgba(230,30,50,0.11); border: 1px solid rgba(230,30,50,0.36);
   }
-  .sw-box { width: 38px; height: 38px; border-radius: 9px; background: var(--red); box-shadow: 0 0 22px rgba(255,35,56,0.6); }
+  .sw-box { width: 36px; height: 36px; border-radius: 8px; background: var(--red); flex-shrink: 0; }
 
-  /* Card 3 sound rings + bars */
   .snd-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
-  .snd-bars { display: flex; align-items: flex-end; gap: 8px; height: 74px; z-index: 2; }
-  .snd-bar { width: 10px; border-radius: 99px; background: linear-gradient(180deg, #FFFFFF, var(--red)); }
+  .snd-bars { display: flex; align-items: flex-end; gap: 8px; height: 72px; z-index: 2; }
+  .snd-bar { width: 10px; border-radius: 4px; background: linear-gradient(180deg, #FFFFFF, var(--red)); }
   .snd-ring {
     position: absolute; top: 50%; left: 50%; margin-top: -55px; margin-left: -55px;
-    border-radius: 50%; border: 2px solid rgba(255,255,255,0.45);
-    width: 110px; height: 110px;
+    border-radius: 50%; border: 2px solid rgba(255,255,255,0.42); width: 110px; height: 110px;
   }
 
-  /* Card 4 resolution toggle */
-  .up-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+  .up-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
   .up-pills {
-    position: relative; display: inline-flex; padding: 6px; border-radius: 999px;
+    position: relative; display: inline-flex; padding: 5px; border-radius: 999px;
     background: #1A1A20; border: 1px solid rgba(255,255,255,0.12);
   }
   .up-opt {
-    position: relative; z-index: 2; width: 82px; text-align: center; padding: 10px 0;
-    font-size: 16px; font-weight: 700; border-radius: 999px; color: #9A9AA2;
+    position: relative; z-index: 2; width: 84px; text-align: center; padding: 10px 0;
+    font-size: 15px; font-weight: 700; border-radius: 999px; color: #9A9AA3;
   }
   #upThumb {
-    position: absolute; top: 6px; bottom: 6px; left: 6px; width: 82px; border-radius: 999px;
-    background: var(--red); box-shadow: 0 0 24px rgba(255,35,56,0.55); z-index: 1;
+    position: absolute; top: 5px; bottom: 5px; left: 5px; width: 84px; border-radius: 999px;
+    background: var(--red); box-shadow: 0 0 22px rgba(230,30,50,0.55); z-index: 1;
   }
-  .up-sub { font-size: 12px; color: #9A9AA2; letter-spacing: 0.08em; }
+  .up-sub { font-size: 11px; color: #9A9AA3; letter-spacing: 0.08em; }
 
-  /* Card 5 checklist */
   .chk-list { display: flex; flex-direction: column; gap: 12px; justify-content: center; flex: 1; }
   .tall .chk-list { gap: 10px; }
-  .chk-row { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 500; color: #F4F4F5; }
+  .chk-row { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 500; color: #F4F4F5; }
   .tall .chk-row { font-size: 15px; }
   .chk-ic {
-    width: 24px; height: 24px; border-radius: 7px; background: rgba(255,35,56,0.18);
-    border: 1px solid rgba(255,35,56,0.55); color: var(--red);
-    display: grid; place-items: center; font-weight: 700; font-size: 14px; flex-shrink: 0;
+    width: 22px; height: 22px; border-radius: 6px; background: rgba(230,30,50,0.18);
+    border: 1px solid rgba(230,30,50,0.55); color: var(--red);
+    display: grid; place-items: center; font-weight: 700; font-size: 13px; flex-shrink: 0;
   }
 
-  /* ACT 5: End Card (FLIX.LIVE / url/path style) */
+  /* ACT 5: End Card */
   #act5 { align-items: center; justify-content: center; text-align: center; }
-  #a5Brand { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+  #a5Brand { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
   #a5Hex {
-    width: 48px; height: 48px; border-radius: 13px; background: var(--red);
-    display: grid; place-items: center; box-shadow: 0 0 38px rgba(255,35,56,0.55);
+    width: 46px; height: 46px; border-radius: 12px; background: var(--red);
+    display: grid; place-items: center; box-shadow: 0 0 36px rgba(230,30,50,0.52);
   }
-  #a5BrandText { font-size: 36px; font-weight: 700; letter-spacing: 0.06em; color: #FFFFFF; }
+  #a5BrandText { font-size: 34px; font-weight: 700; letter-spacing: 0.05em; color: #FFFFFF; }
   #a5Url {
-    font-size: 64px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.05;
+    font-size: 62px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.06;
     display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap;
   }
-  .tall #a5Url { font-size: 44px; flex-direction: column; align-items: center; }
+  .tall #a5Url { font-size: 42px; flex-direction: column; align-items: center; }
   #a5Dom { color: #FFFFFF; }
-  #a5Path { color: var(--red); text-shadow: 0 0 42px rgba(255,35,56,0.38); }
-  #a5Note { margin-top: 22px; font-size: 22px; color: #9A9AA2; letter-spacing: -0.01em; }
-  .tall #a5Note { font-size: 18px; }
+  #a5Path { color: var(--red); text-shadow: 0 0 40px rgba(230,30,50,0.40); }
+  #a5Note { margin-top: 20px; font-size: 21px; color: #9A9AA3; letter-spacing: -0.01em; }
+  .tall #a5Note { font-size: 17px; }
 
-  /* Progress hairline & optional watermark */
   #progressTrack { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,0.08); z-index: 30; }
-  #progressBar { height: 100%; width: 0%; background: var(--red); box-shadow: 0 0 12px var(--red); }
+  #progressBar { height: 100%; width: 0%; background: var(--red); }
   #watermark {
     position: absolute; bottom: 16px; right: 20px; z-index: 40;
     padding: 6px 13px; border-radius: 999px; font-size: 11px; font-weight: 700;
-    letter-spacing: 0.08em; color: #FFFFFF;
-    background: rgba(10,10,12,0.86); border: 1px solid rgba(255,35,56,0.55);
+    letter-spacing: 0.06em; color: #FFFFFF;
+    background: rgba(10,10,12,0.88); border: 1px solid rgba(230,30,50,0.55);
     display: none;
   }
 </style>
@@ -343,7 +241,7 @@
 <div id="stage">
   <div id="ambient"></div>
 
-  <!-- ACT 1: WORDMARK TITLE DROP -->
+  <!-- ACT 1: TITLE DROP -->
   <section class="act" id="act1">
     <div id="titleRow">
       <span id="wordWhite"></span>
@@ -353,72 +251,16 @@
     <div id="a1Bar"></div>
   </section>
 
-  <!-- ACT 2: BEFORE/AFTER SPLIT WIPE -->
+  <!-- ACT 2: REAL STUDIO HARDWARE SPLIT-WIPE -->
   <section class="act" id="act2">
     <div class="ed-head">
       <span class="ed-title" id="wipeTitle"></span>
       <span class="ed-sub" id="wipeSub"></span>
     </div>
-    <div class="app-win">
+    <div class="media-win">
       <div id="wipeStage">
-        <div class="wipe-layer" id="wipeOff">
-          <div class="mock-top">
-            <div class="mock-brand"><span class="hex-mini"></span><span id="wBrandOff"></span></div>
-            <span class="mock-pill mono">RAW CAPTURE</span>
-          </div>
-          <div class="mock-body">
-            <div class="mock-copy">
-              <h3>Launch faster.<br>Look sharper.</h3>
-              <p>Default screen recordings look flat, muddy, and lose viewers in the first two seconds.</p>
-              <div class="mock-kpis">
-                <div class="mk"><b>720p</b><span>LOW CONTRAST</span></div>
-                <div class="mk"><b>0 Hz</b><span>NO SOUND</span></div>
-              </div>
-            </div>
-            <div class="mock-card mono" style="font-size:14px;line-height:1.8;color:#9A9AA2">
-              <div>$ screenrec raw.mov</div>
-              <div>- flat lighting</div>
-              <div>- awkward mouse pauses</div>
-              <div>- zero beat sync</div>
-            </div>
-          </div>
-          <div class="mock-foot"><div class="bar-bg"><div class="bar-fg"></div></div><span class="mono" style="font-size:12px;color:#71717A">0:04 / 0:24</span></div>
-        </div>
-
-        <div class="wipe-layer" id="wipeOn">
-          <div class="mock-top">
-            <div class="mock-brand">
-              <span class="hex-mini"><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 1.5L14 5V11L8 14.5L2 11V5L8 1.5Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/></svg></span>
-              <span id="wBrandOn"></span>
-            </div>
-            <span class="mock-pill mono">STUDIO MASTER</span>
-          </div>
-          <div class="mock-body">
-            <div class="mock-copy">
-              <h3>Launch faster.<br><span style="color:var(--red)">Look sharper.</span></h3>
-              <p>Crisp typography, curated contrast, tight pacing, and beat-synced sound — rendered straight from code.</p>
-              <div class="mock-kpis">
-                <div class="mk hi"><b>4K</b><span>RAZOR SHARP</span></div>
-                <div class="mk hi"><b>120</b><span>BPM SYNCED</span></div>
-              </div>
-            </div>
-            <div class="mock-card">
-              <div class="mono" style="font-size:13px;line-height:1.75;margin-bottom:14px">
-                <div style="color:#71717A">$ ikarus render launch.json</div>
-                <div style="color:#FFFFFF">✓ <span style="color:#FF5768">Signal Vermilion</span> palette</div>
-                <div style="color:#FFFFFF">✓ 16:9 + 9:16 cuts exported</div>
-              </div>
-              <svg viewBox="0 0 320 68" style="width:100%;height:68px;display:block">
-                <defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF2338" stop-opacity="0.4"/><stop offset="100%" stop-color="#FF2338" stop-opacity="0"/></linearGradient></defs>
-                <path d="M0 58 C60 54 90 42 140 36 C195 28 240 16 320 6 L320 68 L0 68 Z" fill="url(#wg)"/>
-                <path d="M0 58 C60 54 90 42 140 36 C195 28 240 16 320 6" fill="none" stroke="#FF2338" stroke-width="3.5" stroke-linecap="round"/>
-                <circle cx="316" cy="7" r="5" fill="#FFFFFF" stroke="#FF2338" stroke-width="3"/>
-              </svg>
-            </div>
-          </div>
-          <div class="mock-foot"><div class="bar-bg"><div class="bar-fg"></div></div><span class="mono" style="font-size:12px;color:#FF5768;font-weight:700">STUDIO · 60fps</span></div>
-        </div>
-
+        <img class="wipe-img" id="wipeOffImg" alt="" />
+        <div id="wipeOnWrap"><img class="wipe-img" id="wipeOnImg" alt="" /></div>
         <div id="curtain"></div>
         <div class="w-pill" id="pillOff"></div>
         <div class="w-pill" id="pillOn"></div>
@@ -426,54 +268,17 @@
     </div>
   </section>
 
-  <!-- ACT 3: LIVE APP UI + CURSOR + CAMERA ZOOM -->
+  <!-- ACT 3: REAL WEBSITE SCREENSHOT + CURSOR + CAMERA ZOOM -->
   <section class="act" id="act3">
     <div class="ed-head">
       <span class="ed-title" id="uiTitle"></span>
       <span class="ed-sub" id="uiSub"></span>
     </div>
-    <div class="app-win">
+    <div class="media-win">
       <div id="uiViewport">
         <div id="uiCanvas">
-          <aside class="ui-side">
-            <div class="hex-mini" style="width:32px;height:32px;border-radius:9px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5L14 5V11L8 14.5L2 11V5L8 1.5Z" stroke="#FFFFFF" stroke-width="2"/></svg></div>
-            <div class="side-ic act mono">⌘</div>
-            <div class="side-ic mono">▶</div>
-            <div class="side-ic mono">◫</div>
-            <div class="side-ic mono">♫</div>
-          </aside>
-          <div class="ui-main">
-            <div class="ui-search-row">
-              <div class="ui-logo mono" id="uiBrand"></div>
-              <div class="search-box mono" id="searchBox">
-                <span style="color:#71717A">›</span>
-                <span id="searchText"></span>
-                <span id="searchCursorBar"></span>
-              </div>
-            </div>
-            <div class="mono" id="uiLabel">PRESETS &amp; OUTPUTS</div>
-            <div id="uiGrid">
-              <div class="t-card hero" id="heroCard">
-                <div class="t-thumb">
-                  <span class="t-tag mono">HERO · 4K</span>
-                  <div style="font-size:26px;font-weight:700;letter-spacing:-0.03em;line-height:1.05" id="heroCardName">Launch<br>Film</div>
-                </div>
-                <div class="t-meta"><b>16:9 + 9:16 Bundle</b><span class="mono">Synced Audio · 48h</span></div>
-              </div>
-              <div class="t-card">
-                <div class="t-thumb"><span class="t-tag mono">SOCIAL</span><div style="font-size:22px;font-weight:700;letter-spacing:-0.03em">Vertical<br>Reel</div></div>
-                <div class="t-meta"><b>Reels &amp; Shorts</b><span class="mono">9:16 · 30–60 fps</span></div>
-              </div>
-              <div class="t-card">
-                <div class="t-thumb"><span class="t-tag mono">CLI</span><div style="font-size:22px;font-weight:700;letter-spacing:-0.03em">Terminal<br>Demo</div></div>
-                <div class="t-meta"><b>Code Diff + Logs</b><span class="mono">GitHub README</span></div>
-              </div>
-              <div class="t-card">
-                <div class="t-thumb"><span class="t-tag mono">3D</span><div style="font-size:22px;font-weight:700;letter-spacing:-0.03em">OptiX<br>Hero</div></div>
-                <div class="t-meta"><b>Blender Cycles</b><span class="mono">RTX 3060 Studio</span></div>
-              </div>
-            </div>
-          </div>
+          <img class="shot-img" id="uiImgAll" alt="" />
+          <img class="shot-img" id="uiImgFiltered" alt="" />
           <div id="clickRing"></div>
           <svg id="cursor" viewBox="0 0 28 28">
             <path d="M4 3L23 13L14.5 15.2L11.2 24L4 3Z" fill="#FFFFFF" stroke="#060607" stroke-width="2" stroke-linejoin="round"/>
@@ -483,45 +288,35 @@
     </div>
   </section>
 
-  <!-- ACT 4: 5-CARD BENTO GRID -->
+  <!-- ACT 4: BENTO GRID WITH REAL CAPTURED MINIATURES -->
   <section class="act" id="act4">
     <div class="ed-head">
       <span class="ed-title" id="bentoTitle"></span>
     </div>
     <div id="bento">
       <div class="b-card" id="b1">
-        <div class="b-title">16:9 + 9:16 ready</div>
+        <div class="b-title">Real site and product captures</div>
         <div class="frames-row">
-          <div class="mini-frame wide">
-            <span class="new-badge mono" id="newBadge">NEW</span>
-            <div class="nf-label">YouTube · X · Product Hunt</div>
-            <div class="nf-sub mono">1280×720 / 1920×1080</div>
-          </div>
-          <div class="mini-frame tallf">
-            <div class="nf-label">Reels &amp; Shorts</div>
-            <div class="nf-sub mono">720×1280</div>
-          </div>
-          <div class="mini-frame" style="flex:0.85">
-            <div class="nf-label">Poster Frame</div>
-            <div class="nf-sub mono">Thumbnail JPG</div>
-          </div>
+          <div class="mini-shot"><img id="mImg1" alt="" /><div class="mini-cap">Live hero</div></div>
+          <div class="mini-shot"><img id="mImg2" alt="" /><div class="mini-cap">Rate sheet</div></div>
+          <div class="mini-shot"><img id="mImg3" alt="" /><div class="mini-cap">Studio lens</div></div>
         </div>
       </div>
 
       <div class="b-card" id="b2">
-        <div class="b-title">Live color tuning</div>
+        <div class="b-title">Brand color matching</div>
         <div class="b2-input mono" id="b2Input">&nbsp;</div>
         <div class="b2-swatch" id="b2Swatch">
           <div class="sw-box"></div>
           <div>
             <div style="font-weight:700;font-size:15px">Signal Vermilion</div>
-            <div class="mono" style="font-size:12px;color:#FF5768" id="b2Hex">#FF2338</div>
+            <div class="mono" style="font-size:12px;color:var(--red-soft)" id="b2Hex">#E61E32</div>
           </div>
         </div>
       </div>
 
       <div class="b-card" id="b3">
-        <div class="b-title">Beat-synced sound</div>
+        <div class="b-title">Beat-synced audio</div>
         <div class="snd-wrap">
           <div class="snd-ring" id="ring1"></div>
           <div class="snd-ring" id="ring2"></div>
@@ -534,34 +329,32 @@
         <div class="up-wrap">
           <div class="up-pills mono">
             <div id="upThumb"></div>
-            <div class="up-opt" id="opt720">720p</div>
+            <div class="up-opt" id="opt720">1080p</div>
             <div class="up-opt" id="opt4k">4K</div>
           </div>
-          <div class="up-sub mono">BT.709 · H.264 · FASTSTART</div>
+          <div class="up-sub mono">BT.709 / H.264 / FASTSTART</div>
         </div>
       </div>
 
       <div class="b-card" id="b5">
-        <div class="b-title">Built for launches</div>
+        <div class="b-title">Standard in every cut</div>
         <div class="chk-list" id="chkList"></div>
       </div>
     </div>
   </section>
 
-  <!-- ACT 5: MINIMAL TWO-TONE URL END CARD -->
+  <!-- ACT 5: END CARD -->
   <section class="act" id="act5">
     <div id="a5Brand">
       <div id="a5Hex">
-        <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+        <svg width="26" height="26" viewBox="0 0 48 48" fill="none">
           <path d="M24 5L41 15V33L24 43L7 33V15L24 5Z" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
           <path d="M24 14L33 19.2V28.8L24 34L15 28.8V19.2L24 14Z" fill="#060607"/>
         </svg>
       </div>
       <span id="a5BrandText"></span>
     </div>
-    <div id="a5Url">
-      <span id="a5Dom"></span><span id="a5Path"></span>
-    </div>
+    <div id="a5Url"><span id="a5Dom"></span><span id="a5Path"></span></div>
     <div id="a5Note"></div>
   </section>
 
@@ -575,12 +368,11 @@
   const seg = (t, t0, t1) => clamp((t - t0) / Math.max(1e-6, t1 - t0));
   const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
   const easeInOut = (x) => { const u = clamp(x); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
-  const easeBack = (x) => { const c = 1.4, u = clamp(x) - 1; return 1 + (c + 1) * u * u * u + c * u * u; };
+  const easeBack = (x) => { const c = 1.35, u = clamp(x) - 1; return 1 + (c + 1) * u * u * u + c * u * u; };
   const el = (id) => document.getElementById(id);
 
   let S = { cfg: {}, w: 1280, h: 720, dur: 24, a1: 2.88, a2: 8.64, a3: 14.4, a4: 20.64, bars: [], chks: [] };
-
-  const actAlpha = (t, s, e, fade = 0.22) => {
+  const actAlpha = (t, s, e, fade = 0.24) => {
     const fi = s === 0 ? 1 : easeOut(seg(t, s - fade * 0.5, s + fade * 0.5));
     const fo = e >= S.dur ? 1 : 1 - easeOut(seg(t, e - fade * 0.5, e + fade * 0.5));
     return Math.min(fi, fo);
@@ -592,32 +384,35 @@
 
     const stage = el('stage');
     stage.className = h > w ? 'tall' : 'wide';
-    const red = cfg.accent || '#FF2338';
+    const red = cfg.accent || '#E61E32';
     stage.style.setProperty('--red', red);
-    stage.style.setProperty('--red-soft', cfg.accent_soft || '#FF5768');
+    stage.style.setProperty('--red-soft', cfg.accent_soft || '#FF4D5E');
     stage.style.setProperty('--bg', cfg.bg || '#060607');
 
-    // Act 1
+    // Default real studio & site images (works cleanly even when prospect JSON omits paths)
+    const wipeImg = cfg.wipe_img || '../../docs/assets/studio_hardware.jpg';
+    const uiAll = cfg.ui_img_all || 'assets/site_catalog_all.jpg';
+    const uiFilt = cfg.ui_img_filtered || 'assets/site_catalog_filtered.jpg';
+    el('wipeOffImg').src = wipeImg;
+    el('wipeOnImg').src = wipeImg;
+    el('uiImgAll').src = uiAll;
+    el('uiImgFiltered').src = uiFilt;
+    el('mImg1').src = cfg.mini_img_1 || 'assets/site_hero.jpg';
+    el('mImg2').src = cfg.mini_img_2 || 'assets/site_pricing.jpg';
+    el('mImg3').src = cfg.mini_img_3 || '../../docs/assets/studio_desk.jpg';
+
     el('wordWhite').textContent = cfg.brand_white || 'IKARUS';
     el('wordRed').textContent = cfg.brand_red || 'MOTION';
     el('a1Sub').textContent = cfg.tagline || '';
 
-    // Act 2
-    el('wipeTitle').textContent = cfg.wipe_title || 'Transform';
+    el('wipeTitle').textContent = cfg.wipe_title || 'Enhance';
     el('wipeSub').textContent = cfg.wipe_sub || '';
-    el('wBrandOff').textContent = cfg.brand || 'IKARUS MOTION';
-    el('wBrandOn').textContent = cfg.brand || 'IKARUS MOTION';
     el('pillOff').textContent = cfg.wipe_off || 'Off';
     el('pillOn').textContent = cfg.wipe_on || 'Studio on';
 
-    // Act 3
-    el('uiTitle').textContent = cfg.ui_title || 'Code-first';
+    el('uiTitle').textContent = cfg.ui_title || 'Real screens';
     el('uiSub').textContent = cfg.ui_sub || '';
-    el('uiBrand').innerHTML = `<span>●</span> ${cfg.brand_white || 'IKARUS'}`;
-    el('heroCardName').textContent = (cfg.brand_white || 'Launch') + '\nFilm';
-    el('heroCardName').style.whiteSpace = 'pre-line';
 
-    // Act 4
     el('bentoTitle').textContent = cfg.bento_title || "And there's more";
     el('b2Hex').textContent = red;
 
@@ -635,7 +430,6 @@
       cl.appendChild(r); S.chks.push(r);
     });
 
-    // Act 5
     el('a5BrandText').textContent = cfg.brand || 'IKARUS MOTION';
     el('a5Dom').textContent = cfg.cta_domain || 'ikarusops.github.io';
     el('a5Path').textContent = cfg.cta_path || '/ContentCreation';
@@ -653,129 +447,123 @@
     const t = clamp(tRaw, 0, dur);
     el('progressBar').style.width = `${(t / dur) * 100}%`;
 
-    // --- ACT 1: TITLE DROP ---
-    const o1 = actAlpha(t, 0, a1, 0.24);
-    el('act1').style.opacity = String(o1);
+    // --- ACT 1 ---
+    el('act1').style.opacity = String(actAlpha(t, 0, a1, 0.24));
     const p1 = easeBack(seg(t, 0.0, a1 * 0.42));
-    el('titleRow').style.transform = `scale(${0.86 + 0.14 * p1}) translateY(${(1 - easeOut(seg(t, 0, a1 * 0.35))) * 22}px)`;
+    el('titleRow').style.transform = `scale(${0.88 + 0.12 * p1}) translateY(${(1 - easeOut(seg(t, 0, a1 * 0.35))) * 20}px)`;
     el('a1Sub').style.opacity = String(easeOut(seg(t, a1 * 0.18, a1 * 0.55)));
-    el('a1Sub').style.transform = `translateY(${(1 - easeOut(seg(t, a1 * 0.18, a1 * 0.55))) * 16}px)`;
+    el('a1Sub').style.transform = `translateY(${(1 - easeOut(seg(t, a1 * 0.18, a1 * 0.55))) * 14}px)`;
     el('a1Bar').style.transform = `scaleX(${easeOut(seg(t, a1 * 0.24, a1 * 0.62))})`;
 
-    // --- ACT 2: SPLIT WIPE ---
-    const o2 = actAlpha(t, a1, a2, 0.26);
-    el('act2').style.opacity = String(o2);
+    // --- ACT 2: REAL PHOTOGRAPHIC SPLIT-WIPE ---
+    el('act2').style.opacity = String(actAlpha(t, a1, a2, 0.26));
     const u2 = seg(t, a1, a2);
-    // Sweep curtain: 100% (off) -> 48% (split hold) -> 0% (full Studio On)
+    // Subtle slow Ken Burns zoom on the real studio hardware shot
+    const kb = 1.0 + u2 * 0.05;
+    el('wipeOffImg').style.transform = `scale(${kb.toFixed(3)})`;
+    el('wipeOnImg').style.transform = `scale(${kb.toFixed(3)})`;
     let cut;
-    if (u2 < 0.24) cut = 94 - easeInOut(u2 / 0.24) * 46;
-    else if (u2 < 0.58) cut = 48;
-    else cut = 48 - easeInOut((u2 - 0.58) / 0.26) * 48;
+    if (u2 < 0.26) cut = 94 - easeInOut(u2 / 0.26) * 44;
+    else if (u2 < 0.58) cut = 50;
+    else cut = 50 - easeInOut((u2 - 0.58) / 0.28) * 50;
     cut = clamp(cut, 0, 100);
-    el('wipeOn').style.clipPath = `inset(0 0 0 ${cut.toFixed(2)}%)`;
+    el('wipeOnWrap').style.clipPath = `inset(0 0 0 ${cut.toFixed(2)}%)`;
     el('curtain').style.left = `${cut.toFixed(2)}%`;
     el('curtain').style.opacity = String(cut > 0.5 && cut < 99.5 ? 1 : 0);
-
-    el('pillOff').style.left = `${Math.max(2, cut - (h > w ? 19 : 9.5))}%`;
-    el('pillOff').style.opacity = String(cut > 14 ? 1 : 0);
-    el('pillOn').style.left = `${Math.min(83, cut + 1.8)}%`;
+    el('pillOff').style.left = `${Math.max(2, cut - (h > w ? 16 : 8))}%`;
+    el('pillOff').style.opacity = String(cut > 12 ? 1 : 0);
+    el('pillOn').style.left = `${Math.min(82, cut + 1.8)}%`;
     el('pillOn').style.opacity = String(cut < 88 ? 1 : 0);
 
-    // --- ACT 3: APP UI + CURSOR + ZOOM ---
-    const o3 = actAlpha(t, a2, a3, 0.26);
-    el('act3').style.opacity = String(o3);
+    // --- ACT 3: REAL WEBSITE SCREENSHOT + CURSOR + ZOOM ---
+    el('act3').style.opacity = String(actAlpha(t, a2, a3, 0.26));
     const u3 = seg(t, a2, a3);
-    const tall = h > w;
+    const vpEl = el('uiViewport');
+    const vw = vpEl.clientWidth || 1160;
+    const vh = vpEl.clientHeight || 560;
+    const sx = (cfg.search_x ?? 0.0977) * vw;
+    const sy = (cfg.search_y ?? 0.2541) * vh;
+    const sh = (cfg.search_h ?? 0.0583) * vh;
+    const targetX = sx + 78;
+    const targetY = sy + sh * 0.5;
+    const cardX = vw * 0.26;
+    const cardY = vh * 0.58;
+    const startX = vw * 0.78;
+    const startY = vh * 0.76;
 
-    // Cursor path: bottom-right -> search bar -> click -> hover hero card
-    const cx0 = tall ? 520 : 940, cy0 = tall ? 640 : 410;
-    const cx1 = tall ? 310 : 470, cy1 = tall ? 96 : 52;
-    const cx2 = tall ? 180 : 240, cy2 = tall ? 290 : 255;
-    let cx = cx0, cy = cy0;
-    if (u3 < 0.24) {
-      const m = easeInOut(u3 / 0.24);
-      cx = cx0 + (cx1 - cx0) * m; cy = cy0 + (cy1 - cy0) * m;
-    } else if (u3 < 0.58) {
-      cx = cx1 + 18; cy = cy1 + 8;
+    let cx = startX, cy = startY;
+    if (u3 < 0.28) {
+      const m = easeInOut(u3 / 0.28);
+      cx = startX + (targetX - startX) * m;
+      cy = startY + (targetY - startY) * m;
+    } else if (u3 < 0.56) {
+      cx = targetX + 12;
+      cy = targetY + 4;
     } else {
-      const m = easeInOut(seg(u3, 0.58, 0.72));
-      cx = cx1 + 18 + (cx2 - (cx1 + 18)) * m;
-      cy = cy1 + 8 + (cy2 - (cy1 + 8)) * m;
+      const m = easeInOut(seg(u3, 0.56, 0.72));
+      cx = targetX + 12 + (cardX - (targetX + 12)) * m;
+      cy = targetY + 4 + (cardY - (targetY + 4)) * m;
     }
     el('cursor').style.left = `${cx.toFixed(1)}px`;
     el('cursor').style.top = `${cy.toFixed(1)}px`;
 
-    // Click ripple
-    const rp = seg(u3, 0.23, 0.34);
-    el('clickRing').style.left = `${cx1}px`;
-    el('clickRing').style.top = `${cy1}px`;
+    const rp = seg(u3, 0.27, 0.40);
+    el('clickRing').style.left = `${targetX.toFixed(1)}px`;
+    el('clickRing').style.top = `${targetY.toFixed(1)}px`;
     el('clickRing').style.opacity = String(rp > 0 && rp < 1 ? (1 - rp) * 0.95 : 0);
-    el('clickRing').style.transform = `translate(-50%, -50%) scale(${0.3 + rp * 1.4})`;
+    el('clickRing').style.transform = `translate(-50%, -50%) scale(${0.3 + rp * 1.45})`;
 
-    // Search typing
-    const cmd = cfg.terminal_cmd || 'ikarus render launch.json --4k';
-    const tp = seg(u3, 0.27, 0.58);
-    el('searchText').textContent = cmd.slice(0, Math.floor(tp * cmd.length + 1e-4));
-    el('searchBox').className = u3 >= 0.24 ? 'search-box mono focus' : 'search-box mono';
-    el('searchCursorBar').style.opacity = String(tp < 1 || Math.sin(t * 10) > 0 ? 1 : 0.15);
+    // Switch cleanly from real all-cards shot to real filtered-cards shot right after click
+    const fp = easeOut(seg(u3, 0.34, 0.48));
+    el('uiImgFiltered').style.opacity = String(fp);
 
-    // Smooth camera zoom onto hero card
-    const zp = easeInOut(seg(u3, 0.62, 0.84));
-    const sc = 1.0 + zp * (tall ? 0.24 : 0.34);
-    const tx = zp * (tall ? 18 : 68);
-    const ty = zp * (tall ? -26 : -36);
+    // Smooth camera zoom onto the real SaaS Launch Teaser & Real-Screen Walkthrough cards
+    const zp = easeInOut(seg(u3, 0.54, 0.80));
+    const sc = 1.0 + zp * (h > w ? 0.26 : 0.38);
+    const tx = zp * vw * 0.03;
+    const ty = zp * -vh * 0.05;
     el('uiCanvas').style.transform = `scale(${sc.toFixed(3)}) translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px)`;
 
-    // --- ACT 4: 5-CARD BENTO GRID ---
-    const o4 = actAlpha(t, a3, a4, 0.26);
-    el('act4').style.opacity = String(o4);
+    // --- ACT 4: BENTO GRID ---
+    el('act4').style.opacity = String(actAlpha(t, a3, a4, 0.26));
     const u4 = seg(t, a3, a4);
     ['b1', 'b2', 'b3', 'b4', 'b5'].forEach((id, i) => {
       const p = easeBack(seg(u4, 0.02 + i * 0.055, 0.18 + i * 0.055));
       el(id).style.opacity = String(clamp(p * 1.2));
-      el(id).style.transform = `translateY(${(1 - p) * 24}px) scale(${0.95 + 0.05 * p})`;
+      el(id).style.transform = `translateY(${(1 - p) * 22}px) scale(${0.96 + 0.04 * p})`;
     });
-    const nb = easeBack(seg(u4, 0.16, 0.30));
-    el('newBadge').style.transform = `scale(${nb})`;
-
-    const b2cmd = `--accent ${cfg.accent || '#FF2338'}`;
-    const b2p = seg(u4, 0.16, 0.44);
+    const b2cmd = `--accent ${cfg.accent || '#E61E32'}`;
+    const b2p = seg(u4, 0.16, 0.42);
     el('b2Input').textContent = b2cmd.slice(0, Math.floor(b2p * b2cmd.length + 1e-4)) || ' ';
-    const swp = easeBack(seg(u4, 0.38, 0.56));
+    const swp = easeBack(seg(u4, 0.36, 0.54));
     el('b2Swatch').style.opacity = String(clamp(swp));
-    el('b2Swatch').style.transform = `translateY(${(1 - swp) * 12}px)`;
+    el('b2Swatch').style.transform = `translateY(${(1 - swp) * 10}px)`;
 
-    // Audio card beat-synced rings + equalizer bars (120 BPM = 2 Hz)
     const beatPhase = (t * 2.0) % 1.0;
     const kickEnv = Math.exp(-5.0 * beatPhase);
     S.bars.forEach((bar, i) => {
       const wave = 0.45 + 0.55 * Math.abs(Math.sin(t * 7.2 + i * 0.92));
-      const hpx = 16 + (wave * 34 + kickEnv * 24);
-      bar.style.height = `${Math.min(72, hpx).toFixed(1)}px`;
+      bar.style.height = `${Math.min(70, 16 + wave * 32 + kickEnv * 22).toFixed(1)}px`;
     });
     el('ring1').style.transform = `scale(${0.85 + beatPhase * 0.72})`;
-    el('ring1').style.opacity = String((1 - beatPhase) * 0.55);
+    el('ring1').style.opacity = String((1 - beatPhase) * 0.52);
     const bp2 = (beatPhase + 0.5) % 1.0;
     el('ring2').style.transform = `scale(${0.85 + bp2 * 0.72})`;
-    el('ring2').style.opacity = String((1 - bp2) * 0.45);
+    el('ring2').style.opacity = String((1 - bp2) * 0.42);
 
-    // 720p -> 4K pill toggle
     const up = easeInOut(seg(u4, 0.42, 0.56));
-    el('upThumb').style.transform = `translateX(${(up * 82).toFixed(1)}px)`;
-    el('upThumb').style.width = '82px';
-    el('opt720').style.color = up < 0.5 ? '#FFFFFF' : '#9A9AA2';
-    el('opt4k').style.color = up >= 0.5 ? '#FFFFFF' : '#9A9AA2';
+    el('upThumb').style.transform = `translateX(${(up * 84).toFixed(1)}px)`;
+    el('opt720').style.color = up < 0.5 ? '#FFFFFF' : '#9A9AA3';
+    el('opt4k').style.color = up >= 0.5 ? '#FFFFFF' : '#9A9AA3';
 
-    // Checklist ticks
     S.chks.forEach((row, i) => {
-      const p = easeOut(seg(u4, 0.38 + i * 0.085, 0.50 + i * 0.085));
+      const p = easeOut(seg(u4, 0.36 + i * 0.085, 0.48 + i * 0.085));
       row.style.opacity = String(p);
-      row.style.transform = `translateX(${(1 - p) * 16}px)`;
+      row.style.transform = `translateX(${(1 - p) * 14}px)`;
     });
 
     // --- ACT 5: END CARD ---
-    const o5 = actAlpha(t, a4, dur + 1, 0.28);
-    el('act5').style.opacity = String(o5);
+    el('act5').style.opacity = String(actAlpha(t, a4, dur + 1, 0.28));
     const u5 = seg(t, a4, dur);
     const bp5 = easeBack(seg(u5, 0.0, 0.34));
     el('a5Brand').style.transform = `translateY(${(1 - bp5) * 16}px) scale(${0.92 + 0.08 * bp5})`;
