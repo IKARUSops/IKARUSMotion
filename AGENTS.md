@@ -1,0 +1,39 @@
+# Workspace Rules & Living Memory Bank (`IKARUSops/ContentCreation`)
+
+Follow the persistent `craft-methodology` skill alongside these repo-specific rules. Whenever you learn a new verified technique, bug, or competitor insight, update **both** this file and the `craft-methodology` skill.
+
+## Core Loop
+`Research -> Hypothesis -> Plan -> Build -> Criticize -> Iterate` ("6 hours sharpening the axe, 1 hour cutting"). Always inspect real rendered pixels (`1280x900`, `390x844`, `320px` overflow) and watch/hear rendered `.mp4` files before declaring done.
+
+## Required Checks Before Commit
+```bash
+python3 scripts/audit_ai_markers.py
+```
+Must pass with **0 violations**.
+
+## Dos
+- Show **real captured UI screenshots** (`python3 scripts/capture_site_shots.py`, `2x` DPR) and bespoke photography or Blender Cycles OptiX 3D renders instead of empty CSS wireframes.
+- Keep the **Signal Vermilion** design tokens: obsidian `#070709`, surface `#111114`, white `#FFFFFF`, muted `#A0A0AA`, quiet `#767680`, accent `#E61E32` (meaningful states only).
+- Measure real DOM bounding boxes (`getBoundingClientRect()`) for animated cursor choreography inside videos.
+- Keep every visual section distinct (never duplicate the same image back-to-back between hero poster and adjacent sections).
+- Inline local images as base64 `data:` URIs when using Playwright `set_content()` (local `file://` URLs silently break).
+- Hide native WebKit blue search clear buttons (`::-webkit-search-cancel-button { display: none; }`).
+- Maintain exact A/V stream parity (`N_FRAMES = round(DUR * FPS)`, `N_SAMPLES = round(DUR * SR)`, no `-shortest` flag).
+- Keep `:focus-visible` outlines, `@media (prefers-reduced-motion: reduce)`, and zero horizontal overflow at `320px`.
+- Respect Bangladesh `$0`-upfront economics: Payoneer Payment Request (`$20` min), bKash/Nagad for local BDT clients, free Fiverr gig (14-day clearing window).
+
+## Don'ts (AI Markers & Traps)
+- No eyebrow biscuit pills or pulsing dots above headings (`U1`, `U10`).
+- No decorative `01 / 02 / 03` equal-card grids or floating `BEST START` badges (`U2`, `U23`).
+- No arrows (`->` / `→`) on buttons or links (`U21`).
+- No em dashes (`—`) in `docs/index.html`, video configs, X guides, or outreach copy.
+- No AI buzzwords (`deterministic`, `seamless`, `elevate`, `delve`, `tapestry`, `unleash`, `cutting-edge`, `game-changer`, `revolutionize`, `next-gen`, `powered by`, `bloat`).
+- No purple/indigo hex defaults, gradient headline text, `backdrop-filter`, decorative UI emojis, `font-weight: 800/900`, or leaked hex codes/build notes in `<footer>`.
+- No nested bordered boxes inside bordered cards (`U28`).
+- No assuming Stripe, PayPal, Upwork Connects, or paid Slurm/cloud GPU farms.
+
+## Hardware & Environment Notes
+- **RTX 3060 12GB:** Blender 4.5 LTS Cycles OptiX 3D hero renders (`templates/blender_hero/`) + NVENC.
+- **RTX 3050 4GB:** Fast 2D preview/parallel worker.
+- **Ubuntu 24.04 cloud VM:** `bloodshot v0.1.1` Linux binary needs FFmpeg 8 shared libs (`libavcodec.so.62`, etc.) + `libexif.so.12` (not in Ubuntu 24.04 apt `6.1.1`); primary 2D stack uses Chrome + Playwright + JPEG pipe + FFmpeg + NumPy/SciPy.
+- **Reference videos in remote mode:** Upload via temporary GitHub Releases (`gh release download`) since remote chat rejects `.mp4`/`.mp3` uploads and YouTube blocks sandbox playback with bot checks.
