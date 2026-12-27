@@ -15,7 +15,7 @@
   Launch videos for software, SaaS, and 3D products. Real UI, 16:9 + 9:16, 48h delivery from $25. Drop your link for a free 8s preview.
   ```
 - **Location:** `Worldwide, 48h delivery`
-- **Website:** `https://ikarusops.github.io/ContentCreation/`
+- **Website:** `https://ikarusops.github.io/IKARUSMotion/`
 
 Skip X Premium for now to stay at $0 upfront cost.
 
@@ -27,7 +27,7 @@ I cut launch videos from real product screens and studio photography with synced
 
 Drop your link below. I will render an 8s preview first.
 ```
-Reply underneath with `https://ikarusops.github.io/ContentCreation/`, then click the post menu and choose **Pin to your profile**.
+Reply underneath with `https://ikarusops.github.io/IKARUSMotion/`, then click the post menu and choose **Pin to your profile**.
 
 ## 4. Daily Routine
 Follow 15 to 20 active developer and launch accounts (`@anomalyco`, `@ProductHunt`, `@github`, `#buildinpublic` makers). Post 3 to 5 thoughtful replies per day with each founder's custom 8s MP4 attached.

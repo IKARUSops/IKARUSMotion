@@ -1,4 +1,4 @@
-# Workspace Rules & Living Memory Bank (`IKARUSops/ContentCreation`)
+# Workspace Rules & Living Memory Bank (`IKARUSops/IKARUSMotion`)
 
 Follow the persistent `craft-methodology` skill alongside these repo-specific rules. Whenever you learn a new verified technique, bug, or competitor insight, update **both** this file and the `craft-methodology` skill.
 

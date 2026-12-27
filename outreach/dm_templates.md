@@ -15,7 +15,7 @@ bash outreach/make_preview.sh outreach/PROSPECT.json out/PROSPECT.mp4
 >
 > If you want the full 20s cut in 16:9 and 9:16 with audio, I deliver in 48 hours for $25 (or $50 for a full 40s walkthrough). No pressure if you already have video sorted.
 >
-> Work: https://ikarusops.github.io/ContentCreation/
+> Work: https://ikarusops.github.io/IKARUSMotion/
 
 ## 2. Open-Source or CLI Maintainer
 

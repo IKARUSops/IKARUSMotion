@@ -80,7 +80,7 @@ Just **1 single client** clears February's \$20 bill.
 
 - **Week 1 (Dec 27 – Jan 2) — Launch Assets Live:**
   - [x] Build & verify `templates/saas_launch/` (16:9 + 9:16), `templates/blender_hero/`, free GitHub Pages portfolio (`docs/index.html`), and outreach kit.
-  - [ ] Push `IKARUSops/ContentCreation` to GitHub and enable **GitHub Pages** (`Settings → Pages → main / docs`).
+  - [ ] Push `IKARUSops/IKARUSMotion` to GitHub and enable **GitHub Pages** (`Settings → Pages → main / docs`).
   - [ ] Insert your real contact email / X / Fiverr links into `docs/index.html`.
   - [ ] Publish Fiverr gig using `outreach/fiverr_gig.md` (free).
   - [ ] Render 1 Blender 3D hero demo locally on your **RTX 3060 12GB** and add it to the portfolio.

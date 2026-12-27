@@ -1,4 +1,4 @@
-# ContentCreation — Zero-Budget Code2Video Studio
+# IKARUSMotion — Zero-Budget Code2Video Studio
 
 A lean, deterministic, code-first video production & client-acquisition system built to generate **\$20+ USD before February 1, 2027** with **\$0 upfront spend** from Bangladesh.
 
