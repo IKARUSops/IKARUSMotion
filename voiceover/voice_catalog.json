@@ -1,0 +1,470 @@
+{
+  "version": "2026-12-28",
+  "notes": "Commercial-safe local and free voiceover catalog for IKARUS Motion. Zero em dashes, zero non-commercial weights. Orpheus README says 24 voices, while upstream tts_engine/inference.py ships 25 voices (all 25 are cataloged here).",
+  "models": [
+    {
+      "id": "qwen3",
+      "name": "Qwen3-TTS 1.7B",
+      "repo": "https://github.com/QwenLM/Qwen3-TTS",
+      "license": "Apache 2.0 (commercial OK)",
+      "vram_gb": "3.4 GB (bf16, 1.7B)",
+      "hardware": "RTX 3060 12GB recommended (0.6B fits 4GB laptop but drops instruct emotion control)",
+      "languages": ["en", "zh", "ja", "ko", "de", "fr", "ru", "pt", "es", "it"],
+      "emotion_control": "Natural-language instruct prompts per act (CustomVoice and VoiceDesign)",
+      "strengths": "Best all-round commercial-safe emotional narration, custom persona creation via VoiceDesign, 3-second Base voice cloning",
+      "caveats": "Spell out numbers and prices in words (for example twenty-five dollars) for reliable pronunciation. Auto-falls back to sdpa when flash_attn is absent."
+    },
+    {
+      "id": "orpheus",
+      "name": "Orpheus TTS 3B Q8_0 GGUF",
+      "repo": "https://github.com/Lex-au/Orpheus-FastAPI",
+      "license": "Apache 2.0 (commercial OK)",
+      "vram_gb": "8 GB runtime (Q8_0 GGUF + SNAC + KV cache)",
+      "hardware": "RTX 3060 12GB via LM Studio or llama.cpp server + Orpheus-FastAPI",
+      "languages": ["en", "fr", "de", "es", "it", "ko", "hi", "zh"],
+      "emotion_control": "8 inline emotive tags (<laugh>, <chuckle>, <sigh>, <cough>, <sniffle>, <groan>, <yawn>, <gasp>)",
+      "strengths": "Most natural casual English reactions, warm conversational rhythm, multilingual GGUF packs across 8 languages",
+      "caveats": "Orpheus-FastAPI requires Python 3.8-3.11 (not 3.12) or Docker. Use Q8_0 (not Q4) to preserve emotion fidelity; start at temperature=0.6 and repetition_penalty=1.1. Unsupported tags are read aloud or noisy."
+    },
+    {
+      "id": "kokoro",
+      "name": "Kokoro-82M v1.0",
+      "repo": "https://github.com/hexgrad/kokoro",
+      "license": "Apache 2.0 (commercial OK)",
+      "vram_gb": "<1 GB VRAM (also fast on CPU)",
+      "hardware": "Runs effortlessly on RTX 3050 4GB laptop, RTX 3060 12GB PC, or CPU",
+      "languages": ["en-us", "en-gb", "ja", "zh", "es", "fr", "hi", "it", "pt-br"],
+      "emotion_control": "Punctuation and pacing only (no SSML or emotion tags); supports voice blending",
+      "strengths": "Instant draft timing checks, 54 voices across 9 languages, bit-identical waveforms, strong British and Hindi options",
+      "caveats": "Flatter affect than Qwen3/Orpheus/IndexTTS; ideal for rapid laptop drafts, clean explainers, and blended neutral voices. Best at 100-200 tokens; speed saturates near 2.2x. Same line length varies up to 77% across voices."
+    },
+    {
+      "id": "indextts25",
+      "name": "IndexTTS-2.5",
+      "repo": "https://github.com/index-tts/index-tts",
+      "license": "bilibili Model Use License Agreement (commercial OK below 100M MAU and RMB 1B annual revenue)",
+      "vram_gb": "6 GB (bf16)",
+      "hardware": "RTX 3060 12GB desktop PC (Python 3.10-3.11, uv recommended)",
+      "languages": ["en", "zh", "ja", "es", "ar"],
+      "emotion_control": "Separate emo_audio_prompt, emo_alpha (0.0-1.0), 8-axis emo_vector, or use_emo_text (needs use_qwen_emo=True)",
+      "strengths": "Decouples speaker timbre from emotion, adds exact duration_factor (0.5x-2.0x) and CMU phoneme/Pinyin/Kana control",
+      "caveats": "For use_emo_text=True on IndexTTS-2.5 you must construct IndexTTS2(..., use_qwen_emo=True). Requires a clean speaker reference clip; do not use outputs to train competing AI models."
+    },
+    {
+      "id": "dia",
+      "name": "Nari Labs Dia 1.6B",
+      "repo": "https://github.com/nari-labs/dia",
+      "license": "Apache 2.0 (commercial OK)",
+      "vram_gb": "4.4 GB (bf16) / 7.9 GB (fp32)",
+      "hardware": "RTX 3060 12GB desktop PC (no CPU fallback in upstream 1.6B)",
+      "languages": ["en"],
+      "emotion_control": "Audio prompt cloning + written cues such as (laughs), (sighs), (chuckles), (clears throat)",
+      "strengths": "Native two-speaker [S1]/[S2] English dialogue generation in one pass for podcast ads and customer-vs-founder skits",
+      "caveats": "English only. Always include [S1] or [S2] speaker tags and end with the second-to-last speaker tag for cleaner tails. Use 5-10s reference clips with exact transcripts when cloning."
+    },
+    {
+      "id": "human_adobe",
+      "name": "Human Phone Read + Adobe Podcast Enhance Speech v2",
+      "repo": "https://podcast.adobe.com/en/enhance",
+      "license": "100% user-owned commercial audio",
+      "vram_gb": "0 GB (free web cleanup, up to 30 min/file)",
+      "hardware": "Any smartphone mic in a quiet room + browser",
+      "languages": ["bn", "en", "any"],
+      "emotion_control": "Real human performance, breath, smiles, and native Dhaka Bangla inflection",
+      "strengths": "Zero AI tell, unbeatable authenticity for commercial Bangla ads and founder-led brand stories",
+      "caveats": "Leave 1 second silence between script lines if recording one continuous clip. Pass --no-polish to apply_vo.py so Adobe's processing is not double-compressed."
+    }
+  ],
+  "voices": {
+    "qwen3_custom": [
+      {
+        "id": "Ryan",
+        "gender": "male",
+        "native_lang": "en",
+        "languages": ["en", "zh", "ja", "ko", "de", "fr", "ru", "pt", "es", "it"],
+        "timbre": "Dynamic male voice with strong rhythmic drive",
+        "best_for": "Flagship SaaS launches, product demos, upbeat tech promos, energetic founder cuts",
+        "avoid_for": "Quiet luxury fragrance, meditation, very gentle medical/clinic ads"
+      },
+      {
+        "id": "Aiden",
+        "gender": "male",
+        "native_lang": "en",
+        "languages": ["en", "zh", "ja", "ko", "de", "fr", "ru", "pt", "es", "it"],
+        "timbre": "Sunny American male voice with clear midrange",
+        "best_for": "Friendly SMB explainers, approachable local business promos, onboarding walkthroughs",
+        "avoid_for": "Dark cinematic 3D hardware teasers or formal enterprise compliance videos"
+      },
+      {
+        "id": "Vivian",
+        "gender": "female",
+        "native_lang": "zh",
+        "languages": ["zh", "en", "ja", "ko", "de", "fr", "ru", "pt", "es", "it"],
+        "timbre": "Bright, slightly edgy young female voice",
+        "best_for": "Mandarin social launches, bold creator/startup ads, modern consumer apps",
+        "avoid_for": "Traditional corporate ERP demos in English where a native English voice fits better"
+      },
+      {
+        "id": "Serena",
+        "gender": "female",
+        "native_lang": "zh",
+        "languages": ["zh", "en", "ja", "ko", "de", "fr", "ru", "pt", "es", "it"],
+        "timbre": "Warm, gentle young female voice",
+        "best_for": "Wellness, skincare, edtech, calm product tours, Mandarin brand stories",
+        "avoid_for": "High-octane launch countdowns or loud discount promos"
+      },
+      {
+        "id": "Uncle_Fu",
+        "gender": "male",
+        "native_lang": "zh",
+        "languages": ["zh", "en", "ja", "ko", "de", "fr", "ru", "pt", "es", "it"],
+        "timbre": "Seasoned male voice with low, mellow timbre",
+        "best_for": "Heritage brands, executive trust videos, deep Mandarin storytelling",
+        "avoid_for": "Youthful TikTok hooks or snappy app teasers"
+      },
+      {
+        "id": "Dylan",
+        "gender": "male",
+        "native_lang": "zh-beijing",
+        "languages": ["zh", "en", "ja", "ko", "de", "fr", "ru", "pt", "es", "it"],
+        "timbre": "Youthful Beijing male voice with clear, natural timbre",
+        "best_for": "Casual Mandarin tech tutorials, developer demos, everyday SaaS explainers",
+        "avoid_for": "English-only flagship launches where Ryan or Aiden reads more naturally"
+      },
+      {
+        "id": "Eric",
+        "gender": "male",
+        "native_lang": "zh-sichuan",
+        "languages": ["zh", "en", "ja", "ko", "de", "fr", "ru", "pt", "es", "it"],
+        "timbre": "Lively Chengdu male voice with slightly husky brightness",
+        "best_for": "Regional Chinese food/lifestyle ads, witty short reels, relatable comedy hooks",
+        "avoid_for": "Formal B2B finance or international English enterprise decks"
+      },
+      {
+        "id": "Ono_Anna",
+        "gender": "female",
+        "native_lang": "ja",
+        "languages": ["ja", "en", "zh", "ko", "de", "fr", "ru", "pt", "es", "it"],
+        "timbre": "Playful Japanese female voice with light, nimble timbre",
+        "best_for": "Japanese mobile apps, indie games, anime-adjacent launches, cheerful tutorials",
+        "avoid_for": "Heavy industrial 3D reveals or serious B2B banking videos"
+      },
+      {
+        "id": "Sohee",
+        "gender": "female",
+        "native_lang": "ko",
+        "languages": ["ko", "en", "zh", "ja", "de", "fr", "ru", "pt", "es", "it"],
+        "timbre": "Warm Korean female voice with rich emotion",
+        "best_for": "K-beauty, lifestyle commerce, emotional Korean brand films, soft narratives",
+        "avoid_for": "Fast English developer CLI announcements"
+      }
+    ],
+    "qwen3_design_presets": [
+      {
+        "id": "founder_warm_male",
+        "gender": "male",
+        "accent": "neutral American/global English",
+        "instruct": "Warm, grounded male founder in his late twenties, clear conversational delivery, slight natural smile, clean studio microphone, no radio announcer tone.",
+        "ref_text": "Most good businesses lose clients in the first five seconds, just because their online presence feels dated. We fix that in days, not months.",
+        "best_for": "SaaS launches, agency intros, trustworthy SMB owner-facing demos"
+      },
+      {
+        "id": "founder_crisp_female",
+        "gender": "female",
+        "accent": "neutral North American English",
+        "instruct": "Confident, crisp female startup founder in her early thirties, warm natural midrange, smart conversational cadence, close condenser mic, zero hype tone.",
+        "ref_text": "Your product already solves a real problem. Let us make sure visitors see that value the moment they hit play.",
+        "best_for": "Modern SaaS, design tools, fintech, B2B product marketing"
+      },
+      {
+        "id": "luxury_british_female",
+        "gender": "female",
+        "accent": "modern British RP",
+        "instruct": "Poised British female narrator in her mid thirties, smooth understated warmth, unhurried luxury pacing, intimate studio sound, subtle authority.",
+        "ref_text": "Craft shows in the quiet details. Every edge, every reflection, tuned to feel effortless on the first glance.",
+        "best_for": "3D product reveals, watches, architecture, high-ticket agencies, premium SaaS"
+      },
+      {
+        "id": "deep_trailer_male",
+        "gender": "male",
+        "accent": "neutral deep baritone English",
+        "instruct": "Low, resonant male baritone voice in his late thirties, controlled cinematic calm, crisp articulation, restrained gravitas, dark studio acoustics.",
+        "ref_text": "Built from real frames. Lit for pure contrast. Ready before your launch window opens.",
+        "best_for": "Blender 3D hardware heroes, flagship product trailers, AI/robotics announcements"
+      },
+      {
+        "id": "south_asian_english",
+        "gender": "male",
+        "accent": "clear neutral South Asian English",
+        "instruct": "Clear, educated South Asian male founder voice in his late twenties, friendly Dhaka-global English accent, articulate, calm, trustworthy business tone.",
+        "ref_text": "We build your website, your video, and your daily stock tools together, so your team spends less time chasing spreadsheets.",
+        "best_for": "Bangladesh SMBs selling in English, regional tech consultancies, fintech/ERP demos"
+      },
+      {
+        "id": "energetic_social_female",
+        "gender": "female",
+        "accent": "bright American English",
+        "instruct": "Bright, energetic young woman in her mid twenties, quick natural rhythm, authentic creator excitement, smiling tone, crisp handheld-studio clarity.",
+        "ref_text": "Stop sending boring PDFs to new leads. Turn your whole offer into one sharp twenty-second video they actually finish watching.",
+        "best_for": "9:16 Reels/Shorts/TikTok hooks, ecommerce launches, creator tools"
+      },
+      {
+        "id": "calm_b2b_advisor",
+        "gender": "male",
+        "accent": "neutral mid-Atlantic English",
+        "instruct": "Measured, reassuring male B2B advisor in his early forties, steady midrange tone, clear pauses around numbers, calm executive credibility.",
+        "ref_text": "One private dashboard tracks sales, stock, and invoices, with zero monthly per-user fees as your staff grows.",
+        "best_for": "Mini-ERP walkthroughs, clinics, logistics, manufacturing, wholesale B2B"
+      },
+      {
+        "id": "friendly_storyteller",
+        "gender": "female",
+        "accent": "warm neutral English",
+        "instruct": "Gentle, empathetic female storyteller in her thirties, soft engaging pacing, genuine curiosity and warmth, close natural mic presence.",
+        "ref_text": "Every small business starts with one loyal customer. Here is how you help the next hundred find you online.",
+        "best_for": "Edtech, clinics, nonprofits, community brands, case-study stories"
+      }
+    ],
+    "orpheus_tags": ["<laugh>", "<chuckle>", "<sigh>", "<cough>", "<sniffle>", "<groan>", "<yawn>", "<gasp>"],
+    "orpheus": [
+      {"id": "tara", "lang": "en", "gender": "female", "timbre": "conversational, clear", "realism_rank": 1, "model_gguf": "lex-au/Orpheus-3b-FT-Q8_0.gguf", "best_for": "Default top realism English ad, SaaS demos, warm social hooks"},
+      {"id": "leah", "lang": "en", "gender": "female", "timbre": "warm, gentle", "realism_rank": 2, "model_gguf": "lex-au/Orpheus-3b-FT-Q8_0.gguf", "best_for": "Healthcare, wellness, family businesses, reassuring explainers"},
+      {"id": "jess", "lang": "en", "gender": "female", "timbre": "energetic, youthful", "realism_rank": 3, "model_gguf": "lex-au/Orpheus-3b-FT-Q8_0.gguf", "best_for": "Short-form 9:16 social reels, consumer apps, cheerful ecommerce"},
+      {"id": "leo", "lang": "en", "gender": "male", "timbre": "authoritative, deep", "realism_rank": 4, "model_gguf": "lex-au/Orpheus-3b-FT-Q8_0.gguf", "best_for": "3D hardware reveals, B2B ERP trust videos, bold keynote intros"},
+      {"id": "dan", "lang": "en", "gender": "male", "timbre": "friendly, casual", "realism_rank": 5, "model_gguf": "lex-au/Orpheus-3b-FT-Q8_0.gguf", "best_for": "Founder-style casual demos, developer tools, conversational tutorials"},
+      {"id": "mia", "lang": "en", "gender": "female", "timbre": "professional, articulate", "realism_rank": 6, "model_gguf": "lex-au/Orpheus-3b-FT-Q8_0.gguf", "best_for": "Corporate product tours, SaaS pricing walkthroughs, consulting"},
+      {"id": "zac", "lang": "en", "gender": "male", "timbre": "enthusiastic, dynamic", "realism_rank": 7, "model_gguf": "lex-au/Orpheus-3b-FT-Q8_0.gguf", "best_for": "Launch announcements, discount promos, energetic Shorts"},
+      {"id": "zoe", "lang": "en", "gender": "female", "timbre": "calm, soothing", "realism_rank": 8, "model_gguf": "lex-au/Orpheus-3b-FT-Q8_0.gguf", "best_for": "Meditation, luxury skincare, slow architectural/3D showcase"},
+      {"id": "pierre", "lang": "fr", "gender": "male", "timbre": "sophisticated", "realism_rank": null, "model_gguf": "lex-au/Orpheus-3b-French-FT-Q8_0.gguf", "best_for": "French luxury, design studios, watches, editorial ads"},
+      {"id": "amelie", "lang": "fr", "gender": "female", "timbre": "elegant", "realism_rank": null, "model_gguf": "lex-au/Orpheus-3b-French-FT-Q8_0.gguf", "best_for": "French fashion, beauty, refined SaaS narration"},
+      {"id": "marie", "lang": "fr", "gender": "female", "timbre": "spirited", "realism_rank": null, "model_gguf": "lex-au/Orpheus-3b-French-FT-Q8_0.gguf", "best_for": "French social promos, consumer apps, upbeat demos"},
+      {"id": "jana", "lang": "de", "gender": "female", "timbre": "clear", "realism_rank": null, "model_gguf": "lex-au/Orpheus-3b-German-FT-Q8_0.gguf", "best_for": "German B2B explainers, SaaS documentation, onboarding"},
+      {"id": "thomas", "lang": "de", "gender": "male", "timbre": "authoritative", "realism_rank": null, "model_gguf": "lex-au/Orpheus-3b-German-FT-Q8_0.gguf", "best_for": "German industrial/engineering demos, hardware launches"},
+      {"id": "max", "lang": "de", "gender": "male", "timbre": "energetic", "realism_rank": null, "model_gguf": "lex-au/Orpheus-3b-German-FT-Q8_0.gguf", "best_for": "German startup reels, gaming, fast product teasers"},
+      {"id": "유나", "lang": "ko", "gender": "female", "timbre": "melodic", "realism_rank": null, "model_gguf": "lex-au/Orpheus-3b-Korean-FT-Q8_0.gguf", "best_for": "Korean lifestyle, beauty, expressive brand spots"},
+      {"id": "준서", "lang": "ko", "gender": "male", "timbre": "confident", "realism_rank": null, "model_gguf": "lex-au/Orpheus-3b-Korean-FT-Q8_0.gguf", "best_for": "Korean tech launches, B2B software, gaming trailers"},
+      {"id": "ऋतिका", "lang": "hi", "gender": "female", "timbre": "expressive", "realism_rank": null, "model_gguf": "lex-au/Orpheus-3b-Hindi-FT-Q8_0.gguf", "best_for": "Hindi SMB ads, ecommerce promos, regional South Asia campaigns"},
+      {"id": "长乐", "lang": "zh", "gender": "female", "timbre": "gentle", "realism_rank": null, "model_gguf": "lex-au/Orpheus-3b-Chinese-FT-Q8_0.gguf", "best_for": "Mandarin calm explainers, wellness, soft product films"},
+      {"id": "白芷", "lang": "zh", "gender": "female", "timbre": "clear", "realism_rank": null, "model_gguf": "lex-au/Orpheus-3b-Chinese-FT-Q8_0.gguf", "best_for": "Mandarin SaaS walkthroughs, crisp commercial narration"},
+      {"id": "javi", "lang": "es", "gender": "male", "timbre": "warm", "realism_rank": null, "model_gguf": "lex-au/Orpheus-3b-Italian_Spanish-FT-Q8_0.gguf", "best_for": "Spanish SMB promos, approachable local service ads"},
+      {"id": "sergio", "lang": "es", "gender": "male", "timbre": "professional", "realism_rank": null, "model_gguf": "lex-au/Orpheus-3b-Italian_Spanish-FT-Q8_0.gguf", "best_for": "Spanish B2B software, fintech, corporate demos"},
+      {"id": "maria", "lang": "es", "gender": "female", "timbre": "friendly", "realism_rank": null, "model_gguf": "lex-au/Orpheus-3b-Italian_Spanish-FT-Q8_0.gguf", "best_for": "Spanish ecommerce, tutorials, social ads"},
+      {"id": "pietro", "lang": "it", "gender": "male", "timbre": "passionate", "realism_rank": null, "model_gguf": "lex-au/Orpheus-3b-Italian_Spanish-FT-Q8_0.gguf", "best_for": "Italian automotive, food, bold lifestyle spots"},
+      {"id": "giulia", "lang": "it", "gender": "female", "timbre": "expressive", "realism_rank": null, "model_gguf": "lex-au/Orpheus-3b-Italian_Spanish-FT-Q8_0.gguf", "best_for": "Italian fashion, design, boutique product films"},
+      {"id": "carlo", "lang": "it", "gender": "male", "timbre": "refined", "realism_rank": null, "model_gguf": "lex-au/Orpheus-3b-Italian_Spanish-FT-Q8_0.gguf", "best_for": "Italian luxury goods, architecture, polished brand pieces"}
+    ],
+    "kokoro_blends": [
+      {"id": "af_heart(0.6)+af_bella(0.4)", "lang_code": "a", "best_for": "Balanced warm + bright US female SaaS narrator"},
+      {"id": "bf_emma(0.7)+af_heart(0.3)", "lang_code": "b", "best_for": "Approachable modern British-leaning premium explainer"},
+      {"id": "am_michael(0.7)+am_onyx(0.3)", "lang_code": "a", "best_for": "Deeper grounded American male B2B/ERP narrator"},
+      {"id": "am_puck(0.6)+am_michael(0.4)", "lang_code": "a", "best_for": "Clean energetic dev-tool walkthrough without shrillness"}
+    ],
+    "kokoro": [
+      {"id": "af_heart", "lang_code": "a", "lang": "en-us", "gender": "female", "grade": "A", "f0_hz": 193, "centroid_hz": 1553, "timbre": "Warm default narrator, top official grade", "best_for": "Best Kokoro draft/explainer voice, SaaS guides, warm product tours"},
+      {"id": "af_bella", "lang_code": "a", "lang": "en-us", "gender": "female", "grade": "A-", "f0_hz": 203, "centroid_hz": 1605, "timbre": "Bright, expressive, highest measured female F0", "best_for": "Energetic consumer explainers, social drafts, cheerful onboarding"},
+      {"id": "af_nicole", "lang_code": "a", "lang": "en-us", "gender": "female", "grade": "B-", "f0_hz": null, "centroid_hz": null, "timbre": "Soft, breathy headphone/ASMR style", "best_for": "Quiet lifestyle, sleep/wellness, intimate slow reveals"},
+      {"id": "af_aoede", "lang_code": "a", "lang": "en-us", "gender": "female", "grade": "C+", "f0_hz": null, "centroid_hz": null, "timbre": "Smooth balanced midrange", "best_for": "General narration drafts, light corporate slides"},
+      {"id": "af_kore", "lang_code": "a", "lang": "en-us", "gender": "female", "grade": "C+", "f0_hz": null, "centroid_hz": null, "timbre": "Neutral steady tone (mid-ranked measured brightness)", "best_for": "Neutral software walkthroughs, clear help docs"},
+      {"id": "af_sarah", "lang_code": "a", "lang": "en-us", "gender": "female", "grade": "C+", "f0_hz": null, "centroid_hz": null, "timbre": "Clear composed presenter", "best_for": "Training clips, B2B explainer drafts"},
+      {"id": "af_alloy", "lang_code": "a", "lang": "en-us", "gender": "female", "grade": "C", "f0_hz": null, "centroid_hz": null, "timbre": "Neutral synthetic assistant feel", "best_for": "UI prompts, short system notices (avoid for emotional ads)"},
+      {"id": "af_nova", "lang_code": "a", "lang": "en-us", "gender": "female", "grade": "C", "f0_hz": null, "centroid_hz": null, "timbre": "Crisp product voiceover timbre", "best_for": "Quick product feature callouts, draft voiceovers"},
+      {"id": "af_sky", "lang_code": "a", "lang": "en-us", "gender": "female", "grade": "C-", "f0_hz": 149, "centroid_hz": 1030, "timbre": "Lower-pitched calm female (median F0)", "best_for": "Low-key editorial reads, blend ingredient for warmth"},
+      {"id": "af_jessica", "lang_code": "a", "lang": "en-us", "gender": "female", "grade": "D", "f0_hz": null, "centroid_hz": null, "timbre": "Lighter lower-data female voice", "best_for": "Scratch drafts only (prefer af_heart or af_bella)"},
+      {"id": "af_river", "lang_code": "a", "lang": "en-us", "gender": "female", "grade": "D", "f0_hz": null, "centroid_hz": null, "timbre": "Understated lower-data female voice", "best_for": "Scratch drafts only (prefer af_sarah or af_aoede)"},
+      {"id": "am_fenrir", "lang_code": "a", "lang": "en-us", "gender": "male", "grade": "C+", "f0_hz": 134, "centroid_hz": null, "timbre": "Measured mid-high male (134 Hz, not bass despite myths)", "best_for": "Lively tech/game explainers, youthful product drafts"},
+      {"id": "am_michael", "lang_code": "a", "lang": "en-us", "gender": "male", "grade": "C+", "f0_hz": null, "centroid_hz": null, "timbre": "Clear, restrained American male", "best_for": "Best solo Kokoro US male for B2B explainers and timing drafts"},
+      {"id": "am_puck", "lang_code": "a", "lang": "en-us", "gender": "male", "grade": "C+", "f0_hz": null, "centroid_hz": null, "timbre": "Agile playful young male", "best_for": "Light app demos, quick tips, blending with am_michael"},
+      {"id": "am_echo", "lang_code": "a", "lang": "en-us", "gender": "male", "grade": "D", "f0_hz": 106, "centroid_hz": 909, "timbre": "Darkest measured spectral centroid male", "best_for": "Darker mood scratches or low blend component"},
+      {"id": "am_eric", "lang_code": "a", "lang": "en-us", "gender": "male", "grade": "D", "f0_hz": 151, "centroid_hz": null, "timbre": "Highest measured male F0 (151 Hz)", "best_for": "Brighter character dialogue scratches"},
+      {"id": "am_liam", "lang_code": "a", "lang": "en-us", "gender": "male", "grade": "D", "f0_hz": null, "centroid_hz": null, "timbre": "Lower-data casual male", "best_for": "Scratch drafts only"},
+      {"id": "am_onyx", "lang_code": "a", "lang": "en-us", "gender": "male", "grade": "D", "f0_hz": 83, "centroid_hz": 730, "timbre": "True lowest measured male bass F0 (83 Hz)", "best_for": "Blending (0.25-0.35 weight) to deepen am_michael or dark trailer drafts"},
+      {"id": "am_santa", "lang_code": "a", "lang": "en-us", "gender": "male", "grade": "D-", "f0_hz": null, "centroid_hz": null, "timbre": "Novelty holiday character voice", "best_for": "Seasonal promos only"},
+      {"id": "am_adam", "lang_code": "a", "lang": "en-us", "gender": "male", "grade": "F+", "f0_hz": null, "centroid_hz": null, "timbre": "Lowest target quality grade in VOICES.md", "best_for": "Skip for client work (use am_michael instead)"},
+      {"id": "bf_emma", "lang_code": "b", "lang": "en-gb", "gender": "female", "grade": "B-", "f0_hz": 178, "centroid_hz": 2154, "timbre": "Brightest measured English voice, clean British RP", "best_for": "Best Kokoro British female for luxury explainers and international B2B"},
+      {"id": "bf_isabella", "lang_code": "b", "lang": "en-gb", "gender": "female", "grade": "C", "f0_hz": null, "centroid_hz": null, "timbre": "Soft refined British female", "best_for": "Editorial drafts, boutique brand demos"},
+      {"id": "bf_alice", "lang_code": "b", "lang": "en-gb", "gender": "female", "grade": "D", "f0_hz": 201, "centroid_hz": 1501, "timbre": "Most measured pitch movement across English set", "best_for": "Lively British scratch reads (lower data grade)"},
+      {"id": "bf_lily", "lang_code": "b", "lang": "en-gb", "gender": "female", "grade": "D", "f0_hz": null, "centroid_hz": null, "timbre": "Lighter British female scratch", "best_for": "Drafts only (prefer bf_emma)"},
+      {"id": "bm_george", "lang_code": "b", "lang": "en-gb", "gender": "male", "grade": "C", "f0_hz": null, "centroid_hz": null, "timbre": "Classic measured British narrator", "best_for": "British documentary drafts, finance/ERP explainers"},
+      {"id": "bm_fable", "lang_code": "b", "lang": "en-gb", "gender": "male", "grade": "C", "f0_hz": null, "centroid_hz": null, "timbre": "Storybook British male", "best_for": "Narrative explainers, audiobooks, creative launches"},
+      {"id": "bm_lewis", "lang_code": "b", "lang": "en-gb", "gender": "male", "grade": "D+", "f0_hz": null, "centroid_hz": null, "timbre": "Lower-grade British male", "best_for": "Drafts only (prefer bm_george)"},
+      {"id": "bm_daniel", "lang_code": "b", "lang": "en-gb", "gender": "male", "grade": "D", "f0_hz": 120, "centroid_hz": 1450, "timbre": "Least measured pitch movement (flat steady)", "best_for": "Technical screen-read drafts only"},
+      {"id": "jf_alpha", "lang_code": "j", "lang": "ja", "gender": "female", "grade": "C+", "f0_hz": null, "centroid_hz": null, "timbre": "Clear Japanese female (CC BY)", "best_for": "Japanese explainer drafts"},
+      {"id": "jf_gongitsune", "lang_code": "j", "lang": "ja", "gender": "female", "grade": "C", "f0_hz": null, "centroid_hz": null, "timbre": "Storytelling Japanese female (CC BY)", "best_for": "Japanese narrative drafts"},
+      {"id": "jf_tebukuro", "lang_code": "j", "lang": "ja", "gender": "female", "grade": "C", "f0_hz": null, "centroid_hz": null, "timbre": "Gentle Japanese female (CC BY)", "best_for": "Japanese calm product drafts"},
+      {"id": "jf_nezumi", "lang_code": "j", "lang": "ja", "gender": "female", "grade": "C-", "f0_hz": null, "centroid_hz": null, "timbre": "Short-data Japanese female (CC BY)", "best_for": "Short Japanese drafts"},
+      {"id": "jm_kumo", "lang_code": "j", "lang": "ja", "gender": "male", "grade": "C-", "f0_hz": null, "centroid_hz": null, "timbre": "Short-data Japanese male (CC BY)", "best_for": "Japanese male drafts"},
+      {"id": "zf_xiaobei", "lang_code": "z", "lang": "zh", "gender": "female", "grade": "D", "f0_hz": null, "centroid_hz": null, "timbre": "Mandarin female draft voice", "best_for": "Mandarin timing drafts (prefer Qwen3 for final)"},
+      {"id": "zf_xiaoni", "lang_code": "z", "lang": "zh", "gender": "female", "grade": "D", "f0_hz": null, "centroid_hz": null, "timbre": "Mandarin female draft voice", "best_for": "Mandarin timing drafts (prefer Qwen3 for final)"},
+      {"id": "zf_xiaoxiao", "lang_code": "z", "lang": "zh", "gender": "female", "grade": "D", "f0_hz": null, "centroid_hz": null, "timbre": "Mandarin female draft voice", "best_for": "Mandarin timing drafts (prefer Qwen3 for final)"},
+      {"id": "zf_xiaoyi", "lang_code": "z", "lang": "zh", "gender": "female", "grade": "D", "f0_hz": null, "centroid_hz": null, "timbre": "Mandarin female draft voice", "best_for": "Mandarin timing drafts (prefer Qwen3 for final)"},
+      {"id": "zm_yunjian", "lang_code": "z", "lang": "zh", "gender": "male", "grade": "D", "f0_hz": null, "centroid_hz": null, "timbre": "Mandarin male draft voice", "best_for": "Mandarin timing drafts (prefer Qwen3 for final)"},
+      {"id": "zm_yunxi", "lang_code": "z", "lang": "zh", "gender": "male", "grade": "D", "f0_hz": null, "centroid_hz": null, "timbre": "Mandarin male draft voice", "best_for": "Mandarin timing drafts (prefer Qwen3 for final)"},
+      {"id": "zm_yunxia", "lang_code": "z", "lang": "zh", "gender": "male", "grade": "D", "f0_hz": null, "centroid_hz": null, "timbre": "Mandarin male draft voice", "best_for": "Mandarin timing drafts (prefer Qwen3 for final)"},
+      {"id": "zm_yunyang", "lang_code": "z", "lang": "zh", "gender": "male", "grade": "D", "f0_hz": null, "centroid_hz": null, "timbre": "Mandarin male draft voice", "best_for": "Mandarin timing drafts (prefer Qwen3 for final)"},
+      {"id": "ef_dora", "lang_code": "e", "lang": "es", "gender": "female", "grade": "ungraded", "f0_hz": null, "centroid_hz": null, "timbre": "Spanish female narrator", "best_for": "Spanish quick explainers (prefer Orpheus maria for emotion)"},
+      {"id": "em_alex", "lang_code": "e", "lang": "es", "gender": "male", "grade": "ungraded", "f0_hz": null, "centroid_hz": null, "timbre": "Spanish male narrator", "best_for": "Spanish quick explainers (prefer Orpheus javi/sergio for emotion)"},
+      {"id": "em_santa", "lang_code": "e", "lang": "es", "gender": "male", "grade": "ungraded", "f0_hz": null, "centroid_hz": null, "timbre": "Spanish novelty male", "best_for": "Seasonal promos only"},
+      {"id": "ff_siwis", "lang_code": "f", "lang": "fr", "gender": "female", "grade": "B-", "f0_hz": null, "centroid_hz": null, "timbre": "Clear SIWIS French female (CC BY)", "best_for": "Clean French product explainers and drafts"},
+      {"id": "hf_alpha", "lang_code": "h", "lang": "hi", "gender": "female", "grade": "C", "f0_hz": null, "centroid_hz": null, "timbre": "Hindi female narrator", "best_for": "Hindi SMB explainer drafts and fast local previews"},
+      {"id": "hf_beta", "lang_code": "h", "lang": "hi", "gender": "female", "grade": "C", "f0_hz": null, "centroid_hz": null, "timbre": "Alternate Hindi female narrator", "best_for": "Hindi second speaker or alternate client brand tone"},
+      {"id": "hm_omega", "lang_code": "h", "lang": "hi", "gender": "male", "grade": "C", "f0_hz": null, "centroid_hz": null, "timbre": "Hindi male narrator", "best_for": "Hindi tech/business explainer drafts"},
+      {"id": "hm_psi", "lang_code": "h", "lang": "hi", "gender": "male", "grade": "C", "f0_hz": null, "centroid_hz": null, "timbre": "Alternate Hindi male narrator", "best_for": "Hindi alternate male persona for client variety"},
+      {"id": "if_sara", "lang_code": "i", "lang": "it", "gender": "female", "grade": "C", "f0_hz": null, "centroid_hz": null, "timbre": "Italian female narrator", "best_for": "Italian quick explainers (prefer Orpheus giulia for emotion)"},
+      {"id": "im_nicola", "lang_code": "i", "lang": "it", "gender": "male", "grade": "C", "f0_hz": null, "centroid_hz": null, "timbre": "Italian male narrator", "best_for": "Italian quick explainers (prefer Orpheus pietro/carlo for emotion)"},
+      {"id": "pf_dora", "lang_code": "p", "lang": "pt-br", "gender": "female", "grade": "ungraded", "f0_hz": null, "centroid_hz": null, "timbre": "Brazilian Portuguese female", "best_for": "PT-BR explainer drafts"},
+      {"id": "pm_alex", "lang_code": "p", "lang": "pt-br", "gender": "male", "grade": "ungraded", "f0_hz": null, "centroid_hz": null, "timbre": "Brazilian Portuguese male", "best_for": "PT-BR explainer drafts"},
+      {"id": "pm_santa", "lang_code": "p", "lang": "pt-br", "gender": "male", "grade": "ungraded", "f0_hz": null, "centroid_hz": null, "timbre": "Brazilian Portuguese novelty male", "best_for": "Seasonal promos only"}
+    ],
+    "indextts25_axis_order": ["happy", "angry", "sad", "afraid", "disgusted", "melancholic", "surprised", "calm"],
+    "indextts25_profiles": [
+      {"id": "warm_founder", "emo_vector": [0.35, 0.0, 0.0, 0.0, 0.0, 0.0, 0.05, 0.6], "best_for": "Trustworthy founder narration, agency demos, SMB value videos"},
+      {"id": "excited_launch", "emo_vector": [0.75, 0.0, 0.0, 0.0, 0.0, 0.0, 0.25, 0.0], "best_for": "Fast product launches, countdown reveals, social hooks"},
+      {"id": "calm_enterprise", "emo_vector": [0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.9], "best_for": "B2B ERP demos, finance, clinics, architectural 3D walkthroughs"},
+      {"id": "empathetic_problem", "emo_vector": [0.0, 0.0, 0.25, 0.0, 0.0, 0.25, 0.0, 0.5], "best_for": "Opening pain-point act before shifting into solution energy"}
+    ],
+    "dia_templates": [
+      {
+        "id": "customer_vs_founder",
+        "cues": ["(laughs)", "(sighs)", "(chuckles)", "(clears throat)"],
+        "sample": "[S1] Wait, we still track every invoice in five different spreadsheets. (sighs) [S2] That ends today. One dashboard, zero monthly per-user fees. [S1] (chuckles) Seriously? Show me the preview. [S2]",
+        "best_for": "15-30s problem/solution social ads for SMBs and SaaS"
+      },
+      {
+        "id": "two_host_podcast_demo",
+        "cues": ["(chuckles)", "(laughs)", "(gasps)"],
+        "sample": "[S1] Okay, tell me how fast I can actually launch this site. [S2] Five days, plus a full promo video included. [S1] (laughs) And no monthly agency retainer? [S2] Zero. [S1]",
+        "best_for": "Native-feeling X/YouTube/Reels podcast-clip ads"
+      }
+    ]
+  },
+  "casting_presets": [
+    {
+      "id": "saas_founder_launch",
+      "label": "SaaS & Dev-Tool Flagship Launch",
+      "primary": {"model": "qwen3", "voice": "Ryan", "notes": "Dynamic rhythmic drive with per-act instruct control"},
+      "backup": {"model": "orpheus", "voice": "dan"},
+      "duck_db": -8.5,
+      "music_gain_with_vo": 0.78,
+      "pacing_tip": "Use crisp pauses before the offer line; spell out numbers in words.",
+      "client_types": ["SaaS", "dev tools", "AI apps", "flagship studio demos"]
+    },
+    {
+      "id": "saas_modern_female",
+      "label": "Modern Female Tech Brand",
+      "primary": {"model": "orpheus", "voice": "tara", "notes": "Top-ranked Orpheus conversational realism; natural micro-pauses"},
+      "backup": {"model": "qwen3-design", "voice": "founder_crisp_female"},
+      "duck_db": -8.5,
+      "music_gain_with_vo": 0.76,
+      "pacing_tip": "Add at most one subtle <chuckle> tag on a friendly punchline.",
+      "client_types": ["design tools", "productivity SaaS", "fintech", "creator apps"]
+    },
+    {
+      "id": "bd_smb_bangla",
+      "label": "Bangladesh Local SMB (Bangla)",
+      "primary": {"model": "human_adobe", "voice": "phone_bn", "notes": "100% commercial-safe authentic Dhaka Bangla via Adobe Podcast Enhance v2"},
+      "backup": {"model": "human_adobe", "voice": "phone_en"},
+      "duck_db": -9.0,
+      "music_gain_with_vo": 0.72,
+      "pacing_tip": "Record 15 cm from phone mic with soft fabric behind you; pass --no-polish.",
+      "client_types": ["BD restaurants", "clinics", "shops", "coaching centers", "real estate"]
+    },
+    {
+      "id": "bd_smb_english",
+      "label": "Bangladesh Export & English SMB",
+      "primary": {"model": "qwen3-design", "voice": "south_asian_english", "notes": "Relatable clear South Asian founder persona for global trust"},
+      "backup": {"model": "qwen3", "voice": "Aiden"},
+      "duck_db": -8.5,
+      "music_gain_with_vo": 0.78,
+      "pacing_tip": "Use short plain sentences at a 5th to 7th grade reading level.",
+      "client_types": ["BD agencies", "garment exporters", "IT consultancies", "local B2B"]
+    },
+    {
+      "id": "luxury_3d_hardware",
+      "label": "Luxury 3D Product & Hardware Reveal",
+      "primary": {"model": "qwen3-design", "voice": "deep_trailer_male", "notes": "Controlled baritone suited for dark obsidian Blender 3D hero cuts"},
+      "backup": {"model": "orpheus", "voice": "leo"},
+      "duck_db": -9.5,
+      "music_gain_with_vo": 0.80,
+      "pacing_tip": "Keep word count sparse so camera orbits and bass hits breathe.",
+      "client_types": ["watches", "perfumes", "audio gear", "3D hardware teasers"]
+    },
+    {
+      "id": "b2b_enterprise_erp",
+      "label": "B2B Operations & Mini-ERP Walkthrough",
+      "primary": {"model": "qwen3-design", "voice": "calm_b2b_advisor", "notes": "Calm authority with clear phrasing around prices and savings"},
+      "backup": {"model": "orpheus", "voice": "mia"},
+      "duck_db": -9.0,
+      "music_gain_with_vo": 0.72,
+      "pacing_tip": "Pause briefly after stating zero monthly per-user fees.",
+      "client_types": ["wholesale", "manufacturing", "logistics", "clinic management", "ERP"]
+    },
+    {
+      "id": "energetic_social_reel",
+      "label": "9:16 Reels, Shorts & TikTok Hook",
+      "primary": {"model": "orpheus", "voice": "jess", "notes": "Youthful upbeat energy built to hold first 3 seconds on mobile"},
+      "backup": {"model": "qwen3-design", "voice": "energetic_social_female"},
+      "duck_db": -8.0,
+      "music_gain_with_vo": 0.80,
+      "pacing_tip": "Front-load the outcome inside the first 1.5 seconds.",
+      "client_types": ["ecommerce drops", "DTC brands", "creator products", "paid social ads"]
+    },
+    {
+      "id": "calm_wellness_edtech",
+      "label": "Wellness, Healthcare & EdTech",
+      "primary": {"model": "orpheus", "voice": "leah", "notes": "Warm gentle delivery that builds immediate viewer comfort"},
+      "backup": {"model": "qwen3-design", "voice": "friendly_storyteller"},
+      "duck_db": -9.5,
+      "music_gain_with_vo": 0.70,
+      "pacing_tip": "Lower music bed slightly so soft consonants stay clear on phone speakers.",
+      "client_types": ["clinics", "courses", "wellness apps", "nonprofits"]
+    },
+    {
+      "id": "podcast_dialogue_ad",
+      "label": "Two-Speaker Dialogue & Podcast Ad",
+      "primary": {"model": "dia", "voice": "customer_vs_founder", "notes": "Single-pass [S1]/[S2] banter with natural reactions"},
+      "backup": {"model": "dia", "voice": "two_host_podcast_demo"},
+      "duck_db": -9.0,
+      "music_gain_with_vo": 0.68,
+      "pacing_tip": "Generate whole conversation in one clip to preserve reactive timing.",
+      "client_types": ["X video ads", "cold-traffic problem/solution skits", "podcast intros"]
+    },
+    {
+      "id": "exact_timing_dub",
+      "label": "Frame-Locked Client Dub & Tight Slot",
+      "primary": {"model": "indextts25", "voice": "warm_founder", "notes": "Explicit duration_factor (0.5x-2.0x) and 8-axis emo_vector"},
+      "backup": {"model": "qwen3", "voice": "Ryan"},
+      "duck_db": -8.5,
+      "music_gain_with_vo": 0.76,
+      "pacing_tip": "Keep duration_factor between 0.85 and 1.15 to avoid rushed phrasing.",
+      "client_types": ["localized video dubs", "tight 15s ad slots", "custom client voice clones"]
+    },
+    {
+      "id": "fast_laptop_4gb_draft",
+      "label": "Instant Draft & Pacing Check (4GB Laptop / CPU)",
+      "primary": {"model": "kokoro", "voice": "af_heart", "notes": "Official grade A; instant local render on RTX 3050 4GB or CPU"},
+      "backup": {"model": "kokoro", "voice": "bf_emma"},
+      "duck_db": -8.5,
+      "music_gain_with_vo": 0.76,
+      "pacing_tip": "Lock script length with Kokoro before upgrading final delivery to Qwen3 or Orpheus.",
+      "client_types": ["client preview drafts", "script timing checks", "low-VRAM laptop edits"]
+    },
+    {
+      "id": "multilingual_global",
+      "label": "Multilingual International Campaign",
+      "primary": {"model": "orpheus", "voice": "sergio", "notes": "Swap language pack GGUF (FR/DE/ES/IT/KO/HI/ZH) for native cadence"},
+      "backup": {"model": "qwen3", "voice": "Sohee"},
+      "duck_db": -8.5,
+      "music_gain_with_vo": 0.76,
+      "pacing_tip": "Match voice native language directly (for example pierre/amelie FR, jana/thomas DE, ऋतिका HI).",
+      "client_types": ["European SaaS", "Japanese/Korean apps", "Hindi campaigns", "global brands"]
+    }
+  ],
+  "blocked_models": [
+    {"name": "ehzawad/orpheus-bangla-emotional-tts", "reason": "Research-Only Non-Commercial License 1.0 (written permission required). Use human_adobe for Bangla ads."},
+    {"name": "ElevenLabs Free Tier", "reason": "No commercial license and requires title credit (paid Starter plan required for commercial rights)."},
+    {"name": "F5-TTS pretrained weights", "reason": "Code is MIT, but pretrained Emilia dataset weights are CC-BY-NC-4.0 (non-commercial)."},
+    {"name": "Coqui XTTS-v2", "reason": "Non-commercial CPML license."},
+    {"name": "Fish Audio S2-Pro / Higgs TTS 3", "reason": "Non-commercial / research-only weights and heavy VRAM requirements."},
+    {"name": "Chatterbox", "reason": "Retired Aug 2026 and embeds Resemble Perth audio watermarks in every clip."}
+  ]
+}

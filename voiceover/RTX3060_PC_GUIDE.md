@@ -19,6 +19,31 @@ Make sure Python is 3.10 to 3.12 and `ffmpeg` / `ffprobe` are on `PATH`.
 
 ---
 
+## Quick Start: Browse, Cast & Audition All Models/Voices
+
+See `voiceover/VOICE_CASTING_MEMO.md` for the full breakdown of every commercial-safe voice and which client video it fits.
+
+```powershell
+# List all 6 commercial-safe workflows and blocked models
+python voiceover/studio_vo.py --list-models
+
+# List all 12 client personalization casting presets
+python voiceover/studio_vo.py --list-casts
+
+# Browse every verified voice (or filter by model / language)
+python voiceover/studio_vo.py --list-voices --model all
+python voiceover/studio_vo.py --list-voices --model kokoro --lang en
+python voiceover/studio_vo.py --list-voices --model orpheus --lang hi
+
+# Audition 3 voices side-by-side on one client line
+python voiceover/studio_vo.py --audition "Great businesses shouldn't look invisible online." --voices "qwen3:Ryan,orpheus:tara,kokoro:bf_emma"
+
+# Run a casting preset end-to-end and remux onto the 24s demo
+python voiceover/studio_vo.py --cast saas_founder_launch --apply-to-video docs/assets/demo_launch_16x9.mp4 --out-video out/demo_launch_16x9_vo.mp4
+```
+
+---
+
 ## Path A: Zero AI Tell (Best English & Commercial Bangla)
 
 Use your own voice recorded 15 cm from a phone mic in a quiet room (bedsheet or closet behind you kills echo).
@@ -64,11 +89,11 @@ Useful variants:
   ```powershell
   python voiceover/apply_vo.py --config voiceover/out/config_with_vo.json --video docs/assets/demo_launch_16x9.mp4 --out out/demo_launch_16x9_vo.mp4
   ```
-- **Design a brand-new narrator voice, then clone consistently across all 5 acts** (two-stage VoiceDesign -> Base):
+- **Use any of the 8 custom VoiceDesign personas** (two-stage VoiceDesign to Base clone):
   ```powershell
-  python voiceover/generate_qwen3_vo.py --mode design-clone --apply-to-video docs/assets/demo_launch_16x9.mp4 --out-video out/demo_launch_16x9_vo.mp4
+  python voiceover/studio_vo.py --model qwen3-design --voice luxury_british_female --apply-to-video docs/assets/demo_launch_16x9.mp4 --out-video out/demo_launch_16x9_vo.mp4
   ```
-- **Other built-in English speakers**: `Aiden` (sunny American male) or try `Vivian`, `Serena`, `Sohee` for alternate personas.
+- **Built-in speakers (9 total)**: `Ryan`, `Aiden`, `Vivian`, `Serena`, `Uncle_Fu`, `Dylan`, `Eric`, `Ono_Anna`, `Sohee`.
 - **Interactive Gradio Web UI** (audition prompts manually):
   ```powershell
   qwen-tts-demo Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice --ip 127.0.0.1 --port 8000
@@ -82,16 +107,65 @@ Useful variants:
 
 ---
 
-## Path C: Orpheus TTS 3B Q8_0 GGUF (Apache 2.0, Laughter & Sigh Tags)
+## Path C: Orpheus TTS 3B Q8_0 GGUF (Apache 2.0, 25 Voices + Emotive Tags)
 
-Best alternative for casual English scripts using `<laugh>`, `<chuckle>`, `<sigh>`, or `<gasp>` tags (8 voices: `tara`, `leah`, `jess`, `leo`, `dan`, `mia`, `zac`, `zoe`).
+Best alternative for casual English scripts using `<laugh>`, `<chuckle>`, `<sigh>`, or `<gasp>` tags (8 English voices led by `tara`, `leah`, `jess`, `leo`, `dan`, `mia`, `zac`, `zoe` + 17 multilingual voices in `tts_engine/inference.py`).
 
-1. Install **LM Studio** (or `llama.cpp` server) and download `lex-au/Orpheus-3b-FT-Q8_0.gguf` (Apache 2.0). Start the local API server on the Developer tab.
-2. Clone `https://github.com/Lex-au/Orpheus-FastAPI` (or `TheLocalLab/Orpheus-FastAPI-LMStudio` for out-of-the-box LM Studio defaults) and point `ORPHEUS_API_URL` at LM Studio's local server.
-3. Generate each line from `voiceover/script_demo_24s.json` via the web UI and save as `act1.wav`..`act5.wav` inside `voiceover/out/`.
-4. Mix and remux onto the demo video:
+> **Important Python note:** `Lex-au/Orpheus-FastAPI` requires **Python 3.8 to 3.11** (not Python 3.12) or Docker Compose.
+
+1. Install **LM Studio** (or `llama.cpp` server) and download `lex-au/Orpheus-3b-FT-Q8_0.gguf` (Apache 2.0, use `Q8_0` not 4-bit to preserve emotion). Start the local API server on the Developer tab.
+2. Clone `https://github.com/Lex-au/Orpheus-FastAPI` (or `TheLocalLab/Orpheus-FastAPI-LMStudio`) inside a Python 3.11 venv (or use Docker Compose) and point `ORPHEUS_API_URL` at LM Studio's local server.
+3. Generate and remux straight from `studio_vo.py` (default endpoint `http://127.0.0.1:5005/v1/audio/speech`):
 ```powershell
-python voiceover/apply_vo.py --cues-dir voiceover/out --video docs/assets/demo_launch_16x9.mp4 --out out/demo_launch_16x9_vo.mp4
+python voiceover/studio_vo.py --model orpheus --voice tara --apply-to-video docs/assets/demo_launch_16x9.mp4 --out-video out/demo_launch_16x9_vo.mp4
+```
+
+---
+
+## Path D: Kokoro-82M (Apache 2.0, 54 Voices, Works on 4GB Laptop & CPU)
+
+Runs fast with `<1 GB` VRAM. Great for locking script timing right now on your RTX 3050 4GB laptop before rendering the final emotional cut on the RTX 3060 12GB PC.
+
+```powershell
+python -m venv .venv-kokoro
+.\.venv-kokoro\Scripts\Activate.ps1
+pip install -U kokoro soundfile torch
+# Also install espeak-ng on Windows from its GitHub releases MSI
+
+# Solo voice or weighted blend
+python voiceover/studio_vo.py --model kokoro --voice "af_heart(0.6)+af_bella(0.4)" --apply-to-video docs/assets/demo_launch_16x9.mp4 --out-video out/demo_kokoro_draft.mp4
+```
+
+---
+
+## Path E: IndexTTS-2.5 (Exact Duration Control + 8-Axis Emotion Vector)
+
+Commercial-safe under bilibili's Model Use License Agreement while below **100M MAU** and **RMB 1B annual revenue** (do not use outputs to train competing AI models). Needs ~6 GB VRAM (`bf16`, RTX 3060 12GB).
+
+```powershell
+# Isolated clone beside IKARUSMotion (requires Python 3.10-3.11 + uv)
+git clone https://github.com/index-tts/index-tts.git ..\index-tts
+cd ..\index-tts
+uv sync --all-extras
+cd ..\IKARUSMotion
+
+# Run with exact duration factor and built-in emotion preset
+python voiceover/studio_vo.py --model indextts25 --ref-audio voiceover/recordings/ref_clean.wav --emo-vector warm_founder --duration-factor 0.96 --apply-to-video docs/assets/demo_launch_16x9.mp4 --out-video out/demo_indextts_vo.mp4
+```
+
+---
+
+## Path F: Nari Labs Dia 1.6B (Apache 2.0, Two-Speaker Dialogue Ads)
+
+English-only single-pass `[S1]`/`[S2]` conversational dialogue with `(laughs)`, `(sighs)`, and `(chuckles)`. Needs ~4.4 GB VRAM (`bf16`, RTX 3060 12GB; no fast CPU fallback).
+
+```powershell
+python -m venv .venv-dia
+.\.venv-dia\Scripts\Activate.ps1
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
+pip install git+https://github.com/huggingface/transformers.git soundfile
+
+python voiceover/studio_vo.py --model dia --voice customer_vs_founder --apply-to-video docs/assets/demo_launch_16x9.mp4 --out-video out/demo_dia_vo.mp4
 ```
 
 ---

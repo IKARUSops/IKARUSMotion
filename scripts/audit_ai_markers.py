@@ -7,6 +7,9 @@ TARGETS = [
     ROOT / "docs/index.html",
     ROOT / "templates/saas_launch/config.json",
     ROOT / "voiceover/script_demo_24s.json",
+    ROOT / "voiceover/voice_catalog.json",
+    ROOT / "voiceover/VOICE_CASTING_MEMO.md",
+    ROOT / "voiceover/RTX3060_PC_GUIDE.md",
     ROOT / "brand/X_PROFILE_SETUP.md",
     ROOT / "outreach/dm_templates.md",
 ]

@@ -28,23 +28,26 @@ Must pass with **0 violations**.
 - Keep the hero immediately visible on first paint (never gate LCP behind `opacity: 0`), include a passive `scroll` + `hashchange` fallback for `.reveal` elements, respect `prefers-reduced-motion`, and step-scroll before Playwright `full_page=True` captures.
 - Use `object-fit: contain` (on matching dark ground) for UI screenshot thumbnails inside bento/video cards so left-aligned headlines are never clipped.
 - Use `voiceover/mixer.py` (85 Hz HPF, `-1.8 dB` 260 Hz cut, `+2.2 dB` 3 kHz boost, RMS compression, `-8.5 dB` sidechain music ducking) via optional `"voiceover"` config fields in `templates/saas_launch/audio.py` and `templates/blender_hero/audio.py`; spell out numbers/prices in words for TTS scripts (`twenty-five dollars`).
-- Keep client voiceovers **commercial-safe and `$0`**: human phone read + free Adobe Podcast Enhance Speech v2 (best English & commercial Bangla), **Qwen3-TTS 1.7B** (`Apache 2.0`, RTX 3060 12GB, `sdpa` fallback when `flash_attn` is absent), or **Orpheus TTS 3B `Q8_0` GGUF** (`Apache 2.0`, LM Studio + `Orpheus-FastAPI`).
+- Keep client voiceovers **commercial-safe and `$0`**: human phone read + free Adobe Podcast Enhance Speech v2 (best English & commercial Bangla), **Qwen3-TTS 1.7B** (`Apache 2.0`, RTX 3060 12GB, `sdpa` fallback when `flash_attn` is absent), **Orpheus TTS 3B `Q8_0` GGUF** (`Apache 2.0`, 25 voices in `inference.py`, Python 3.8-3.11 or Docker for `Orpheus-FastAPI`), **Kokoro-82M** (`Apache 2.0`, 54 voices + weighted blending, instant 4GB laptop/CPU timing drafts), **IndexTTS-2.5** (bilibili license: commercial OK under `100M` MAU and `RMB 1B` revenue; `duration_factor` + 8-axis `emo_vector`), and **Dia 1.6B** (`Apache 2.0`, English `[S1]`/`[S2]` dialogue ads).
+- Use `voiceover/studio_vo.py` backed by `voiceover/voice_catalog.json` and `voiceover/VOICE_CASTING_MEMO.md` to browse, cast (`--cast`), and audition (`--audition`) voices personalized to each client buyer type.
 
 ## Don'ts (AI Markers & Traps)
 - No synthetic sine-wave chime/pop ("tao tao"), staggered shimmer arpeggio pings, or mechanical click/typing SFX in launch videos; stick to clean musical grooves, filtered swooshes, low sub hits, and a single resolving chord.
 - No non-commercial or watermarked voices for paid client work: never use `ehzawad/orpheus-bangla-emotional-tts` (Research-Only 1.0), ElevenLabs Free Tier, F5-TTS pretrained weights (CC-BY-NC-4.0), Coqui XTTS-v2 (CPML), Fish Audio S2-Pro / Higgs TTS 3, or Chatterbox (retired Aug 2026 + Perth watermark).
+- No trusting unverified voice adjectives for Kokoro (`am_fenrir` measures `134 Hz` mid-high while `am_onyx` is the true `83 Hz` bass; speed saturates near `2.2x`; clip length varies up to `77%` across voices).
+- No running `IndexTTS-2.5` with `use_emo_text=True` unless `use_qwen_emo=True` is passed (`studio_vo.py` sets this automatically).
 - No eyebrow biscuit pills or pulsing dots above headings (`U1`, `U10`).
 - No decorative `01 / 02 / 03` equal-card grids or floating `BEST START` badges (`U2`, `U23`).
 - No arrows (`->` / `→`) on buttons or links (`U21`).
-- No em dashes (`—`) in `docs/index.html`, video configs, voiceover scripts, X guides, or outreach copy.
+- No em dashes (`—`) in `docs/index.html`, video configs, voiceover scripts/catalog/memo/guides, X guides, or outreach copy.
 - No AI buzzwords (`deterministic`, `seamless`, `elevate`, `delve`, `tapestry`, `unleash`, `cutting-edge`, `game-changer`, `revolutionize`, `next-gen`, `powered by`, `bloat`).
 - No purple/indigo hex defaults, gradient headline text, `backdrop-filter`, decorative UI emojis, `font-weight: 800/900`, or leaked hex codes/build notes in `<footer>`.
 - No nested bordered boxes inside bordered cards (`U28`).
 - No assuming Stripe, PayPal, Upwork Connects, or paid Slurm/cloud GPU farms.
 
 ## Hardware & Environment Notes
-- **RTX 3060 12GB:** Blender 4.5 LTS Cycles OptiX 3D hero renders (`templates/blender_hero/`) + NVENC + **Qwen3-TTS 1.7B** (`CustomVoice`/`VoiceDesign`/`Base`, emotional `instruct` control) or **Orpheus 3B `Q8_0` GGUF**.
-- **RTX 3050 4GB:** Fast 2D preview/parallel worker (`Qwen3-TTS 0.6B-CustomVoice` fits VRAM but **drops `instruct` emotion control**; use 12GB PC for emotional TTS).
-- **Windows compatibility:** `templates/saas_launch/render.py` auto-discovers Chrome on Linux/Windows and falls back to Playwright Chromium; `voiceover/generate_qwen3_vo.py` auto-falls back to PyTorch `sdpa` when `flash_attn` is absent.
+- **RTX 3060 12GB:** Blender 4.5 LTS Cycles OptiX 3D hero renders (`templates/blender_hero/`) + NVENC + **Qwen3-TTS 1.7B** (`CustomVoice`/`VoiceDesign`/`Base`), **Orpheus 3B `Q8_0` GGUF**, **IndexTTS-2.5** (`~6 GB` bf16), and **Dia 1.6B** (`~4.4 GB` bf16).
+- **RTX 3050 4GB:** Fast 2D preview/parallel worker + **Kokoro-82M** (`<1 GB` VRAM, 54 voices, instant timing drafts). (`Qwen3-TTS 0.6B-CustomVoice` fits VRAM but **drops `instruct` emotion control**; use 12GB PC for emotional TTS.)
+- **Windows compatibility:** `templates/saas_launch/render.py` auto-discovers Chrome on Linux/Windows and falls back to Playwright Chromium; `voiceover/generate_qwen3_vo.py` auto-falls back to PyTorch `sdpa` when `flash_attn` is absent; `Orpheus-FastAPI` needs Python 3.8-3.11 (not 3.12) or Docker.
 - **Ubuntu 24.04 cloud VM:** `bloodshot v0.1.1` Linux binary needs FFmpeg 8 shared libs (`libavcodec.so.62`, etc.) + `libexif.so.12` (not in Ubuntu 24.04 apt `6.1.1`); primary 2D stack uses Chrome + Playwright + JPEG pipe + FFmpeg + NumPy/SciPy.
 - **Reference videos in remote mode:** Upload via temporary GitHub Releases (`gh release download`) since remote chat rejects `.mp4`/`.mp3` uploads and YouTube blocks sandbox playback with bot checks.
