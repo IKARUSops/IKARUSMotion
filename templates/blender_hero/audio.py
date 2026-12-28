@@ -43,10 +43,14 @@ def impact(dur=1.9):
     air = filt(rng.standard_normal(len(t)), 2200.0, "low") * np.exp(-6.5 * t) * 0.22
     return body + air
 
-def shimmer(m, dur=2.2):
+def resolve_chord(notes, dur=2.2):
     t = span(dur)
-    f = midi_hz(m)
-    return (np.sin(TAU * f * t) * np.exp(-1.9 * t) + 0.35 * np.sin(TAU * f * 2.0 * t) * np.exp(-3.4 * t)) * np.minimum(1.0, t / 0.015)
+    env = np.minimum(1.0, t / 0.025) * np.exp(-2.1 * t)
+    s = np.zeros_like(t)
+    for m in notes:
+        f = midi_hz(m)
+        s += 0.65 * np.sin(TAU * f * t) + 0.25 * np.sin(TAU * f * 2.0 * t + 0.2) + 0.10 * np.sin(TAU * f * 3.0 * t)
+    return filt(s / max(1, len(notes)), 1800.0, "low") * env
 
 # Deep cinematic drone + rising harmonic swell
 put(swell(DUR * 0.65, [midi_hz(38), midi_hz(45), midi_hz(50)], 0.28), 0.0, 1.0, 0.5)
@@ -58,14 +62,22 @@ rise = span(min(2.2, lock_t))
 u = rise / rise[-1]
 put(filt(rng.standard_normal(len(rise)), 1400.0, "high") * (u ** 2.4) * 0.22, lock_t - rise[-1], 1.0, 0.5)
 
-# Impact + glass chord at lockup
+# Impact + single clean resolving chord at lockup (no staggered ping arpeggio)
 put(impact(max(1.2, DUR - lock_t)), lock_t, 0.45, 0.5)
-for i, m in enumerate([62, 69, 74, 78]):
-    put(shimmer(m, max(1.0, DUR - lock_t - 0.05)), lock_t + i * 0.04, 0.14, 0.35 + i * 0.1)
+put(resolve_chord([50, 57, 62, 69, 74], max(1.0, DUR - lock_t - 0.05)), lock_t + 0.02, 0.26, 0.5)
+
+# Optional voiceover + automatic sidechain music ducking
+has_vo = bool(cfg.get("voiceover"))
+if has_vo:
+    root_dir = str(pathlib.Path(__file__).resolve().parents[2])
+    if root_dir not in sys.path:
+        sys.path.insert(0, root_dir)
+    from voiceover.mixer import mix_voiceover
+    mix = mix_voiceover(mix, cfg, cfg_path, SR)
 
 fade_out = int(0.45 * SR)
 mix[:, -fade_out:] *= np.linspace(1.0, 0.0, fade_out)
-mix = np.tanh(mix * 1.1)
+mix = np.tanh(mix * (1.08 if has_vo else 1.1))
 peak = float(np.max(np.abs(mix)))
 assert np.isfinite(peak) and peak > 1e-3 and mix.shape == (2, N_SAMPLES), f"Bad audio: peak={peak}, shape={mix.shape}"
 out_path.parent.mkdir(parents=True, exist_ok=True)

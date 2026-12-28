@@ -151,12 +151,21 @@ end_dur = max(1.0, DUR - A4 - 0.1)
 put(sub_hit(min(1.1, end_dur)), A4 + 0.02, 0.46, 0.5)
 put(stab_chord([50, 57, 62, 69, 74], min(1.35, end_dur), decay=2.8), A4 + 0.03, 0.24, 0.5)
 
+# Optional voiceover + automatic sidechain music ducking
+has_vo = bool(cfg.get("voiceover"))
+if has_vo:
+    root_dir = str(pathlib.Path(__file__).resolve().parents[2])
+    if root_dir not in sys.path:
+        sys.path.insert(0, root_dir)
+    from voiceover.mixer import mix_voiceover
+    mix = mix_voiceover(mix, cfg, cfg_path, SR)
+
 # Edge fades & clean loudness ceiling
 fi = int(0.015 * SR)
 fo = int(0.45 * SR)
 mix[:, :fi] *= np.linspace(0.0, 1.0, fi)
 mix[:, -fo:] *= np.linspace(1.0, 0.0, fo)
-mix = np.tanh(mix * 1.18)
+mix = np.tanh(mix * (1.08 if has_vo else 1.18))
 peak = float(np.max(np.abs(mix)))
 assert np.isfinite(peak) and peak > 1e-3 and mix.shape == (2, N_SAMPLES), f"Bad audio: peak={peak}, shape={mix.shape}"
 pcm = np.clip(mix.T / peak * 0.87, -1.0, 1.0)

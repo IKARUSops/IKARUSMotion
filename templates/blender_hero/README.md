@@ -13,9 +13,10 @@ bash templates/blender_hero/render.sh templates/blender_hero/product.json out/he
 
 ## Run (Windows PowerShell)
 ```powershell
-python templates/blender_hero/audio.py templates/blender_hero/product.json build/audio.wav
+New-Item -ItemType Directory -Force out, templates/blender_hero/build | Out-Null
+python templates/blender_hero/audio.py templates/blender_hero/product.json templates/blender_hero/build/audio.wav
 blender -b --python-exit-code 1 -P templates/blender_hero/scene.py -a -- templates/blender_hero/product.json
-ffmpeg -y -framerate 30 -i templates/blender_hero/build/f%04d.png -i build/audio.wav -c:v h264_nvenc -cq 19 -pix_fmt yuv420p -c:a aac -b:a 192k out/hero_3d.mp4
+ffmpeg -y -framerate 30 -i templates/blender_hero/build/f%04d.png -i templates/blender_hero/build/audio.wav -c:v h264_nvenc -preset p5 -cq 19 -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 192k -movflags +faststart out/hero_3d.mp4
 ```
 
-Set `"model_path": "/path/to/client_product.glb"` in `product.json` to swap in a client's real product mesh.
+Set `"model_path": "/path/to/client_product.glb"` in `product.json` to swap in a client's real product mesh. Add `"voiceover": "path/to/vo.wav"` (or a cue list matching `voiceover/script_demo_24s.json`) to layer voiceover with automatic sidechain music ducking.

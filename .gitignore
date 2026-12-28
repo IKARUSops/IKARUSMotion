@@ -8,6 +8,12 @@ __pycache__/
 .DS_Store
 *.log
 nanolize-runs/
+.venv/
+venv/
+voiceover/out/
+voiceover/recordings/
+*.m4a
+*.mp3
 
 # Keep published portfolio assets tracked
 !docs/assets/

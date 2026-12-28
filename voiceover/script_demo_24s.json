@@ -1,0 +1,103 @@
+{
+  "title": "IKARUS Motion 24s Demo Voiceover Script",
+  "base_config": "templates/saas_launch/config.json",
+  "language": "English",
+  "default_speaker": "Ryan",
+  "design_instruct": "Warm, grounded male founder in his late twenties, clear conversational delivery, slight natural smile, clean studio microphone, no radio announcer tone.",
+  "design_ref_text": "Most good businesses lose clients in the first five seconds, just because their online presence feels dated. We fix that in days, not months.",
+  "mix": {
+    "duck_db": -8.5,
+    "vo_gain": 1.0,
+    "music_gain_with_vo": 0.78,
+    "vo_polish": true
+  },
+  "cues": [
+    {
+      "id": "act1",
+      "file": "act1.wav",
+      "at": 0.25,
+      "max_dur": 2.40,
+      "gain": 1.0,
+      "trim_silence": true,
+      "text": "Great businesses shouldn't look invisible online.",
+      "instruct": "Warm, grounded founder voice, slight empathetic tone, natural conversational pace, clean studio mic."
+    },
+    {
+      "id": "act2",
+      "file": "act2.wav",
+      "at": 3.15,
+      "max_dur": 5.10,
+      "gain": 1.0,
+      "trim_silence": true,
+      "text": "Most teams lose good clients early, just because their first impression falls flat.",
+      "instruct": "Conversational and genuine, subtle emphasis on 'falls flat', steady natural rhythm, not announcer-like."
+    },
+    {
+      "id": "act3",
+      "file": "act3.wav",
+      "at": 8.95,
+      "max_dur": 5.10,
+      "gain": 1.0,
+      "trim_silence": true,
+      "text": "Ikarus Motion builds your website, your launch video, and your daily tools together.",
+      "instruct": "Confident, upbeat, friendly energy lifting slightly, crisp natural phrasing, real human cadence."
+    },
+    {
+      "id": "act4",
+      "file": "act4.wav",
+      "at": 14.70,
+      "max_dur": 5.60,
+      "gain": 1.0,
+      "trim_silence": true,
+      "text": "Simple billing and stock dashboards with zero per-user fees, and a free preview before you pay.",
+      "instruct": "Warm, reassuring, enthusiastic clarity on 'free preview before you pay', relaxed confident pace."
+    },
+    {
+      "id": "act5",
+      "file": "act5.wav",
+      "at": 20.90,
+      "max_dur": 2.85,
+      "gain": 1.0,
+      "trim_silence": true,
+      "text": "Starting at twenty-five dollars. Request your preview.",
+      "instruct": "Warm, decisive closing invitation, slight smile, grounded final cadence."
+    }
+  ],
+  "bangla_human_script": [
+    {
+      "id": "act1",
+      "at": 0.25,
+      "max_dur": 2.40,
+      "note": "Warm, calm opener. Record on phone and clean with free Adobe Podcast Enhance Speech v2.",
+      "text": "ভালো ব্যবসা অনলাইনে আড়ালে থাকা উচিত না।"
+    },
+    {
+      "id": "act2",
+      "at": 3.15,
+      "max_dur": 5.10,
+      "note": "Natural conversational tone, soft stress on প্রথম ছাপ.",
+      "text": "অনেক সময় প্রথম ছাপ ভালো না হওয়ার কারণেই ভালো কাস্টমার হাতছাড়া হয়।"
+    },
+    {
+      "id": "act3",
+      "at": 8.95,
+      "max_dur": 5.10,
+      "note": "Confident lift in energy, friendly Dhaka tone.",
+      "text": "ইকারাস মোশন একসাথে বানায় আপনার ওয়েবসাইট, প্রোমো ভিডিও, আর প্রতিদিনের কাজের সহজ টুল।"
+    },
+    {
+      "id": "act4",
+      "at": 14.70,
+      "max_dur": 5.60,
+      "note": "Reassuring warmth on কোনো মাসিক ফি নেই and ফ্রি প্রিভিউ.",
+      "text": "বিলিং আর স্টকের ড্যাশবোর্ডে কোনো প্রতি-ইউজার মাসিক ফি নেই, আর পেমেন্টের আগে পাবেন ফ্রি প্রিভিউ।"
+    },
+    {
+      "id": "act5",
+      "at": 20.90,
+      "max_dur": 2.85,
+      "note": "Grounded closing invitation.",
+      "text": "শুরু মাত্র আড়াই হাজার টাকা থেকে। ফ্রি প্রিভিউ নিন।"
+    }
+  ]
+}
