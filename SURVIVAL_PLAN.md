@@ -51,12 +51,17 @@ Just **1 single client** clears February's \$20 bill.
 
 | Tier | Deliverable | Turnaround | Global Price | Local BD Price |
 |---|---|---|---|---|
-| **Launch Teaser** | 15–20s 720p/1080p (16:9 + 9:16), kinetic hook, terminal/UI demo, synced procedural audio | 24–48h | **\$25** | **2,500–3,000 BDT** |
-| **Full Launch Film** | 30–45s (16:9 + 9:16), full feature flow, metrics/charts, optional voiceover mix | 48h | **\$50** | **5,000–6,000 BDT** |
-| **3D Product Hero Ad** | 15–25s Cycles OptiX 3D studio reveal (RTX 3060 12GB) + synced audio | 72h | **\$60** | **6,000–7,500 BDT** |
-| **Monthly Changelog Retainer** | 4× short release/feature videos per month (locks in March+ automatically) | Weekly | **\$120/mo** | **12,000 BDT/mo** |
+| **Launch Teaser** | 15–20s 720p/1080p (16:9 + 9:16), kinetic hook, terminal/UI demo, synced procedural audio | 24–48h | **\$25** | **2,500 BDT** |
+| **Full Launch Film** | 24–45s (16:9 + 9:16), full feature flow, real UI captures, optional voiceover mix | 48h | **\$50** | **5,000 BDT** |
+| **3D Product Hero Ad** | 12–20s Cycles OptiX 3D studio reveal (RTX 3060 12GB) + synced audio | 72h | **\$60** | **6,000 BDT** |
+| **Business Website (Standalone)** | Up to 5 mobile-ready pages, WhatsApp/email capture, speed setup, client-owned hosting | 4–5 days | **\$75** | **8,500 BDT** |
+| **Website + Video Launch Pack** | 1–5 page business/product site + 20s promo video (16:9 + 9:16) + search basics | 4–5 days | **\$95** | **10,500 BDT** |
+| **Mini-ERP / Business Ops System** | 1 core web module replacing paper/Excel/WhatsApp (orders, stock, dues, or bookings), `$0`/user fees | 7–14 days | **\$190** | **22,000 BDT** |
+| **Complete Digital Upgrade** | Up to 5-page website + 30s studio promo film + 2-module operations system + 30d support | 14–21 days | **\$290** | **32,000 BDT** |
+| **System & Site Care** | Backups, uptime monitoring, security updates, up to 2h monthly tweaks | Monthly | **\$30/mo** | **3,500 BDT/mo** |
+| **Monthly Content Retainer** | 4× short release/promo videos per month + ongoing page updates | Weekly | **\$120/mo** | **12,000 BDT/mo** |
 
-**The Closing Hook:** Every prospect gets a **free 8-second watermarked preview built with *their* real brand, CLI command/feature, and colors** before paying a cent.
+**The Closing Hook:** Every prospect gets a **free preview first** (an 8-second custom video cut or a clickable 1-screen site/dashboard mockup built with *their* real business name and workflow) before paying a cent.
 
 ---
 

@@ -37,6 +37,31 @@ bash outreach/make_preview.sh outreach/PROSPECT.json out/PROSPECT.mp4
 >
 > Payment via bKash, Nagad, or bank transfer. Let me know if you want the full cut.
 
-## 4. Day-3 Follow-Up (Send Once)
+## 4. Non-Tech Local Business (Website + Promo Video Launch Pack)
 
-> Following up once on the {{PRODUCT}} clip above. Happy to swap colors, copy, or screenshots if you want it ready for launch day.
+> Assalamu Alaikum {{NAME}}, I noticed {{BRAND}} handles most inquiries on Facebook.
+>
+> Having a fast website plus a short promo video makes it much easier for new buyers to check your catalog, trust your brand, and message you directly on WhatsApp.
+>
+> I put together a quick preview idea for {{BRAND}} (attached). If you like the direction, our Launch Pack covers:
+> - Mobile-friendly business website (up to 5 pages + WhatsApp inquiry button)
+> - 20-second promo video in horizontal and vertical formats for Facebook, Reels, and your homepage
+> - Delivered in 4 to 5 days for 10,500 BDT ($95 USD), paid via bKash, Nagad, bank transfer, or Payoneer
+>
+> Happy to send a free 1-screen homepage preview with your own photos and prices first.
+
+## 5. Non-Tech Business Digital Transformation (Mini-ERP / Replacing Excel & WhatsApp)
+
+> Assalamu Alaikum {{NAME}}, quick question about {{BRAND}}.
+>
+> Are you still tracking orders, stock, or unpaid customer dues across WhatsApp chats, notebooks, and Excel files? Most small teams lose an hour or more per day reconciling those numbers.
+>
+> I build simple phone-and-laptop systems tailored to one workflow (Orders and Invoices, Stock, Client Dues, or Bookings) with zero monthly per-employee license fees.
+>
+> Mini-ERP package: 22,000 BDT ($190 USD) one-time, delivered in 7 to 14 days with your old spreadsheets imported and a walkthrough for your staff. Complete Digital Upgrade (website + 30s promo video + 2-module system): 32,000 BDT ($290 USD).
+>
+> Send me a short note or sample sheet of how you track work today, and I will build a free 1-screen clickable preview before you commit.
+
+## 6. Day-3 Follow-Up (Send Once)
+
+> Following up once on the {{PRODUCT}} preview above. Happy to adjust colors, copy, or workflow details if you want to test it out.

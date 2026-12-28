@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>IKARUS Motion | Launch Videos for Software, SaaS, and 3D Products</title>
-<meta name="description" content="Launch videos for software, SaaS, and 3D products. Built from your real product UI and studio photography, delivered in 48 hours from $25." />
+<title>IKARUS Motion | Websites, Launch Videos &amp; Simple Business Systems</title>
+<meta name="description" content="Websites, launch videos, and simple Mini-ERP systems built in days. Packages from $25 (2,500 BDT) with a free preview before you pay." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -37,7 +37,7 @@
   }
   img, video { display: block; max-width: 100%; }
   button, input { font-family: inherit; }
-  a:focus-visible, button:focus-visible, input:focus-visible {
+  a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
@@ -45,7 +45,7 @@
   .mono { font-family: var(--mono); }
   .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-  /* Single-row navigation */
+  /* Single-row sticky header */
   header {
     position: sticky;
     top: 0;
@@ -85,7 +85,7 @@
   nav {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 22px;
   }
   nav a {
     color: var(--muted);
@@ -109,37 +109,43 @@
   }
   .nav-cta:hover { background: var(--accent); color: var(--ink); }
 
-  /* Hero: DFLIX title drop cue with centered red spotlight */
+  /* Asymmetric split hero: outcome + proof above the fold on 1280x720 */
   .hero {
     position: relative;
-    padding: 72px 0 48px;
-    text-align: center;
-    background: radial-gradient(560px ellipse at 50% 24%, var(--accent-glow), transparent 68%);
+    padding: 56px 0 60px;
+    background: radial-gradient(560px ellipse at 74% 48%, var(--accent-glow), transparent 68%);
+    border-bottom: 1px solid var(--line);
   }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.06fr 1fr;
+    gap: 44px;
+    align-items: center;
+  }
+  .hero-copy { min-width: 0; }
   .hero h1 {
-    font-size: clamp(44px, 7.2vw, 88px);
+    font-size: clamp(36px, 4.35vw, 56px);
     font-weight: 700;
-    letter-spacing: -0.045em;
-    line-height: 0.98;
+    letter-spacing: -0.04em;
+    line-height: 1.04;
     color: var(--ink);
     margin-bottom: 18px;
   }
   .hero h1 .red { color: var(--accent); }
   .hero-sub {
-    max-width: 680px;
-    margin: 0 auto 30px;
-    font-size: clamp(17px, 2vw, 20px);
+    max-width: 560px;
+    margin-bottom: 28px;
+    font-size: clamp(16px, 1.55vw, 18px);
     color: var(--muted);
     font-weight: 400;
-    line-height: 1.48;
+    line-height: 1.55;
   }
   .hero-actions {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 20px;
     flex-wrap: wrap;
-    justify-content: center;
-    margin-bottom: 44px;
+    margin-bottom: 32px;
   }
   .btn-primary {
     display: inline-flex;
@@ -153,6 +159,8 @@
     text-decoration: none;
     font-size: 14px;
     font-weight: 600;
+    border: none;
+    cursor: pointer;
     transition: background-color 150ms ease, color 150ms ease;
   }
   .btn-primary:hover { background: var(--accent); color: var(--ink); }
@@ -161,19 +169,40 @@
     text-decoration: none;
     font-size: 14px;
     font-weight: 500;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.24);
     padding-bottom: 2px;
     transition: color 150ms ease, border-color 150ms ease;
   }
   .link-quiet:hover { color: var(--ink); border-color: var(--accent); }
 
-  /* Framed cinema reel */
+  .hero-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+  }
+  .hero-fact strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    margin-bottom: 2px;
+  }
+  .hero-fact span {
+    font-size: 12px;
+    color: var(--quiet);
+  }
+
+  .hero-media { min-width: 0; }
   .reel {
     border-radius: 12px;
     overflow: hidden;
     background: #040405;
     border: 1px solid var(--line-strong);
-    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.72);
+    box-shadow: 0 30px 76px rgba(0, 0, 0, 0.72);
   }
   .reel video {
     width: 100%;
@@ -185,7 +214,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 12px 18px;
+    padding: 11px 16px;
     border-top: 1px solid var(--line);
     background: #0c0c0f;
     font-size: 12px;
@@ -193,7 +222,7 @@
     flex-wrap: wrap;
   }
 
-  /* Sections with inline DFLIX editorial heading */
+  /* Editorial sections */
   section.block { padding: 72px 0; }
   section.block + section.block { border-top: 1px solid var(--line); }
   .ed-head {
@@ -211,12 +240,92 @@
     line-height: 1.1;
   }
   .ed-head p {
-    font-size: clamp(16px, 1.8vw, 19px);
+    font-size: clamp(15px, 1.6vw, 18px);
     color: var(--muted);
     font-weight: 400;
   }
 
-  /* Before/After interactive compare (DFLIX Enhance cue) */
+  /* Two-path audience split and before/after operations table */
+  .track-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .track-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+  .track-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.01em;
+  }
+  .track-card h3 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .track-card p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .chk-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .chk-list li {
+    font-size: 14px;
+    color: #e4e4e7;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .chk-list li span {
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .track-action {
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  .ops-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 1px solid var(--line-strong);
+  }
+  .ops-table th, .ops-table td {
+    text-align: left;
+    padding: 16px 20px 16px 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    font-size: 14px;
+  }
+  .ops-table th {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .ops-table td:first-child { color: var(--muted); width: 44%; }
+  .ops-table td:last-child { color: var(--ink); padding-right: 0; }
+
+  /* Before/After interactive compare */
   .compare-frame {
     position: relative;
     border-radius: 12px;
@@ -310,7 +419,7 @@
     flex-wrap: wrap;
   }
 
-  /* Interactive Format Catalog (DFLIX dense UI cue) */
+  /* Searchable deliverable catalog */
   .catalog-shell {
     border-radius: 12px;
     background: var(--surface);
@@ -359,7 +468,7 @@
 
   .format-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
   }
   .f-card {
@@ -369,6 +478,7 @@
     display: flex;
     flex-direction: column;
     transition: background-color 150ms ease;
+    min-width: 0;
   }
   .f-card:hover { background: #141418; }
   .f-thumb {
@@ -383,10 +493,10 @@
     object-fit: cover;
   }
   .f-body {
-    padding: 14px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
     flex: 1;
   }
   .f-cat {
@@ -395,13 +505,13 @@
     font-weight: 600;
   }
   .f-title {
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 600;
     color: var(--ink);
     letter-spacing: -0.015em;
   }
   .f-desc {
-    font-size: 13px;
+    font-size: 13.5px;
     color: var(--muted);
     margin-bottom: 10px;
     flex: 1;
@@ -410,11 +520,13 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     font-size: 12px;
     color: var(--quiet);
     padding-top: 10px;
     border-top: 1px solid var(--line);
     font-variant-numeric: tabular-nums;
+    flex-wrap: wrap;
   }
   .f-meta strong { color: var(--ink); font-weight: 600; }
   .empty-state {
@@ -425,142 +537,39 @@
     font-size: 14px;
   }
 
-  /* DFLIX 5-cell asymmetric Bento */
-  .bento {
-    display: grid;
-    grid-template-columns: 1.08fr 0.92fr 1.05fr;
-    gap: 14px;
-  }
-  .b-cell {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    min-width: 0;
-  }
-  .b-cell h3 {
-    font-size: 17px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-  }
-  .b-wide { grid-column: 1 / 3; }
-  .b-audio {
-    background: radial-gradient(300px circle at 50% 68%, rgba(230, 30, 50, 0.28), transparent 72%), var(--surface);
-  }
-  .aspect-row {
-    display: grid;
-    grid-template-columns: 1.4fr 0.65fr 1fr;
-    gap: 12px;
-    align-items: end;
-    flex: 1;
-  }
-  .aspect-shot {
-    border-radius: 6px;
-    overflow: hidden;
-    position: relative;
-    background: #09090b;
-  }
-  .aspect-shot img { width: 100%; height: 100%; object-fit: cover; }
-  .aspect-shot.r16 { aspect-ratio: 16 / 9; }
-  .aspect-shot.r9 { aspect-ratio: 9 / 11; }
-  .aspect-shot.rpost { aspect-ratio: 4 / 3; }
-  .aspect-label {
-    margin-top: 6px;
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  .swatch-row {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .swatch-btn {
-    width: 34px;
-    height: 34px;
-    border-radius: 6px;
-    border: 2px solid transparent;
-    cursor: pointer;
-    transition: transform 150ms ease;
-  }
-  .swatch-btn.active { border-color: var(--ink); }
-  .swatch-preview {
+  /* Pricing controls & architectural table */
+  .pricing-controls {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px;
-    border-radius: 6px;
-    background: #09090b;
-    font-size: 13px;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
   }
-  .swatch-chip {
-    width: 28px;
-    height: 28px;
-    border-radius: 5px;
-    background: var(--accent);
-    flex-shrink: 0;
-  }
-
-  .wave-bars {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 6px;
-    height: 62px;
-    margin: auto 0;
-  }
-  .wave-bars span {
-    width: 8px;
-    border-radius: 3px;
-    background: linear-gradient(180deg, #ffffff, var(--accent));
-  }
-  .b-note { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-
-  .res-switch {
+  .seg-switch {
     display: inline-flex;
-    align-self: flex-start;
     padding: 4px;
-    border-radius: 6px;
-    background: #09090b;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
     gap: 4px;
-    margin-top: auto;
+    flex-wrap: wrap;
   }
-  .res-btn {
-    padding: 8px 16px;
-    border-radius: 4px;
+  .seg-btn {
+    padding: 8px 14px;
+    border-radius: 5px;
     border: none;
     background: transparent;
     color: var(--muted);
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+    white-space: nowrap;
   }
-  .res-btn.active { background: var(--accent); color: var(--ink); }
+  .seg-btn:hover { color: var(--ink); }
+  .seg-btn.active { background: var(--accent); color: var(--ink); }
 
-  .chk-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    margin-top: auto;
-  }
-  .chk-list li {
-    font-size: 14px;
-    color: #e4e4e7;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .chk-list li span {
-    color: var(--accent);
-    font-weight: 700;
-  }
-
-  /* Architectural hairline pricing table */
   .rate-table {
     width: 100%;
     border-collapse: collapse;
@@ -587,10 +596,10 @@
     margin-bottom: 4px;
   }
   .rate-local { font-size: 12px; color: var(--muted); }
-  .rate-scope { font-size: 14px; color: var(--muted); max-width: 440px; }
+  .rate-scope { font-size: 14px; color: var(--muted); max-width: 470px; line-height: 1.55; }
   .rate-time { font-size: 14px; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .rate-price {
-    font-size: 26px;
+    font-size: 24px;
     font-weight: 700;
     color: var(--ink);
     text-align: right !important;
@@ -602,11 +611,290 @@
     margin-top: 16px;
     font-size: 13px;
     color: var(--quiet);
+    line-height: 1.55;
   }
 
-  /* Minimal end lockup (DFLIX dflix.live/app cue) */
+  /* Manual-work savings estimator (single flat container) */
+  .roi-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 28px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 36px;
+    align-items: center;
+  }
+  .roi-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .roi-field label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .roi-field output {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .roi-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: #232329;
+    cursor: pointer;
+  }
+  .roi-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--ink);
+  }
+  .roi-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--ink);
+  }
+  .roi-output {
+    border-left: 1px solid var(--line);
+    padding-left: 32px;
+    font-variant-numeric: tabular-nums;
+  }
+  .roi-big {
+    font-size: clamp(32px, 4vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    line-height: 1.08;
+    margin-bottom: 6px;
+  }
+  .roi-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .roi-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+  .roi-metrics strong {
+    display: block;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .roi-metrics span {
+    font-size: 12px;
+    color: var(--quiet);
+  }
+  .roi-note {
+    font-size: 12px;
+    color: var(--quiet);
+    line-height: 1.5;
+  }
+
+  /* 5-cell asymmetric ownership & craft Bento */
+  .bento {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr 1.05fr;
+    gap: 14px;
+  }
+  .b-cell {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+  .b-cell h3 {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .b-wide { grid-column: 1 / 3; }
+  .b-highlight {
+    background: radial-gradient(300px circle at 50% 68%, rgba(230, 30, 50, 0.28), transparent 72%), var(--surface);
+  }
+  .b-stat {
+    font-size: clamp(32px, 3.6vw, 42px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--ink);
+    margin: auto 0 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .b-stat .red { color: var(--accent); }
+  .aspect-row {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr 1.1fr;
+    gap: 12px;
+    align-items: end;
+    flex: 1;
+  }
+  .aspect-shot {
+    border-radius: 6px;
+    overflow: hidden;
+    background: #09090b;
+  }
+  .aspect-shot img { width: 100%; height: 100%; object-fit: cover; }
+  .aspect-shot.r16 { aspect-ratio: 16 / 10; }
+  .aspect-shot.r9 { aspect-ratio: 4 / 3; }
+  .aspect-shot.rpost { aspect-ratio: 16 / 10; }
+  .aspect-label {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .swatch-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .swatch-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    cursor: pointer;
+  }
+  .swatch-btn.active { border-color: var(--ink); }
+  .swatch-preview {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 6px;
+    background: #09090b;
+    font-size: 13px;
+  }
+  .swatch-chip {
+    width: 28px;
+    height: 28px;
+    border-radius: 5px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .b-note { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+  .res-switch {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 4px;
+    border-radius: 6px;
+    background: #09090b;
+    gap: 4px;
+    margin-top: auto;
+  }
+  .res-btn {
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .res-btn.active { background: var(--accent); color: var(--ink); }
+
+  /* Plain 3-step hairline process list */
+  .step-list {
+    border-top: 1px solid var(--line-strong);
+  }
+  .step-row {
+    display: grid;
+    grid-template-columns: 160px 1fr 1.25fr;
+    gap: 20px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .step-time {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .step-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .step-desc {
+    font-size: 14.5px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* Native FAQ accordion */
+  .faq-list {
+    border-top: 1px solid var(--line-strong);
+    max-width: 860px;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--line);
+  }
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 20px 36px 20px 0;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    position: relative;
+    line-height: 1.35;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: "+";
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .faq-item[open] summary::after { content: "−"; }
+  .faq-body {
+    padding: 0 24px 20px 0;
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 720px;
+  }
+
+  /* Minimal end lockup + smart package pre-selector */
   .end-lockup {
-    padding: 84px 0 64px;
+    padding: 84px 0 68px;
     text-align: center;
     background: radial-gradient(500px ellipse at 50% 42%, var(--accent-glow), transparent 68%);
     border-top: 1px solid var(--line);
@@ -621,7 +909,7 @@
     margin-bottom: 16px;
   }
   .end-url {
-    font-size: clamp(22px, 4.4vw, 52px);
+    font-size: clamp(22px, 4.4vw, 50px);
     font-weight: 700;
     letter-spacing: -0.04em;
     line-height: 1.12;
@@ -630,9 +918,36 @@
   .end-url .red { color: var(--accent); display: inline-block; }
   .end-copy {
     color: var(--muted);
-    max-width: 540px;
-    margin: 0 auto 28px;
+    max-width: 580px;
+    margin: 0 auto 24px;
     font-size: 15px;
+  }
+  .scope-chips {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .scope-chip {
+    min-height: 38px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+  .scope-chip:hover { color: var(--ink); border-color: rgba(255, 255, 255, 0.32); }
+  .scope-chip.active { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+  .scope-hint {
+    font-size: 13px;
+    color: var(--quiet);
+    margin: 0 auto 26px;
+    max-width: 540px;
   }
   .contact-links {
     display: flex;
@@ -666,16 +981,39 @@
   }
 
   /* Responsive */
-  @media (max-width: 900px) {
-    .format-grid { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 960px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+    .hero-sub { max-width: 620px; }
+    .format-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .bento { grid-template-columns: 1fr 1fr; }
     .b-wide { grid-column: 1 / 3; }
+    .roi-box { grid-template-columns: 1fr; gap: 24px; }
+    .roi-output { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 22px; }
+    .step-row { grid-template-columns: 1fr; gap: 6px; }
   }
-  @media (max-width: 680px) {
-    nav a { display: none; }
+  @media (max-width: 720px) {
+    nav a:not(.nav-cta) { display: none; }
     .wrap { padding: 0 16px; }
-    .hero { padding: 48px 0 36px; }
+    .hero { padding: 40px 0 44px; }
     section.block { padding: 52px 0; }
+    .hero-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .hero-fact strong { font-size: 14px; }
+    .hero-fact span { font-size: 11px; }
+    .track-grid { grid-template-columns: 1fr; }
+    .track-card { padding: 22px; }
+    .ops-table thead { display: none; }
+    .ops-table tr {
+      display: block;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .ops-table td {
+      display: block;
+      width: 100% !important;
+      border: none;
+      padding: 3px 0;
+    }
+    .ops-table td:last-child { color: var(--ink); font-weight: 500; }
     .format-grid { grid-template-columns: 1fr; }
     .bento { grid-template-columns: 1fr; }
     .b-wide { grid-column: 1 / 2; }
@@ -692,7 +1030,8 @@
     .rate-table td { border: none; padding: 0; }
     .rate-table td:nth-child(2) { grid-column: 1 / 3; order: 3; }
     .rate-table td:nth-child(3) { grid-column: 1 / 3; order: 4; color: var(--quiet); font-size: 13px; }
-    .rate-price { font-size: 22px; }
+    .rate-price { font-size: 20px; }
+    .roi-box { padding: 20px; }
     .compare-pill.off { right: auto; left: 12px; }
     .compare-pill.on { left: auto; right: 12px; }
   }
@@ -720,48 +1059,129 @@
       <span>IKARUS <span class="red">MOTION</span></span>
     </a>
     <nav aria-label="Primary">
-      <a href="#compare">Compare</a>
-      <a href="#formats">Formats</a>
-      <a href="#specs">Specs</a>
-      <a href="#pricing">Pricing</a>
-      <a class="nav-cta" href="#order">Request preview</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#formats">Work</a>
+      <a href="#pricing">Packages</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="#order">Get a free preview</a>
     </nav>
   </div>
 </header>
 
 <main>
   <section class="hero">
-    <div class="wrap">
-      <h1>IKARUS <span class="red">MOTION</span></h1>
-      <p class="hero-sub">Launch videos for software, SaaS, and 3D products. Built with your real product screens, delivered in 48 hours from $25.</p>
-      <div class="hero-actions">
-        <a class="btn-primary" href="#order">Get a free 8s preview</a>
-        <a class="link-quiet" href="#pricing">View rates</a>
-      </div>
-
-      <div class="reel">
-        <video id="heroVideo" controls playsinline preload="metadata" poster="assets/demo_poster.jpg">
-          <source src="assets/demo_launch_16x9.mp4" type="video/mp4" />
-          Your browser does not support embedded MP4 playback.
-        </video>
-        <div class="reel-meta mono">
-          <span>Sample cut: IKARUS Motion 5-act showcase</span>
-          <span>1280x720 / 30 fps / 24s / Stereo AAC</span>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>Websites, launch videos, and simple systems <span class="red">built in days.</span></h1>
+        <p class="hero-sub">For growing businesses leaving paper and Excel behind, and product teams launching online. Clean websites, promo videos, and custom billing or inventory tools with zero tech headaches.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#order">Get a free preview</a>
+          <a class="link-quiet" href="#pricing">Compare packages</a>
+        </div>
+        <div class="hero-facts">
+          <div class="hero-fact">
+            <strong>From $25</strong>
+            <span>2,500 BDT entry</span>
+          </div>
+          <div class="hero-fact">
+            <strong>48h to 14d</strong>
+            <span>Fixed turnaround</span>
+          </div>
+          <div class="hero-fact">
+            <strong>Preview first</strong>
+            <span>Pay after approval</span>
+          </div>
         </div>
       </div>
+
+      <div class="hero-media">
+        <div class="reel">
+          <video id="heroVideo" controls playsinline preload="metadata" poster="assets/bundle_studio.jpg">
+            <source src="assets/demo_launch_16x9.mp4" type="video/mp4" />
+            Your browser does not support embedded MP4 playback.
+          </video>
+          <div class="reel-meta">
+            <span>Studio showcase: 5-act cut</span>
+            <span class="mono">Video / Web / Systems</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="solutions">
+    <div class="wrap">
+      <div class="ed-head">
+        <h2>Built for two kinds of teams</h2>
+        <p>Start with one deliverable or connect your site, video, and daily operations under one roof.</p>
+      </div>
+
+      <div class="track-grid">
+        <article class="track-card">
+          <span class="track-label mono">Non-Tech &amp; Local Businesses</span>
+          <h3>Digital transformation without the jargon</h3>
+          <p>Running orders through WhatsApp, tracking stock in notebooks, or relying only on a Facebook page costs hours every week. We build your website, produce a short promo video, and move billing, stock, or bookings into one simple web dashboard anyone on your team can use.</p>
+          <ul class="chk-list">
+            <li><span aria-hidden="true">✓</span>Fast mobile website with WhatsApp and email lead capture</li>
+            <li><span aria-hidden="true">✓</span>Short promo video for Facebook, Instagram, and your homepage</li>
+            <li><span aria-hidden="true">✓</span>Simple orders, stock, and customer-due system with $0 per-seat fees</li>
+          </ul>
+          <div class="track-action">
+            <a class="link-quiet" href="#pricing" data-jump-tab="bundles">View business packages</a>
+          </div>
+        </article>
+
+        <article class="track-card">
+          <span class="track-label mono">Software, SaaS &amp; E-Commerce Teams</span>
+          <h3>Launch videos and pages that ship this week</h3>
+          <p>Built from real captures of your product screens, studio lighting, and 3D hardware renders. Get crisp launch assets and fast landing pages in 48 to 72 hours instead of waiting weeks for an agency.</p>
+          <ul class="chk-list">
+            <li><span aria-hidden="true">✓</span>Horizontal and vertical launch films with synced audio</li>
+            <li><span aria-hidden="true">✓</span>3D studio product reveals for hardware or physical goods</li>
+            <li><span aria-hidden="true">✓</span>Mobile-ready launch pages built to turn visitors into leads</li>
+          </ul>
+          <div class="track-action">
+            <a class="link-quiet" href="#pricing" data-jump-tab="single">View launch rates</a>
+          </div>
+        </article>
+      </div>
+
+      <table class="ops-table" aria-label="Before and after digital operations">
+        <thead>
+          <tr>
+            <th>Manual work today</th>
+            <th>Replaced with one simple system</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Orders buried in WhatsApp chats and paper pads</td>
+            <td>Central order list with instant printable invoice and delivery status</td>
+          </tr>
+          <tr>
+            <td>Stock and unpaid customer dues split across Excel files</td>
+            <td>Live inventory count, low-stock alerts, and daily owner summary on phone</td>
+          </tr>
+          <tr>
+            <td>Slow Facebook-only replies with no clear catalog</td>
+            <td>Fast mobile website paired with a 20s explainer video and inquiry form</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
   <section class="block" id="compare">
     <div class="wrap">
       <div class="ed-head">
-        <h2>Enhance</h2>
-        <p>Flat captures vs. graded launch cuts. Drag to compare.</p>
+        <h2>Studio finish</h2>
+        <p>Flat captures vs. graded visual craft. Drag to compare.</p>
       </div>
       <div class="compare-frame" id="compareFrame">
         <img class="compare-img off" src="assets/studio_hardware.jpg" alt="Ungraded flat studio hardware frame" />
         <div class="compare-on-wrap" id="compareOnWrap">
-          <img class="compare-img" src="assets/studio_hardware.jpg" alt="Graded studio hardware frame with vermilion dial accent" />
+          <img class="compare-img" src="assets/studio_hardware.jpg" alt="Graded studio hardware frame with red dial accent" />
         </div>
         <span class="compare-pill off">Off</span>
         <span class="compare-pill on">Studio on</span>
@@ -779,17 +1199,18 @@
   <section class="block" id="formats">
     <div class="wrap">
       <div class="ed-head">
-        <h2>Pick your format</h2>
-        <p>Search by product type, aspect ratio, or turnaround.</p>
+        <h2>Explore what we build</h2>
+        <p>Filter by bundle, video, website, or business system.</p>
       </div>
       <div class="catalog-shell">
         <div class="catalog-bar">
-          <input id="formatSearch" class="search-input" type="search" placeholder="Search formats (for example: launch, vertical, 3D, CLI)" aria-label="Search video formats" />
-          <div class="filter-tabs" role="tablist" aria-label="Format categories">
+          <input id="formatSearch" class="search-input" type="search" placeholder="Search (for example: launch, website, ERP, 3D)" aria-label="Search packages and formats" />
+          <div class="filter-tabs" role="tablist" aria-label="Catalog categories">
             <button class="f-tab active" type="button" data-cat="all">All</button>
-            <button class="f-tab" type="button" data-cat="launch">Launch</button>
-            <button class="f-tab" type="button" data-cat="ui">Product UI</button>
-            <button class="f-tab" type="button" data-cat="3d">3D Studio</button>
+            <button class="f-tab" type="button" data-cat="packages">Packages</button>
+            <button class="f-tab" type="button" data-cat="video">Video &amp; 3D</button>
+            <button class="f-tab" type="button" data-cat="websites">Websites</button>
+            <button class="f-tab" type="button" data-cat="erp">ERP &amp; Ops</button>
           </div>
         </div>
         <div class="format-grid" id="formatGrid"></div>
@@ -797,26 +1218,101 @@
     </div>
   </section>
 
+  <section class="block" id="pricing">
+    <div class="wrap">
+      <div class="ed-head">
+        <h2>Packages and transparent rates</h2>
+        <p>Fixed scope. Review your free preview before you pay.</p>
+      </div>
+      <div class="pricing-controls">
+        <div class="seg-switch" role="tablist" aria-label="Package categories">
+          <button class="seg-btn active" type="button" data-ptab="bundles">Bundles &amp; Systems</button>
+          <button class="seg-btn" type="button" data-ptab="single">Video &amp; Standalone</button>
+          <button class="seg-btn" type="button" data-ptab="care">Monthly Care</button>
+        </div>
+        <div class="seg-switch" role="group" aria-label="Display currency">
+          <button class="seg-btn active" type="button" data-curr="usd">USD ($)</button>
+          <button class="seg-btn" type="button" data-curr="bdt">BDT (৳)</button>
+        </div>
+      </div>
+
+      <table class="rate-table">
+        <thead>
+          <tr>
+            <th>Package</th>
+            <th>What is included</th>
+            <th>Turnaround</th>
+            <th style="text-align:right" id="priceColHead">Rate (USD)</th>
+          </tr>
+        </thead>
+        <tbody id="rateBody"></tbody>
+      </table>
+      <p class="rate-foot">Typical agencies quote $1,200 to $4,000 for launch films, $800+ for custom internal tools, and 18,000 to 60,000 BDT for business websites. Founding rates stay open while we build our public catalog. Third-party domain or hosting accounts always stay in your name at cost.</p>
+    </div>
+  </section>
+
+  <section class="block" id="roi">
+    <div class="wrap">
+      <div class="ed-head">
+        <h2>See what manual work costs</h2>
+        <p>Estimate the staff hours a simple orders, stock, or billing system gives back every month.</p>
+      </div>
+      <div class="roi-box">
+        <div class="roi-inputs">
+          <div class="roi-field">
+            <label for="roiStaff">
+              <span>People doing manual entry or order chasing</span>
+              <output id="roiStaffOut" for="roiStaff">3 people</output>
+            </label>
+            <input class="roi-slider" id="roiStaff" type="range" min="1" max="12" value="3" />
+          </div>
+          <div class="roi-field">
+            <label for="roiHours">
+              <span>Hours spent per person each week</span>
+              <output id="roiHoursOut" for="roiHours">8 hrs / wk</output>
+            </label>
+            <input class="roi-slider" id="roiHours" type="range" min="2" max="20" value="8" />
+          </div>
+        </div>
+        <div class="roi-output">
+          <div class="roi-big" id="roiSavedValue">$730 / mo</div>
+          <div class="roi-sub" id="roiSavedSub">Estimated value of staff time saved at $10/hr blended rate</div>
+          <div class="roi-metrics">
+            <div>
+              <strong id="roiHoursSaved">73 hrs</strong>
+              <span>Freed every month</span>
+            </div>
+            <div>
+              <strong id="roiPayback">~1.1 weeks</strong>
+              <span id="roiPaybackBase">Mini-ERP payback ($190)</span>
+            </div>
+          </div>
+          <p class="roi-note">Rough estimate from your inputs assuming 70% manual-step reduction, not a guaranteed outcome.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="specs">
     <div class="wrap">
       <div class="ed-head">
-        <h2>And there's more</h2>
+        <h2>Built to own, ready to scale</h2>
       </div>
       <div class="bento">
         <div class="b-cell b-wide">
-          <h3>Both 16:9 and 9:16 included</h3>
+          <h3>Multi-format delivery</h3>
           <div class="aspect-row">
             <div>
-              <div class="aspect-shot r16"><img src="assets/studio_desk.jpg" alt="Studio desk lens frame for 16:9 launch cut" /></div>
-              <div class="aspect-label mono">16:9 X, YouTube, Product Hunt</div>
+              <div class="aspect-shot r16"><img src="assets/web_showcase.jpg" alt="Responsive business website layout on matte laptop" /></div>
+              <div class="aspect-label mono">Website (Phone + Desktop)</div>
             </div>
             <div>
-              <div class="aspect-shot r9"><img src="assets/studio_hardware.jpg" alt="Studio hardware frame for vertical reel" /></div>
-              <div class="aspect-label mono">9:16 Reels</div>
+              <div class="aspect-shot r9"><img src="assets/studio_desk.jpg" alt="Studio lens and camera frame for launch video" /></div>
+              <div class="aspect-label mono">16:9 + 9:16 Video</div>
             </div>
             <div>
-              <div class="aspect-shot rpost"><img src="assets/demo_poster.jpg" alt="Poster thumbnail exported with every order" /></div>
-              <div class="aspect-label mono">Poster JPG</div>
+              <div class="aspect-shot rpost"><img src="assets/erp_dashboard.jpg" alt="Business operations dashboard on laptop and phone" /></div>
+              <div class="aspect-label mono">Ops Dashboard</div>
             </div>
           </div>
         </div>
@@ -836,27 +1332,18 @@
               <span class="mono" id="swatchCode" style="font-size:12px;color:var(--muted)">#E61E32</span>
             </div>
           </div>
-          <div class="b-note">Every cut ships locked to your exact brand hex values.</div>
+          <div class="b-note">Every website, video, and dashboard ships matched to your brand colors.</div>
         </div>
 
-        <div class="b-cell b-audio">
-          <h3>Beat-synced audio</h3>
-          <div class="wave-bars" aria-hidden="true">
-            <span style="height:24%"></span>
-            <span style="height:56%"></span>
-            <span style="height:40%"></span>
-            <span style="height:92%"></span>
-            <span style="height:68%"></span>
-            <span style="height:82%"></span>
-            <span style="height:36%"></span>
-            <span style="height:60%"></span>
-          </div>
-          <div class="b-note mono">120 BPM original track / -1.4 dBTP ceiling</div>
+        <div class="b-cell b-highlight">
+          <h3>Zero per-seat traps</h3>
+          <div class="b-stat">$0 <span class="red">/ user</span></div>
+          <div class="b-note">No recurring per-employee ERP license fees. You own your database, files, and code.</div>
         </div>
 
         <div class="b-cell">
-          <h3>Export resolution</h3>
-          <p style="font-size:13px;color:var(--muted)">Clean BT.709 H.264 MP4 encoded for instant web and mobile playback.</p>
+          <h3>Hosting &amp; export resolution</h3>
+          <p style="font-size:13px;color:var(--muted)">Responsive phone and desktop web apps plus crisp H.264 MP4 video exports ready for instant playback.</p>
           <div class="res-switch" role="group" aria-label="Export resolution">
             <button class="res-btn" type="button" data-res="1080p">1080p</button>
             <button class="res-btn active" type="button" data-res="4K">4K</button>
@@ -867,62 +1354,70 @@
         <div class="b-cell">
           <h3>Standard in every order</h3>
           <ul class="chk-list">
-            <li><span aria-hidden="true">✓</span>48-hour delivery on 2D cuts</li>
-            <li><span aria-hidden="true">✓</span>Free 8-second preview before payment</li>
-            <li><span aria-hidden="true">✓</span>Royalty-free synced soundtrack</li>
-            <li><span aria-hidden="true">✓</span>Project config archived for updates</li>
+            <li><span aria-hidden="true">✓</span>Free preview before payment</li>
+            <li><span aria-hidden="true">✓</span>Works on phone and desktop</li>
+            <li><span aria-hidden="true">✓</span>Source files and accounts in your name</li>
+            <li><span aria-hidden="true">✓</span>bKash, Nagad, Payoneer, or Fiverr</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="pricing">
+  <section class="block" id="process">
     <div class="wrap">
       <div class="ed-head">
-        <h2>Transparent rates</h2>
-        <p>Fixed scope. Pay only after approving the 8-second preview.</p>
+        <h2>How it works</h2>
+        <p>No long discovery cycles or confusing technical decks.</p>
       </div>
-      <table class="rate-table">
-        <thead>
-          <tr>
-            <th>Package</th>
-            <th>Deliverables</th>
-            <th>Turnaround</th>
-            <th style="text-align:right">Rate (USD)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              <span class="rate-name">Launch Teaser</span>
-              <span class="rate-local mono">Bangladesh: 2,500 BDT</span>
-            </td>
-            <td class="rate-scope">15 to 20s cut in 16:9 and 9:16 with title drop, before/after wipe, synced music, and 1 revision round.</td>
-            <td class="rate-time">48 hours</td>
-            <td class="rate-price">$25</td>
-          </tr>
-          <tr>
-            <td>
-              <span class="rate-name">Full Launch Film</span>
-              <span class="rate-local mono">Bangladesh: 5,000 BDT</span>
-            </td>
-            <td class="rate-scope">24 to 45s 5-act cut using real screenshots of your product UI, cursor choreography, zoom, poster JPG, voiceover mix, and 2 revision rounds.</td>
-            <td class="rate-time">48 hours</td>
-            <td class="rate-price">$50</td>
-          </tr>
-          <tr>
-            <td>
-              <span class="rate-name">3D Product Hero</span>
-              <span class="rate-local mono">Bangladesh: 6,000 BDT</span>
-            </td>
-            <td class="rate-scope">12 to 20s Blender Cycles OptiX studio render using your GLB/OBJ model or custom hardware block, softbox AgX lighting, and sound design.</td>
-            <td class="rate-time">72 hours</td>
-            <td class="rate-price">$60</td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="rate-foot">Typical launch video agencies quote $1,200 to $4,000 with 2 to 4 week schedules. Founding rates stay open while we build our public catalog.</p>
+      <div class="step-list">
+        <div class="step-row">
+          <div class="step-time mono">Day 0</div>
+          <div class="step-title">Share your goal or messy workflow</div>
+          <div class="step-desc">Send your product link, Facebook page, spreadsheet sample, or a short note explaining what slows you down.</div>
+        </div>
+        <div class="step-row">
+          <div class="step-time mono">24 to 48 hours</div>
+          <div class="step-title">Review a free preview first</div>
+          <div class="step-desc">We deliver an 8-second custom video cut or a clickable 1-screen mockup of your site or system before you pay.</div>
+        </div>
+        <div class="step-row">
+          <div class="step-time mono">2 to 14 days</div>
+          <div class="step-title">Build, train, and hand over</div>
+          <div class="step-desc">Once you approve the preview, we finish the build, walk your team through it, and hand over full access.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="ed-head">
+        <h2>Common questions</h2>
+        <p>Plain answers before we start.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>I am not technical. Will my staff actually be able to use a Mini-ERP or website?</summary>
+          <div class="faq-body">Yes. We design every screen around your current paper sheet or Excel columns with plain labels and big mobile buttons. We also record a short walkthrough video so new staff learn it in minutes.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Do I have to pay monthly software fees per employee?</summary>
+          <div class="faq-body">No. Unlike per-seat ERP subscriptions, our systems belong to you after handover with zero per-user licensing fees. Third-party domain or hosting stays in your own name, typically free tier to low monthly cost for small teams.</div>
+        </details>
+        <details class="faq-item">
+          <summary>How does the free preview work?</summary>
+          <div class="faq-body">Send your logo, Facebook page, product URL, or a photo of the sheet you use today. We build an 8-second sample video or 1-screen clickable preview using your real business details before you pay anything.</div>
+        </details>
+        <details class="faq-item">
+          <summary>How do payments work from Bangladesh or abroad?</summary>
+          <div class="faq-body">Clients in Bangladesh can pay directly via bKash, Nagad, or local bank transfer. International clients pay via Payoneer Payment Request (card or ACH) or Fiverr escrow.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Can we start with a $25 video or Launch Pack and add an ERP later?</summary>
+          <div class="faq-body">Yes. Most clients begin with a quick promo video or the Website + Video Launch Pack to bring in leads first, then add an Orders, Stock, or Dues system once volume grows.</div>
+        </details>
+      </div>
     </div>
   </section>
 
@@ -938,18 +1433,27 @@
         <span>IKARUS MOTION</span>
       </div>
       <div class="end-url">ikarusops.github.io<wbr><span class="red">/IKARUSMotion</span></div>
-      <p class="end-copy">Send your product link, repo, or screenshot set. Global payments via Payoneer Payment Request (card or ACH) or Fiverr escrow. Local Bangladesh payments via bKash or Nagad.</p>
+      <p class="end-copy">Pick a starting point below to pre-fill your message. Pay only after approving your free preview.</p>
+
+      <div class="scope-chips" role="group" aria-label="Select package for your inquiry">
+        <button class="scope-chip" type="button" data-scope="Launch Video ($25)">Launch Video ($25)</button>
+        <button class="scope-chip active" type="button" data-scope="Website + Video ($95)">Website + Video ($95)</button>
+        <button class="scope-chip" type="button" data-scope="Mini-ERP / Ops ($190)">Mini-ERP / Ops ($190)</button>
+        <button class="scope-chip" type="button" data-scope="Full Upgrade ($290)">Full Upgrade ($290)</button>
+      </div>
+      <p class="scope-hint" id="scopeHint">Share your business name, Facebook page or website link, and any photos or prices you want included.</p>
+
       <div class="contact-links">
-        <a class="btn-primary" href="mailto:sharif.md.omar.faruq1@gmail.com?subject=Free%208s%20Launch%20Video%20Preview">Email sharif.md.omar.faruq1@gmail.com</a>
+        <a class="btn-primary" id="orderEmailBtn" href="mailto:sharif.md.omar.faruq1@gmail.com?subject=Free%20Preview%3A%20Website%20%2B%20Video%20(%2495)">Email sharif.md.omar.faruq1@gmail.com</a>
         <a class="btn-line" href="https://x.com/IKARUSmotion" target="_blank" rel="noopener">Message @IKARUSmotion on X</a>
-        <a class="btn-line" href="https://github.com/IKARUSops/IKARUSMotion/issues/new?title=Video+Preview+Request">Open GitHub brief</a>
+        <a class="btn-line" id="orderBriefBtn" href="https://github.com/IKARUSops/IKARUSMotion/issues/new?title=Project+Brief%3A+Website+%2B+Video">Open project brief</a>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">IKARUS Motion · Dhaka, Bangladesh · Worldwide 48h delivery</div>
+  <div class="wrap">IKARUS Motion · Dhaka, Bangladesh · Videos, Websites &amp; Business Systems</div>
 </footer>
 
 <script>
@@ -968,7 +1472,7 @@
     divider.style.left = `${pct}%`;
     handle.style.left = `${pct}%`;
     readout.textContent = `Split: ${pct}%`;
-    if (window.innerWidth > 680) {
+    if (window.innerWidth > 720) {
       pillOff.style.right = `calc(${100 - pct}% + 14px)`;
       pillOn.style.left = `calc(${pct}% + 14px)`;
     }
@@ -976,49 +1480,83 @@
   range.addEventListener("input", (e) => setSplit(e.target.value));
   setSplit(50);
 
-  // 2. Searchable format catalog
+  // 2. Searchable catalog (6 unique real visuals)
   const FORMATS = [
     {
-      cat: "launch",
-      catLabel: "Launch",
-      title: "SaaS Launch Teaser",
-      desc: "Title drop, before/after wipe, and crisp feature highlights for Product Hunt and X.",
+      cat: "packages",
+      catLabel: "Package",
+      title: "Website + Video Launch Pack",
+      desc: "Mobile business website plus a 20s promo video in horizontal and vertical formats.",
+      meta: "4 to 5 days",
+      price: "$95 / 10,500 BDT",
+      img: "assets/web_showcase.jpg",
+      tags: "website video launch pack bundle business local facebook whatsapp"
+    },
+    {
+      cat: "erp",
+      catLabel: "ERP & Ops",
+      title: "Mini-ERP & Ops Dashboard",
+      desc: "Replace paper logs, Excel sheets, and WhatsApp order chasing with one simple tool.",
+      meta: "7 to 14 days",
+      price: "$190 / 22,000 BDT",
+      img: "assets/erp_dashboard.jpg",
+      tags: "erp ops inventory billing orders stock dues crm excel whatsapp dashboard"
+    },
+    {
+      cat: "packages",
+      catLabel: "Package",
+      title: "Complete Digital Upgrade",
+      desc: "Business website, 30s studio promo film, and a custom 2-module operations system.",
+      meta: "14 to 21 days",
+      price: "$290 / 32,000 BDT",
+      img: "assets/bundle_studio.jpg",
+      tags: "complete digital upgrade website video erp transformation bundle"
+    },
+    {
+      cat: "video",
+      catLabel: "Video",
+      title: "Launch Video Teaser",
+      desc: "Tight 15 to 20s promo cut with title drop, visual wipe, and synced soundtrack.",
       meta: "16:9 + 9:16 / 48h",
-      price: "$25",
+      price: "$25 / 2,500 BDT",
       img: "assets/demo_poster.jpg",
-      tags: "saas launch teaser product hunt x video startup fast"
+      tags: "video launch teaser promo saas social reels product hunt"
     },
     {
-      cat: "ui",
-      catLabel: "Product UI",
-      title: "Real-Screen Walkthrough",
-      desc: "Actual captured UI from your web app or CLI with animated cursor clicks and camera zoom.",
-      meta: "16:9 + 9:16 / 48h",
-      price: "$50",
+      cat: "video",
+      catLabel: "Video",
+      title: "Full Launch Film",
+      desc: "24 to 45s showcase built from real screens, smooth cursor motion, and voiceover mix.",
+      meta: "24 to 45s / 48h",
+      price: "$50 / 5,000 BDT",
       img: "assets/studio_desk.jpg",
-      tags: "product ui real screen cli terminal app demo walkthrough launch"
+      tags: "video launch film walkthrough real screens ui software demo"
     },
     {
-      cat: "3d",
-      catLabel: "3D Studio",
-      title: "OptiX Hardware Reveal",
-      desc: "Photorealistic studio turntable in Blender Cycles with softbox lighting and sound design.",
+      cat: "websites",
+      catLabel: "Websites",
+      title: "3D Product Hero Film",
+      desc: "Studio 3D product reveal with softbox lighting and sound design, or pair with a landing page.",
       meta: "16:9 / 72h",
-      price: "$60",
+      price: "$60 / 6,000 BDT",
       img: "assets/studio_hardware.jpg",
-      tags: "3d studio hardware blender optix product reveal commercial"
-    },
-    {
-      cat: "launch",
-      catLabel: "Vertical",
-      title: "Changelog Short Reel",
-      desc: "Tight 9:16 vertical cut built from your release notes for Reels, Shorts, and TikTok.",
-      meta: "9:16 / 24h",
-      price: "$25",
-      img: "assets/studio_desk.jpg",
-      tags: "vertical reels shorts tiktok changelog update release"
+      tags: "3d studio hardware product reveal video website landing"
     }
   ];
+
+  // Keep standalone website discoverable under Websites filter cleanly
+  FORMATS[5].catLabel = "3D Studio";
+  FORMATS[5].cat = "video";
+  FORMATS.push({
+    cat: "websites",
+    catLabel: "Websites",
+    title: "Business Website (Standalone)",
+    desc: "Fast 1 to 5 page mobile site with WhatsApp inquiry button, forms, and Google search setup.",
+    meta: "4 to 5 days",
+    price: "$75 / 8,500 BDT",
+    img: "assets/web_showcase.jpg",
+    tags: "website business landing page mobile whatsapp launch site"
+  });
 
   const grid = document.getElementById("formatGrid");
   const search = document.getElementById("formatSearch");
@@ -1028,15 +1566,15 @@
   function renderFormats() {
     const q = search.value.trim().toLowerCase();
     const list = FORMATS.filter((item) => {
-      const catOk = activeCat === "all" || item.cat === activeCat;
+      const catOk = activeCat === "all" ? item.title !== "Business Website (Standalone)" : item.cat === activeCat;
       const qOk = !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.tags.includes(q);
-      return catOk && qOk;
+      return (q && activeCat === "all" ? true : catOk) && qOk;
     });
     grid.innerHTML = "";
     if (!list.length) {
       const empty = document.createElement("div");
       empty.className = "empty-state";
-      empty.textContent = `No formats matched "${search.value.trim()}". Try "launch", "UI", or "3D".`;
+      empty.textContent = `No items matched "${search.value.trim()}". Try "launch", "website", "ERP", or "3D".`;
       grid.appendChild(empty);
       return;
     }
@@ -1065,7 +1603,171 @@
   });
   renderFormats();
 
-  // 3. Brand color swatch matcher
+  // 3. Pricing tabs + USD/BDT currency toggle
+  const RATES = {
+    bundles: [
+      {
+        name: "Website + Video Launch Pack",
+        scope: "1 to 5 page responsive business or product website, 20s launch promo video (16:9 + 9:16), WhatsApp and email inquiry capture, and Google search basics.",
+        time: "4 to 5 days",
+        usd: "$95",
+        bdt: "10,500 BDT"
+      },
+      {
+        name: "Mini-ERP / Business Ops System",
+        scope: "One focused web tool for phone and desktop replacing paper, Excel, or WhatsApp tracking (Orders and Invoicing, Stock and Inventory, Client Dues Ledger, or Booking CRM), spreadsheet import, role login, and team walkthrough.",
+        time: "7 to 14 days",
+        usd: "$190",
+        bdt: "22,000 BDT"
+      },
+      {
+        name: "Complete Digital Upgrade",
+        scope: "Up to 5-page business website, 30s studio promo film (16:9 + 9:16), custom 2-module operations system (for example Orders + Inventory + Billing), Google Business setup, and 30 days launch support.",
+        time: "14 to 21 days",
+        usd: "$290",
+        bdt: "32,000 BDT"
+      }
+    ],
+    single: [
+      {
+        name: "Launch Video Teaser",
+        scope: "15 to 20s cut in 16:9 and 9:16 with title drop, before/after wipe, synced soundtrack, and 1 revision round.",
+        time: "48 hours",
+        usd: "$25",
+        bdt: "2,500 BDT"
+      },
+      {
+        name: "Full Launch Film",
+        scope: "24 to 45s 5-act showcase with real UI screenshots, cursor choreography, zoom, poster JPG, voiceover mix, and 2 revision rounds.",
+        time: "48 hours",
+        usd: "$50",
+        bdt: "5,000 BDT"
+      },
+      {
+        name: "3D Product Hero Film",
+        scope: "12 to 20s studio 3D render of your product or hardware with softbox lighting and sound design.",
+        time: "72 hours",
+        usd: "$60",
+        bdt: "6,000 BDT"
+      },
+      {
+        name: "Business Website (Standalone)",
+        scope: "Clean mobile-ready company or product site (up to 5 pages), WhatsApp and contact form, speed optimization, and domain setup under your own account.",
+        time: "4 to 5 days",
+        usd: "$75",
+        bdt: "8,500 BDT"
+      }
+    ],
+    care: [
+      {
+        name: "System & Site Care",
+        scope: "Backups, uptime monitoring, security updates, up to 2 hours of monthly content or tool tweaks, and direct support.",
+        time: "Monthly",
+        usd: "$30/mo",
+        bdt: "3,500 BDT/mo"
+      },
+      {
+        name: "Monthly Content Retainer",
+        scope: "4 short 16:9 + 9:16 promo or product update videos every month plus ongoing landing page updates.",
+        time: "Weekly",
+        usd: "$120/mo",
+        bdt: "12,000 BDT/mo"
+      }
+    ]
+  };
+
+  let activePtab = "bundles";
+  let activeCurr = "usd";
+  const rateBody = document.getElementById("rateBody");
+  const priceColHead = document.getElementById("priceColHead");
+  const ptabBtns = Array.from(document.querySelectorAll("[data-ptab]"));
+  const currBtns = Array.from(document.querySelectorAll("[data-curr]"));
+
+  function renderRates() {
+    priceColHead.textContent = activeCurr === "usd" ? "Rate (USD)" : "Rate (BDT)";
+    rateBody.innerHTML = "";
+    RATES[activePtab].forEach((row) => {
+      const tr = document.createElement("tr");
+      const mainPrice = activeCurr === "usd" ? row.usd : row.bdt;
+      const altPrice = activeCurr === "usd" ? `Bangladesh: ${row.bdt}` : `Global: ${row.usd}`;
+      tr.innerHTML = `
+        <td>
+          <span class="rate-name">${row.name}</span>
+          <span class="rate-local mono">${altPrice}</span>
+        </td>
+        <td class="rate-scope">${row.scope}</td>
+        <td class="rate-time">${row.time}</td>
+        <td class="rate-price">${mainPrice}</td>
+      `;
+      rateBody.appendChild(tr);
+    });
+    updateRoi();
+  }
+
+  ptabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activePtab = btn.dataset.ptab;
+      ptabBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      renderRates();
+    });
+  });
+
+  currBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeCurr = btn.dataset.curr;
+      currBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      renderRates();
+    });
+  });
+
+  document.querySelectorAll("[data-jump-tab]").forEach((link) => {
+    link.addEventListener("click", () => {
+      activePtab = link.dataset.jumpTab;
+      ptabBtns.forEach((b) => b.classList.toggle("active", b.dataset.ptab === activePtab));
+      renderRates();
+    });
+  });
+
+  // 4. Manual-work savings estimator (synced with USD/BDT toggle)
+  const roiStaff = document.getElementById("roiStaff");
+  const roiHours = document.getElementById("roiHours");
+  const roiStaffOut = document.getElementById("roiStaffOut");
+  const roiHoursOut = document.getElementById("roiHoursOut");
+  const roiSavedValue = document.getElementById("roiSavedValue");
+  const roiSavedSub = document.getElementById("roiSavedSub");
+  const roiHoursSaved = document.getElementById("roiHoursSaved");
+  const roiPayback = document.getElementById("roiPayback");
+  const roiPaybackBase = document.getElementById("roiPaybackBase");
+
+  function updateRoi() {
+    const staff = Number(roiStaff.value);
+    const hrs = Number(roiHours.value);
+    const monthlySavedHrs = Math.round(staff * hrs * 4.33 * 0.7);
+    roiStaffOut.textContent = `${staff} ${staff === 1 ? "person" : "people"}`;
+    roiHoursOut.textContent = `${hrs} hrs / wk`;
+    roiHoursSaved.textContent = `${monthlySavedHrs} hrs`;
+
+    if (activeCurr === "usd") {
+      const savedUsd = Math.round(monthlySavedHrs * 10);
+      const weeks = Math.max(0.3, (190 / (savedUsd / 4.33)));
+      roiSavedValue.textContent = `$${savedUsd.toLocaleString()} / mo`;
+      roiSavedSub.textContent = "Estimated value of staff time saved at $10/hr blended rate";
+      roiPayback.textContent = weeks < 4.5 ? `~${weeks.toFixed(1)} wks` : `~${(weeks / 4.33).toFixed(1)} mo`;
+      roiPaybackBase.textContent = "Mini-ERP payback ($190)";
+    } else {
+      const savedBdt = Math.round(monthlySavedHrs * 400);
+      const weeks = Math.max(0.3, (22000 / (savedBdt / 4.33)));
+      roiSavedValue.textContent = `${savedBdt.toLocaleString()} BDT / mo`;
+      roiSavedSub.textContent = "Estimated value of staff time saved at 400 BDT/hr blended rate";
+      roiPayback.textContent = weeks < 4.5 ? `~${weeks.toFixed(1)} wks` : `~${(weeks / 4.33).toFixed(1)} mo`;
+      roiPaybackBase.textContent = "Mini-ERP payback (22,000 BDT)";
+    }
+  }
+  roiStaff.addEventListener("input", updateRoi);
+  roiHours.addEventListener("input", updateRoi);
+  renderRates();
+
+  // 5. Brand color swatch matcher
   const swatches = Array.from(document.querySelectorAll(".swatch-btn"));
   swatches.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1077,7 +1779,7 @@
     });
   });
 
-  // 4. Resolution switch
+  // 6. Resolution switch
   const resBtns = Array.from(document.querySelectorAll(".res-btn"));
   const resOut = document.getElementById("resReadout");
   resBtns.forEach((btn) => {
@@ -1086,6 +1788,40 @@
       resOut.textContent = btn.dataset.res === "4K"
         ? "3840x2160 master / faststart MP4"
         : "1920x1080 social / faststart MP4";
+    });
+  });
+
+  // 7. End lockup smart package pre-selector
+  const SCOPE_META = {
+    "Launch Video ($25)": {
+      hint: "Share your product link, logo, and the 2 or 3 main features you want shown in the 8s preview.",
+      body: "Hi IKARUS Motion,\n\nI would like a free 8s preview for a Launch Video ($25 / 2,500 BDT).\n\nProduct / Link:\nKey features to highlight:\nBrand color:\n"
+    },
+    "Website + Video ($95)": {
+      hint: "Share your business name, Facebook page or website link, and any photos or prices you want included.",
+      body: "Hi IKARUS Motion,\n\nI would like a free preview for the Website + Video Launch Pack ($95 / 10,500 BDT).\n\nBusiness / Link:\nWhat you sell:\nWhatsApp number to connect:\n"
+    },
+    "Mini-ERP / Ops ($190)": {
+      hint: "Tell us which task hurts most today (Orders, Stock, Dues, or Bookings) or attach a photo of your current sheet.",
+      body: "Hi IKARUS Motion,\n\nI would like a free 1-screen preview for a Mini-ERP / Ops System ($190 / 22,000 BDT).\n\nBusiness type:\nTeam size:\nCurrent tracking method (paper / Excel / WhatsApp):\n"
+    },
+    "Full Upgrade ($290)": {
+      hint: "Share your current page plus the 2 daily operations (for example Orders + Stock) you want connected.",
+      body: "Hi IKARUS Motion,\n\nI would like a free preview for the Complete Digital Upgrade ($290 / 32,000 BDT).\n\nBusiness / Link:\nTwo workflows to digitize:\nTimeline goal:\n"
+    }
+  };
+  const scopeChips = Array.from(document.querySelectorAll(".scope-chip"));
+  const scopeHint = document.getElementById("scopeHint");
+  const emailBtn = document.getElementById("orderEmailBtn");
+  const briefBtn = document.getElementById("orderBriefBtn");
+  scopeChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      scopeChips.forEach((c) => c.classList.toggle("active", c === chip));
+      const key = chip.dataset.scope;
+      const meta = SCOPE_META[key];
+      scopeHint.textContent = meta.hint;
+      emailBtn.href = `mailto:sharif.md.omar.faruq1@gmail.com?subject=${encodeURIComponent("Free Preview: " + key)}&body=${encodeURIComponent(meta.body)}`;
+      briefBtn.href = `https://github.com/IKARUSops/IKARUSMotion/issues/new?title=${encodeURIComponent("Project Brief: " + key)}`;
     });
   });
 })();

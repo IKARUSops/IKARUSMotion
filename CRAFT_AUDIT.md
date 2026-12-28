@@ -60,3 +60,17 @@ python3 scripts/audit_ai_markers.py
 ```
 
 Exits non-zero if any banned AI marker, em dash, buzzword, forbidden hex, extreme weight, or accessibility gap creeps back into `docs/index.html`, `templates/saas_launch/config.json`, `brand/X_PROFILE_SETUP.md`, or `outreach/dm_templates.md`.
+
+---
+
+## 5. v4 Market-Driven Upgrade (Hero Redesign, Value Ladder & Non-Tech SMB Flow)
+
+Based on `MARKET_ANALYSIS.md` (December 2026 benchmarks across NextCore BD, Trust Soft BD, GeeksSort, BengalTech, and Designbase/Unbounce 57M-conversion data):
+
+| Flaw Found in v3 | Why It Hurt Conversions | v4 Fix Applied |
+|---|---|---|
+| **Hero `<h1>` repeated brand logo** | `IKARUS MOTION` appeared in both the sticky header and `<h1>`, saying nothing about what buyers get | Asymmetric split hero: outcome-driven `<h1>` (`Websites, launch videos, and simple systems built in days.`) + trust strip on left, framed live reel on right, all above the fold on `1280x720`. |
+| **Developer jargon repelled non-tech SMBs** | Terms like `BT.709`, `CLI`, `OptiX`, and `GitHub brief` cut readability for shop/clinic/agency owners | Rewrote copy in plain everyday language (5th to 7th grade reading level converts at **12.9%** vs **2.1%** for jargon). |
+| **Single-service silo** | Video-only pricing left higher-value website and digital-ops buyers with no path forward | Structured as a 3-stage **Value Ladder** (`Attract -> Convert -> Operate`) with audience self-selection, a 3-row manual-to-digital table, and `USD ($)` / `BDT (৳)` currency toggle. |
+| **Unanswered ERP objections** | Non-tech owners fear recurring per-seat SaaS fees and hard-to-use software | Added interactive **manual-work savings estimator**, explicit `$0 / user` ownership highlight, 3-step plain timeline, 5 native `<details>` FAQs, and 1-click package pre-selector in `#order`. |
+
