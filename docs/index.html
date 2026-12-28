@@ -229,6 +229,39 @@
     color: var(--muted);
     flex-wrap: wrap;
   }
+  .reel-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 8px 10px;
+    border-top: 1px solid var(--line);
+    background: #09090b;
+  }
+  .reel-tab {
+    flex: 1 1 0;
+    padding: 7px 8px;
+    border-radius: 5px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid transparent;
+    text-align: center;
+    white-space: nowrap;
+    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+  }
+  .reel-tab:hover {
+    color: var(--ink);
+    background: var(--surface-hi);
+  }
+  .reel-tab.active {
+    color: var(--ink);
+    background: #17171c;
+    border-color: var(--accent);
+  }
+  @media (max-width: 520px) {
+    .reel-tabs { flex-wrap: wrap; }
+    .reel-tab { flex: 1 1 auto; }
+  }
 
   /* Editorial sections */
   section.block { padding: 72px 0; }
@@ -1237,8 +1270,25 @@
             Your browser does not support embedded MP4 playback.
           </video>
           <div class="reel-meta">
-            <span>Studio showcase: 5-act cut</span>
-            <span class="mono">Video / Web / Systems</span>
+            <span id="reelLabel">Studio showcase: 5-act cut</span>
+            <span class="mono" id="reelSpec">24s · 16:9</span>
+          </div>
+          <div class="reel-tabs" role="tablist" aria-label="Switch studio demo video">
+            <button class="reel-tab active" type="button" role="tab" aria-selected="true"
+              data-src="assets/demo_launch_16x9.mp4"
+              data-poster="assets/bundle_studio.jpg"
+              data-label="Studio showcase: 5-act cut"
+              data-spec="24s · 16:9">Flagship Launch</button>
+            <button class="reel-tab" type="button" role="tab" aria-selected="false"
+              data-src="assets/demo_hyperframes_launch.mp4"
+              data-poster="assets/poster_hyperframes_launch.jpg"
+              data-label="GSAP metrics &amp; ROI chart cut"
+              data-spec="18s · 16:9">Metrics Cut</button>
+            <button class="reel-tab" type="button" role="tab" aria-selected="false"
+              data-src="assets/demo_stickman_explainer.mp4"
+              data-poster="assets/poster_stickman_explainer.jpg"
+              data-label="Whiteboard &amp; stickman explainer"
+              data-spec="18s · 16:9">Whiteboard</button>
           </div>
         </div>
       </div>
@@ -1596,6 +1646,7 @@
 
       <div class="scope-chips" role="group" aria-label="Select package for your inquiry">
         <button class="scope-chip" type="button" data-scope="Launch Video ($25)">Launch Video ($25)</button>
+        <button class="scope-chip" type="button" data-scope="Whiteboard Explainer ($35)">Whiteboard Explainer ($35)</button>
         <button class="scope-chip active" type="button" data-scope="Website + Video ($95)">Website + Video ($95)</button>
         <button class="scope-chip" type="button" data-scope="Mini-ERP / Ops ($190)">Mini-ERP / Ops ($190)</button>
         <button class="scope-chip" type="button" data-scope="Full Upgrade ($290)">Full Upgrade ($290)</button>
@@ -1716,6 +1767,16 @@
     img: "assets/web_showcase.jpg",
     tags: "website business landing page mobile whatsapp launch site"
   });
+  FORMATS.push({
+    cat: "video",
+    catLabel: "Explainer",
+    title: "Whiteboard & Stickman Explainer",
+    desc: "Hand-drawn style animated explainer in Bangla or English for clinics, shops, coaching centers, and YouTube.",
+    meta: "16:9 + 9:16 / 48h",
+    price: "$35 / 3,500 BDT",
+    img: "assets/poster_stickman_explainer.jpg",
+    tags: "whiteboard stickman explainer bangla english youtube reels clinic coaching cartoon"
+  });
 
   const grid = document.getElementById("formatGrid");
   const search = document.getElementById("formatSearch");
@@ -1794,6 +1855,13 @@
         time: "48 hours",
         usd: "$25",
         bdt: "2,500 BDT"
+      },
+      {
+        name: "Whiteboard / Stickman Explainer",
+        scope: "18 to 45s animated whiteboard story in Bangla or English with hand-drawn icons, stickman scenes, and clean voiceover mix.",
+        time: "48 hours",
+        usd: "$35",
+        bdt: "3,500 BDT"
       },
       {
         name: "Full Launch Film",
@@ -1956,6 +2024,10 @@
       hint: "Share your product link, logo, and the 2 or 3 main features you want shown in the 8s preview.",
       body: "Hi IKARUS Motion,\n\nI would like a free 8s preview for a Launch Video ($25 / 2,500 BDT).\n\nProduct / Link:\nKey features to highlight:\nBrand color:\n"
     },
+    "Whiteboard Explainer ($35)": {
+      hint: "Share your topic, Bangla or English preference, and the 3 points you want viewers to remember.",
+      body: "Hi IKARUS Motion,\n\nI would like a free preview for a Whiteboard / Stickman Explainer ($35 / 3,500 BDT).\n\nBusiness / Channel:\nLanguage (Bangla / English):\nKey problem and solution:\n"
+    },
     "Website + Video ($95)": {
       hint: "Share your business name, Facebook page or website link, and any photos or prices you want included.",
       body: "Hi IKARUS Motion,\n\nI would like a free preview for the Website + Video Launch Pack ($95 / 10,500 BDT).\n\nBusiness / Link:\nWhat you sell:\nWhatsApp number to connect:\n"
@@ -2038,6 +2110,30 @@
     updateProgress();
   } else {
     reveals.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  // Hero 3-reel video switcher
+  const heroVideo = document.getElementById("heroVideo");
+  const reelLabel = document.getElementById("reelLabel");
+  const reelSpec = document.getElementById("reelSpec");
+  const reelTabs = Array.from(document.querySelectorAll(".reel-tab"));
+  if (heroVideo && reelTabs.length) {
+    const sourceEl = heroVideo.querySelector("source");
+    reelTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        reelTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle("active", active);
+          t.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        heroVideo.pause();
+        heroVideo.poster = tab.dataset.poster;
+        if (sourceEl) sourceEl.setAttribute("src", tab.dataset.src);
+        heroVideo.load();
+        if (reelLabel) reelLabel.textContent = tab.dataset.label;
+        if (reelSpec) reelSpec.textContent = tab.dataset.spec;
+      });
+    });
   }
 })();
 </script>

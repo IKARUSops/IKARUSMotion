@@ -1,0 +1,97 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #F7F5F0;
+      background-image: radial-gradient(rgba(20, 20, 24, 0.10) 1.2px, transparent 1.2px);
+      background-size: 28px 28px;
+      color: #141418;
+      font-family: "Inter", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 112px;
+      gap: 44px;
+    }
+    #out-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      max-width: 640px;
+    }
+    #out-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 50px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #141418;
+    }
+    #out-red {
+      color: var(--accent, #E61E32);
+    }
+    #out-url {
+      font-family: "Space Mono", monospace;
+      font-size: 24px;
+      color: #141418;
+      background: #FFFFFF;
+      border: 3px solid #141418;
+      border-radius: 10px;
+      padding: 12px 20px;
+      display: inline-block;
+    }
+    #out-url-path {
+      color: var(--accent, #E61E32);
+      font-weight: 700;
+    }
+    #out-note {
+      font-size: 20px;
+      color: #52525B;
+      line-height: 1.45;
+    }
+  </style>
+
+  <div id="root" data-composition-id="outro" data-width="1280" data-height="720">
+    <svg id="out-hero" viewBox="0 0 260 320" width="250" height="308" fill="none">
+      <line x1="20" y1="298" x2="240" y2="298" stroke="#141418" stroke-width="3" stroke-linecap="round" />
+      <circle cx="130" cy="96" r="34" fill="#F7F5F0" stroke="#141418" stroke-width="5.5" />
+      <circle cx="119" cy="90" r="3.5" fill="#141418" />
+      <circle cx="141" cy="90" r="3.5" fill="#141418" />
+      <path d="M 116 105 Q 130 120 144 105" stroke="#141418" stroke-width="3.8" stroke-linecap="round" />
+      <line x1="130" y1="130" x2="130" y2="218" stroke="#141418" stroke-width="6" stroke-linecap="round" />
+      <path d="M 130 156 L 86 196" stroke="#141418" stroke-width="5.5" stroke-linecap="round" />
+      <g id="out-wave-arm">
+        <path d="M 130 156 L 178 134 L 204 88" stroke="#141418" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <path d="M 130 218 L 96 296" stroke="#141418" stroke-width="6" stroke-linecap="round" />
+      <path d="M 130 218 L 164 296" stroke="#141418" stroke-width="6" stroke-linecap="round" />
+    </svg>
+
+    <div id="out-copy">
+      <div id="out-brand">
+        <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+          <path d="M24 5L41 15V33L24 43L7 33V15L24 5Z" stroke="#E61E32" stroke-width="4" stroke-linejoin="round" />
+          <path d="M24 14L33 19.2V28.8L24 34L15 28.8V19.2L24 14Z" fill="#E61E32" />
+        </svg>
+        <span><span data-var-text="brandWhite">IKARUS</span> <span id="out-red" data-var-text="brandRed">MOTION</span></span>
+      </div>
+      <div id="out-url">ikarusops.github.io<span id="out-url-path">/IKARUSMotion</span></div>
+      <div id="out-note" data-var-text="ctaNote">Website + Video + Mini-ERP · Free preview first</div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#out-hero", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.5)" }, 0.08);
+      tl.fromTo("#out-wave-arm", { rotation: -12, svgOrigin: "130 156" }, { rotation: 14, duration: 0.42, yoyo: true, repeat: 5, ease: "sine.inOut" }, 0.35);
+      tl.fromTo("#out-brand", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.16);
+      tl.fromTo("#out-url", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(1.4)" }, 0.42);
+      tl.fromTo("#out-note", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.65);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["outro"] = tl;
+    })();
+  </script>
+</template>

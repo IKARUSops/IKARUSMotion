@@ -1,0 +1,145 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #F7F5F0;
+      background-image: radial-gradient(rgba(20, 20, 24, 0.10) 1.2px, transparent 1.2px);
+      background-size: 28px 28px;
+      color: #141418;
+      font-family: "Inter", sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 64px 112px 68px;
+    }
+    #prob-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    #prob-kicker {
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #C41628;
+      font-weight: 700;
+    }
+    #prob-stage {
+      width: 100%;
+      height: 390px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #prob-caption {
+      font-size: 40px;
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #141418;
+      text-align: center;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .ink-draw {
+      stroke-dasharray: 100 120;
+      stroke-dashoffset: 110;
+    }
+  </style>
+
+  <div id="root" data-composition-id="problem" data-width="1280" data-height="720">
+    <div id="prob-top">
+      <span id="prob-kicker">The daily bottleneck</span>
+      <span style="font-family:'Space Mono',monospace;font-size:19px;color:#52525B;">Scene 1 of 4</span>
+    </div>
+
+    <div id="prob-stage">
+      <svg id="prob-svg" viewBox="0 0 960 360" width="960" height="360" fill="none">
+        <!-- Floor baseline -->
+        <line x1="60" y1="322" x2="900" y2="322" stroke="#141418" stroke-width="3" stroke-linecap="round" />
+
+        <!-- Articulated Stickman (stressed posture) -->
+        <g id="prob-hero">
+          <circle cx="240" cy="112" r="34" fill="#F7F5F0" stroke="#141418" stroke-width="5" />
+          <!-- Worried eyes & frown -->
+          <circle cx="229" cy="107" r="3.5" fill="#141418" />
+          <circle cx="252" cy="107" r="3.5" fill="#141418" />
+          <path d="M 227 129 Q 240 120 253 129" stroke="#141418" stroke-width="3.5" stroke-linecap="round" />
+          <!-- Torso -->
+          <line x1="240" y1="146" x2="240" y2="236" stroke="#141418" stroke-width="5.5" stroke-linecap="round" />
+          <!-- Arms (animated via GSAP rotation around shoulder) -->
+          <g id="prob-arm-l">
+            <path d="M 240 166 L 194 142 L 178 104" stroke="#141418" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <g id="prob-arm-r">
+            <path d="M 240 166 L 288 140 L 302 102" stroke="#141418" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <!-- Legs -->
+          <path d="M 240 236 L 206 320" stroke="#141418" stroke-width="5.5" stroke-linecap="round" />
+          <path d="M 240 236 L 274 320" stroke="#141418" stroke-width="5.5" stroke-linecap="round" />
+        </g>
+
+        <!-- Red stress zig-zags above head -->
+        <g id="prob-stress">
+          <path class="ink-draw" pathLength="100" d="M 192 70 L 178 52" stroke="#E61E32" stroke-width="4.5" stroke-linecap="round" />
+          <path class="ink-draw" pathLength="100" d="M 240 60 L 240 36" stroke="#E61E32" stroke-width="4.5" stroke-linecap="round" />
+          <path class="ink-draw" pathLength="100" d="M 288 70 L 302 52" stroke="#E61E32" stroke-width="4.5" stroke-linecap="round" />
+        </g>
+
+        <!-- Messy paper bills & spreadsheet cards -->
+        <g id="prob-bill1">
+          <rect x="440" y="176" width="166" height="128" rx="8" fill="#FFFFFF" stroke="#141418" stroke-width="3.5" transform="rotate(-7 523 240)" />
+          <line x1="462" y1="206" x2="562" y2="196" stroke="#52525B" stroke-width="3" stroke-linecap="round" />
+          <line x1="464" y1="230" x2="548" y2="222" stroke="#52525B" stroke-width="3" stroke-linecap="round" />
+          <line x1="468" y1="256" x2="578" y2="244" stroke="#E61E32" stroke-width="3.5" stroke-linecap="round" />
+        </g>
+
+        <g id="prob-bill2">
+          <rect x="572" y="142" width="192" height="134" rx="8" fill="#FFFFFF" stroke="#141418" stroke-width="3.5" transform="rotate(6 668 209)" />
+          <text data-layout-ignore x="598" y="182" fill="#141418" font-family="Space Mono, monospace" font-size="17" font-weight="700">ORDERS.xlsx</text>
+          <line x1="598" y1="206" x2="736" y2="216" stroke="#52525B" stroke-width="3" stroke-linecap="round" />
+          <line x1="598" y1="232" x2="720" y2="240" stroke="#52525B" stroke-width="3" stroke-linecap="round" />
+          <line x1="598" y1="254" x2="684" y2="260" stroke="#E61E32" stroke-width="3.5" stroke-linecap="round" />
+        </g>
+
+        <!-- Chat bubble overload -->
+        <g id="prob-chat">
+          <rect x="700" y="60" width="168" height="68" rx="14" fill="#FFFFFF" stroke="#E61E32" stroke-width="4" />
+          <text x="784" y="102" fill="#E61E32" font-family="Inter, sans-serif" font-size="22" font-weight="700" text-anchor="middle">27 unread</text>
+        </g>
+
+        <!-- Ticking wall clock -->
+        <g id="prob-clock">
+          <circle cx="468" cy="86" r="42" fill="#FFFFFF" stroke="#141418" stroke-width="4" />
+          <line id="prob-hand-h" x1="468" y1="86" x2="468" y2="62" stroke="#141418" stroke-width="4" stroke-linecap="round" />
+          <line id="prob-hand-m" x1="468" y1="86" x2="494" y2="86" stroke="#E61E32" stroke-width="3.5" stroke-linecap="round" />
+          <circle cx="468" cy="86" r="4" fill="#141418" />
+        </g>
+      </svg>
+    </div>
+
+    <div id="prob-caption" data-var-text="problemTitle">Still tracking orders across paper and chat?</div>
+  </div>
+
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#prob-top", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);
+      tl.fromTo("#prob-hero", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.48, ease: "power3.out" }, 0.12);
+      tl.fromTo("#prob-bill1", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.42, ease: "back.out(1.4)" }, 0.38);
+      tl.fromTo("#prob-bill2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.42, ease: "back.out(1.4)" }, 0.62);
+      tl.fromTo("#prob-clock", { opacity: 0, scale: 0.75, transformOrigin: "468px 86px" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 0.78);
+      tl.fromTo("#prob-chat", { opacity: 0, scale: 0.6, transformOrigin: "784px 94px" }, { opacity: 1, scale: 1, duration: 0.38, ease: "back.out(1.8)" }, 1.15);
+      tl.to("#prob-stress .ink-draw", { strokeDashoffset: 0, autoRound: false, duration: 0.45, stagger: 0.1, ease: "power2.out" }, 0.9);
+      tl.fromTo("#prob-hand-m", { rotation: 0, svgOrigin: "468 86" }, { rotation: 420, duration: 3.4, ease: "none" }, 0.8);
+      tl.fromTo("#prob-arm-l", { rotation: 0, svgOrigin: "240 166" }, { rotation: -9, duration: 0.7, yoyo: true, repeat: 4, ease: "sine.inOut" }, 0.5);
+      tl.fromTo("#prob-arm-r", { rotation: 0, svgOrigin: "240 166" }, { rotation: 9, duration: 0.7, yoyo: true, repeat: 4, ease: "sine.inOut" }, 0.5);
+      tl.fromTo("#prob-caption", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.48, ease: "power3.out" }, 0.42);
+      tl.to("#prob-top, #prob-stage, #prob-caption", { opacity: 0, y: -12, duration: 0.32, ease: "power2.in" }, 4.14);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["problem"] = tl;
+    })();
+  </script>
+</template>

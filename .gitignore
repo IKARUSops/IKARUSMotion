@@ -14,6 +14,10 @@ voiceover/out/
 voiceover/recordings/
 *.m4a
 *.mp3
+node_modules/
+.hyperframes/
+templates/*/assets/soundtrack.wav
+templates/*/build/
 
 # Keep published portfolio assets tracked
 !docs/assets/

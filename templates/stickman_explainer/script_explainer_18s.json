@@ -1,0 +1,84 @@
+{
+  "title": "IKARUS Motion 18s Whiteboard Explainer Voiceover Script",
+  "base_config": "templates/stickman_explainer/config.json",
+  "language": "English",
+  "default_speaker": "Aiden",
+  "mix": {
+    "duck_db": -8.5,
+    "vo_gain": 1.0,
+    "music_gain_with_vo": 0.78,
+    "vo_polish": true
+  },
+  "cues": [
+    {
+      "id": "act1",
+      "file": "act1.wav",
+      "at": 0.25,
+      "max_dur": 4.00,
+      "gain": 1.0,
+      "trim_silence": true,
+      "text": "Still tracking daily orders across paper bills, spreadsheets, and endless chat messages?",
+      "instruct": "Warm, empathetic conversational voice, natural light frustration on endless chat messages, friendly human pacing."
+    },
+    {
+      "id": "act2",
+      "file": "act2.wav",
+      "at": 4.75,
+      "max_dur": 4.00,
+      "gain": 1.0,
+      "trim_silence": true,
+      "text": "One simple setup puts your website, promo video, and daily tools together.",
+      "instruct": "Bright, clear aha-moment lift, warm reassuring founder tone, crisp pacing."
+    },
+    {
+      "id": "act3",
+      "file": "act3.wav",
+      "at": 9.25,
+      "max_dur": 4.50,
+      "gain": 1.0,
+      "trim_silence": true,
+      "text": "Manage orders, stock, and billing on any phone, with zero monthly per-user fees.",
+      "instruct": "Confident, friendly clarity with slight warmth on zero monthly per-user fees."
+    },
+    {
+      "id": "act4",
+      "file": "act4.wav",
+      "at": 14.25,
+      "max_dur": 3.40,
+      "gain": 1.0,
+      "trim_silence": true,
+      "text": "Explainers start at thirty-five dollars. Request your free preview.",
+      "instruct": "Warm, smiling closing invitation, steady grounded cadence."
+    }
+  ],
+  "bangla_human_script": [
+    {
+      "id": "act1",
+      "at": 0.25,
+      "max_dur": 4.00,
+      "note": "Warm relatable Dhaka tone. Record on phone and clean with free Adobe Podcast Enhance Speech v2.",
+      "text": "এখনো কি কাগজের বিল, খাতা, আর চ্যাট ঘেঁটে প্রতিদিনের অর্ডার হিসাব করেন?"
+    },
+    {
+      "id": "act2",
+      "at": 4.75,
+      "max_dur": 4.00,
+      "note": "Bright lift in energy like sharing an easy fix.",
+      "text": "একটা সহজ সিস্টেমেই থাকছে আপনার ওয়েবসাইট, প্রোমো ভিডিও, আর প্রতিদিনের কাজের টুল।"
+    },
+    {
+      "id": "act3",
+      "at": 9.25,
+      "max_dur": 4.50,
+      "note": "Clear warmth on কোনো মাসিক প্রতি-ইউজার ফি নেই.",
+      "text": "যেকোনো ফোন থেকে অর্ডার, স্টক, আর বিলিং চালান কোনো মাসিক প্রতি-ইউজার ফি ছাড়াই।"
+    },
+    {
+      "id": "act4",
+      "at": 14.25,
+      "max_dur": 3.40,
+      "note": "Calm friendly close.",
+      "text": "এক্সপ্লেইনার ভিডিও শুরু মাত্র সাড়ে তিন হাজার টাকায়। ফ্রি প্রিভিউ নিন।"
+    }
+  ]
+}

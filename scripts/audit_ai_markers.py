@@ -6,6 +6,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 TARGETS = [
     ROOT / "docs/index.html",
     ROOT / "templates/saas_launch/config.json",
+    ROOT / "templates/hyperframes_launch/config.json",
+    ROOT / "templates/stickman_explainer/config.json",
+    ROOT / "templates/stickman_explainer/script_explainer_18s.json",
     ROOT / "voiceover/script_demo_24s.json",
     ROOT / "voiceover/voice_catalog.json",
     ROOT / "voiceover/VOICE_CASTING_MEMO.md",

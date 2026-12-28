@@ -1,0 +1,131 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #F7F5F0;
+      background-image: radial-gradient(rgba(20, 20, 24, 0.10) 1.2px, transparent 1.2px);
+      background-size: 28px 28px;
+      color: #141418;
+      font-family: "Inter", sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 64px 112px 68px;
+    }
+    #aha-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    #aha-kicker {
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #C41628;
+      font-weight: 700;
+    }
+    #aha-stage {
+      width: 100%;
+      height: 390px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #aha-caption {
+      font-size: 40px;
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #141418;
+      text-align: center;
+    }
+    .ink-draw {
+      stroke-dasharray: 100 120;
+      stroke-dashoffset: 110;
+    }
+  </style>
+
+  <div id="root" data-composition-id="aha" data-width="1280" data-height="720">
+    <div id="aha-top">
+      <span id="aha-kicker">The simple fix</span>
+      <span style="font-family:'Space Mono',monospace;font-size:19px;color:#52525B;">Scene 2 of 4</span>
+    </div>
+
+    <div id="aha-stage">
+      <svg viewBox="0 0 960 360" width="960" height="360" fill="none">
+        <!-- Floor baseline -->
+        <line x1="60" y1="322" x2="900" y2="322" stroke="#141418" stroke-width="3" stroke-linecap="round" />
+
+        <!-- Happy Stickman -->
+        <g id="aha-hero">
+          <circle cx="170" cy="140" r="32" fill="#F7F5F0" stroke="#141418" stroke-width="5" />
+          <circle cx="160" cy="135" r="3.2" fill="#141418" />
+          <circle cx="180" cy="135" r="3.2" fill="#141418" />
+          <path d="M 157 148 Q 170 162 183 148" stroke="#141418" stroke-width="3.5" stroke-linecap="round" />
+          <line x1="170" y1="172" x2="170" y2="246" stroke="#141418" stroke-width="5.5" stroke-linecap="round" />
+          <path d="M 170 190 L 130 220" stroke="#141418" stroke-width="5" stroke-linecap="round" />
+          <g id="aha-arm-r">
+            <path d="M 170 190 L 222 172 L 256 154" stroke="#141418" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <path d="M 170 246 L 140 320" stroke="#141418" stroke-width="5.5" stroke-linecap="round" />
+          <path d="M 170 246 L 200 320" stroke="#141418" stroke-width="5.5" stroke-linecap="round" />
+        </g>
+
+        <!-- Lightbulb above stickman -->
+        <g id="aha-bulb">
+          <path class="ink-draw" pathLength="100" d="M 170 28 C 148 28 136 44 136 60 C 136 74 148 80 152 92 L 188 92 C 192 80 204 74 204 60 C 204 44 192 28 170 28 Z" stroke="#E61E32" stroke-width="4.5" stroke-linejoin="round" />
+          <line class="ink-draw" pathLength="100" x1="156" y1="100" x2="184" y2="100" stroke="#141418" stroke-width="4" stroke-linecap="round" />
+          <line class="ink-draw" pathLength="100" x1="170" y1="8" x2="170" y2="20" stroke="#E61E32" stroke-width="4" stroke-linecap="round" />
+          <line class="ink-draw" pathLength="100" x1="120" y1="30" x2="130" y2="40" stroke="#E61E32" stroke-width="4" stroke-linecap="round" />
+          <line class="ink-draw" pathLength="100" x1="220" y1="30" x2="210" y2="40" stroke="#E61E32" stroke-width="4" stroke-linecap="round" />
+        </g>
+
+        <!-- 3-step whiteboard flow cards -->
+        <g id="aha-step1">
+          <rect x="292" y="138" width="174" height="118" rx="12" fill="#FFFFFF" stroke="#141418" stroke-width="4" />
+          <text x="379" y="182" fill="#C41628" font-family="Space Mono, monospace" font-size="19" font-weight="700" text-anchor="middle">ATTRACT</text>
+          <text x="379" y="218" fill="#141418" font-family="Inter, sans-serif" font-size="24" font-weight="700" text-anchor="middle">Promo Video</text>
+        </g>
+
+        <g id="aha-step2">
+          <rect x="514" y="138" width="174" height="118" rx="12" fill="#FFFFFF" stroke="#141418" stroke-width="4" />
+          <text x="601" y="182" fill="#C41628" font-family="Space Mono, monospace" font-size="19" font-weight="700" text-anchor="middle">CONVERT</text>
+          <text x="601" y="218" fill="#141418" font-family="Inter, sans-serif" font-size="24" font-weight="700" text-anchor="middle">Website</text>
+        </g>
+
+        <g id="aha-step3">
+          <rect x="736" y="138" width="174" height="118" rx="12" fill="#141418" stroke="#141418" stroke-width="4" />
+          <text x="823" y="182" fill="#FF6B78" font-family="Space Mono, monospace" font-size="19" font-weight="700" text-anchor="middle">OPERATE</text>
+          <text x="823" y="218" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="24" font-weight="700" text-anchor="middle">Simple ERP</text>
+        </g>
+
+        <!-- Hand-drawn curved connectors -->
+        <path id="aha-conn1" class="ink-draw" pathLength="100" d="M 468 197 Q 490 176 512 197" stroke="#E61E32" stroke-width="4.5" stroke-linecap="round" />
+        <path id="aha-conn2" class="ink-draw" pathLength="100" d="M 690 197 Q 712 176 734 197" stroke="#E61E32" stroke-width="4.5" stroke-linecap="round" />
+      </svg>
+    </div>
+
+    <div id="aha-caption" data-var-text="ahaTitle">One simple system replaces the mess.</div>
+  </div>
+
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#aha-top", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);
+      tl.fromTo("#aha-hero", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+      tl.to("#aha-bulb .ink-draw", { strokeDashoffset: 0, autoRound: false, duration: 0.55, stagger: 0.08, ease: "power2.out" }, 0.32);
+      tl.fromTo("#aha-step1", { opacity: 0, y: 26, scale: 0.94, transformOrigin: "379px 197px" }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.5)" }, 0.65);
+      tl.to("#aha-conn1", { strokeDashoffset: 0, autoRound: false, duration: 0.38, ease: "power2.out" }, 1.05);
+      tl.fromTo("#aha-step2", { opacity: 0, y: 26, scale: 0.94, transformOrigin: "601px 197px" }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.5)" }, 1.25);
+      tl.to("#aha-conn2", { strokeDashoffset: 0, autoRound: false, duration: 0.38, ease: "power2.out" }, 1.65);
+      tl.fromTo("#aha-step3", { opacity: 0, y: 26, scale: 0.94, transformOrigin: "823px 197px" }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.5)" }, 1.85);
+      tl.fromTo("#aha-arm-r", { rotation: -6, svgOrigin: "170 190" }, { rotation: 8, duration: 0.9, yoyo: true, repeat: 2, ease: "sine.inOut" }, 0.7);
+      tl.fromTo("#aha-caption", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.48, ease: "power3.out" }, 0.45);
+      tl.to("#aha-top, #aha-stage, #aha-caption", { opacity: 0, y: -12, duration: 0.32, ease: "power2.in" }, 4.14);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["aha"] = tl;
+    })();
+  </script>
+</template>

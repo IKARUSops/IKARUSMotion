@@ -1,0 +1,119 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"brandWhite","type":"string","label":"Brand white","default":"IKARUS"},
+    {"id":"brandRed","type":"string","label":"Brand accent","default":"MOTION"},
+    {"id":"accent","type":"color","label":"Accent color","default":"#E61E32"},
+    {"id":"hookLine1","type":"string","label":"Hook line 1","default":"Sites, films, and systems."},
+    {"id":"hookLine2","type":"string","label":"Hook line 2","default":"Shipped in days."},
+    {"id":"ctaUrl","type":"string","label":"CTA URL","default":"ikarusops.github.io/IKARUSMotion"},
+    {"id":"ctaPrice","type":"string","label":"CTA note","default":"From $25 USD · Local BD 2,500 BDT · Free preview first"}
+  ]'
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IKARUS Motion — GSAP Metrics Cut</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: #070709;
+        color: #FFFFFF;
+        font-family: "Inter", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: #070709;
+        --accent: #E61E32;
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="18"
+      data-width="1280"
+      data-height="720"
+    >
+      <div
+        id="hook"
+        class="scene-host clip"
+        data-composition-id="hook"
+        data-composition-src="compositions/hook.html"
+        data-start="0"
+        data-duration="3.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+      ></div>
+
+      <div
+        id="screens"
+        class="scene-host clip"
+        data-composition-id="screens"
+        data-composition-src="compositions/screens.html"
+        data-start="3.5"
+        data-duration="5.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+      ></div>
+
+      <div
+        id="metrics"
+        class="scene-host clip"
+        data-composition-id="metrics"
+        data-composition-src="compositions/metrics.html"
+        data-start="9"
+        data-duration="5.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+      ></div>
+
+      <div
+        id="cta"
+        class="scene-host clip"
+        data-composition-id="cta"
+        data-composition-src="compositions/cta.html"
+        data-start="14.5"
+        data-duration="3.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+      ></div>
+
+      <audio
+        id="soundtrack"
+        class="clip"
+        src="assets/soundtrack.wav"
+        data-start="0"
+        data-duration="18"
+        data-track-index="2"
+      ></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

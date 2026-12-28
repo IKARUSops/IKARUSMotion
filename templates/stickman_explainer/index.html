@@ -1,0 +1,119 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"brandWhite","type":"string","label":"Brand white","default":"IKARUS"},
+    {"id":"brandRed","type":"string","label":"Brand accent","default":"MOTION"},
+    {"id":"accent","type":"color","label":"Marker accent","default":"#E61E32"},
+    {"id":"problemTitle","type":"string","label":"Problem headline","default":"Still tracking orders across paper and chat?"},
+    {"id":"ahaTitle","type":"string","label":"Aha headline","default":"One simple system replaces the mess."},
+    {"id":"solutionTitle","type":"string","label":"Solution headline","default":"Everything runs from one clean screen."},
+    {"id":"ctaNote","type":"string","label":"CTA offer","default":"Website + Video + Mini-ERP · Free preview first"}
+  ]'
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IKARUS Motion — Whiteboard Explainer</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: #F7F5F0;
+        color: #141418;
+        font-family: "Inter", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: #F7F5F0;
+        --accent: #E61E32;
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="18"
+      data-width="1280"
+      data-height="720"
+    >
+      <div
+        id="problem"
+        class="scene-host clip"
+        data-composition-id="problem"
+        data-composition-src="compositions/problem.html"
+        data-start="0"
+        data-duration="4.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+      ></div>
+
+      <div
+        id="aha"
+        class="scene-host clip"
+        data-composition-id="aha"
+        data-composition-src="compositions/aha.html"
+        data-start="4.5"
+        data-duration="4.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+      ></div>
+
+      <div
+        id="solution"
+        class="scene-host clip"
+        data-composition-id="solution"
+        data-composition-src="compositions/solution.html"
+        data-start="9"
+        data-duration="5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+      ></div>
+
+      <div
+        id="outro"
+        class="scene-host clip"
+        data-composition-id="outro"
+        data-composition-src="compositions/outro.html"
+        data-start="14"
+        data-duration="4"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+      ></div>
+
+      <audio
+        id="soundtrack"
+        class="clip"
+        src="assets/soundtrack.wav"
+        data-start="0"
+        data-duration="18"
+        data-track-index="2"
+      ></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

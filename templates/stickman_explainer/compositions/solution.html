@@ -1,0 +1,134 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #F7F5F0;
+      background-image: radial-gradient(rgba(20, 20, 24, 0.10) 1.2px, transparent 1.2px);
+      background-size: 28px 28px;
+      color: #141418;
+      font-family: "Inter", sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 64px 112px 68px;
+    }
+    #sol-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    #sol-kicker {
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #C41628;
+      font-weight: 700;
+    }
+    #sol-stage {
+      width: 100%;
+      height: 390px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #sol-caption {
+      font-size: 40px;
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #141418;
+      text-align: center;
+    }
+    .ink-draw {
+      stroke-dasharray: 100 120;
+      stroke-dashoffset: 110;
+    }
+  </style>
+
+  <div id="root" data-composition-id="solution" data-width="1280" data-height="720">
+    <div id="sol-top">
+      <span id="sol-kicker">Calm daily operations</span>
+      <span style="font-family:'Space Mono',monospace;font-size:19px;color:#52525B;">Scene 3 of 4</span>
+    </div>
+
+    <div id="sol-stage">
+      <svg viewBox="0 0 960 360" width="960" height="360" fill="none">
+        <!-- Floor baseline -->
+        <line x1="60" y1="322" x2="900" y2="322" stroke="#141418" stroke-width="3" stroke-linecap="round" />
+
+        <!-- Pointing Stickman -->
+        <g id="sol-hero">
+          <circle cx="176" cy="126" r="32" fill="#F7F5F0" stroke="#141418" stroke-width="5" />
+          <circle cx="166" cy="121" r="3.2" fill="#141418" />
+          <circle cx="186" cy="121" r="3.2" fill="#141418" />
+          <path d="M 164 134 Q 176 146 188 134" stroke="#141418" stroke-width="3.5" stroke-linecap="round" />
+          <line x1="176" y1="158" x2="176" y2="242" stroke="#141418" stroke-width="5.5" stroke-linecap="round" />
+          <path d="M 176 180 L 138 220" stroke="#141418" stroke-width="5" stroke-linecap="round" />
+          <g id="sol-arm-r">
+            <line x1="176" y1="180" x2="294" y2="152" stroke="#141418" stroke-width="5" stroke-linecap="round" />
+            <circle cx="298" cy="151" r="5" fill="#E61E32" />
+          </g>
+          <path d="M 176 242 L 146 320" stroke="#141418" stroke-width="5.5" stroke-linecap="round" />
+          <path d="M 176 242 L 208 320" stroke="#141418" stroke-width="5.5" stroke-linecap="round" />
+        </g>
+
+        <!-- Hand-drawn dashboard whiteboard -->
+        <g id="sol-board">
+          <rect x="330" y="54" width="560" height="240" rx="14" fill="#FFFFFF" stroke="#141418" stroke-width="4.5" />
+          <line x1="330" y1="108" x2="890" y2="108" stroke="#141418" stroke-width="3" />
+          <circle cx="364" cy="81" r="7" fill="#E61E32" />
+          <circle cx="388" cy="81" r="7" fill="#141418" />
+          <text x="414" y="88" fill="#141418" font-family="Space Mono, monospace" font-size="20" font-weight="700">Orders · Stock · Billing</text>
+
+          <!-- Check row 1 -->
+          <g id="sol-r1">
+            <path id="sol-c1" class="ink-draw" pathLength="100" d="M 366 154 L 378 166 L 398 142" stroke="#E61E32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="422" y="164" fill="#141418" font-family="Inter, sans-serif" font-size="25" font-weight="600">One screen for the whole team</text>
+          </g>
+
+          <!-- Check row 2 -->
+          <g id="sol-r2">
+            <path id="sol-c2" class="ink-draw" pathLength="100" d="M 366 206 L 378 218 L 398 194" stroke="#E61E32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="422" y="216" fill="#141418" font-family="Inter, sans-serif" font-size="25" font-weight="600">Works fast on any phone or laptop</text>
+          </g>
+
+          <!-- Check row 3 -->
+          <g id="sol-r3">
+            <path id="sol-c3" class="ink-draw" pathLength="100" d="M 366 258 L 378 270 L 398 246" stroke="#E61E32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="422" y="268" fill="#141418" font-family="Inter, sans-serif" font-size="25" font-weight="600">Zero monthly per-user fees</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div id="sol-caption" data-var-text="solutionTitle">Everything runs from one clean screen.</div>
+  </div>
+
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#sol-top", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);
+      tl.fromTo("#sol-hero", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.12);
+      tl.fromTo("#sol-board", { opacity: 0, y: 24, scale: 0.96, transformOrigin: "610px 174px" }, { opacity: 1, y: 0, scale: 1, duration: 0.48, ease: "power3.out" }, 0.25);
+
+      tl.fromTo("#sol-r1", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.72);
+      tl.to("#sol-c1", { strokeDashoffset: 0, autoRound: false, duration: 0.38, ease: "power2.out" }, 0.78);
+      tl.to("#sol-arm-r", { rotation: -2, svgOrigin: "176 180", duration: 0.4, ease: "power2.out" }, 0.72);
+
+      tl.fromTo("#sol-r2", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 1.52);
+      tl.to("#sol-c2", { strokeDashoffset: 0, autoRound: false, duration: 0.38, ease: "power2.out" }, 1.58);
+      tl.to("#sol-arm-r", { rotation: 8, svgOrigin: "176 180", duration: 0.45, ease: "power2.out" }, 1.52);
+
+      tl.fromTo("#sol-r3", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 2.32);
+      tl.to("#sol-c3", { strokeDashoffset: 0, autoRound: false, duration: 0.38, ease: "power2.out" }, 2.38);
+      tl.to("#sol-arm-r", { rotation: 17, svgOrigin: "176 180", duration: 0.45, ease: "power2.out" }, 2.32);
+
+      tl.fromTo("#sol-caption", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.48, ease: "power3.out" }, 0.48);
+      tl.to("#sol-top, #sol-stage, #sol-caption", { opacity: 0, y: -12, duration: 0.32, ease: "power2.in" }, 4.62);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["solution"] = tl;
+    })();
+  </script>
+</template>

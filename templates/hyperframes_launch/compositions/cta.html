@@ -1,0 +1,84 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(230, 30, 50, 0.16), transparent 54%), #070709;
+      color: #FFFFFF;
+      font-family: "Inter", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 72px 128px;
+      gap: 24px;
+    }
+    #cta-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    #cta-brand-red {
+      color: var(--accent, #E61E32);
+    }
+    #cta-url {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      padding: 14px 26px;
+      border-radius: 10px;
+      background: #111114;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+    #cta-url-path {
+      color: var(--accent, #E61E32);
+    }
+    #cta-note {
+      font-size: 20px;
+      color: #B4B4BE;
+      letter-spacing: 0.01em;
+    }
+  </style>
+
+  <div id="root" data-composition-id="cta" data-width="1280" data-height="720">
+    <div id="cta-brand">
+      <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+        <path d="M24 5L41 15V33L24 43L7 33V15L24 5Z" stroke="#E61E32" stroke-width="4" stroke-linejoin="round" />
+        <path d="M24 14L33 19.2V28.8L24 34L15 28.8V19.2L24 14Z" fill="#E61E32" />
+      </svg>
+      <span><span data-var-text="brandWhite">IKARUS</span> <span id="cta-brand-red" data-var-text="brandRed">MOTION</span></span>
+    </div>
+    <div id="cta-url">ikarusops.github.io<span id="cta-url-path">/IKARUSMotion</span></div>
+    <div id="cta-note" data-var-text="ctaPrice">From $25 USD · Local BD 2,500 BDT · Free preview first</div>
+  </div>
+
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(
+        "#cta-brand",
+        { opacity: 0, y: 24, scale: 0.92 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.6)" },
+        0.1
+      );
+      tl.fromTo(
+        "#cta-url",
+        { opacity: 0, scale: 0.92, y: 16 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "power3.out" },
+        0.34
+      );
+      tl.fromTo(
+        "#cta-note",
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.42, ease: "power3.out" },
+        0.58
+      );
+      window.__timelines = window.__timelines || {};
+      window.__timelines["cta"] = tl;
+    })();
+  </script>
+</template>
