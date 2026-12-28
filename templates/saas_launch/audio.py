@@ -63,9 +63,9 @@ def bass_note(m, dur=0.19):
     env = np.minimum(1.0, t / 0.006) * np.exp(-9.5 * t)
     return filt(np.tanh(s * 1.4), 720.0, "low") * env
 
-def stab_chord(notes, dur=0.22):
+def stab_chord(notes, dur=0.22, decay=10.5):
     t = span(dur)
-    env = np.minimum(1.0, t / 0.006) * np.exp(-10.5 * t)
+    env = np.minimum(1.0, t / 0.006) * np.exp(-decay * t)
     s = np.zeros_like(t)
     for m in notes:
         f = midi_hz(m)
@@ -79,22 +79,6 @@ def swoosh(dur=0.34, hi=3200.0):
     env = np.sin(np.pi * u) ** 1.6
     raw = rng.standard_normal(len(t))
     return (filt(raw, 520.0, "low") * (1.0 - u) + filt(raw, hi, "high") * u) * env
-
-def mouse_click():
-    t = span(0.03)
-    return (np.sin(TAU * 1350.0 * t) * np.exp(-180.0 * t) + filt(rng.standard_normal(len(t)), 3600.0, "high") * np.exp(-220.0 * t) * 0.7)
-
-def key_tap(pitch=1.0):
-    t = span(0.024)
-    n = filt(rng.standard_normal(len(t)), 2900.0 * pitch, "high") * np.exp(-190.0 * t)
-    b = np.sin(TAU * (240.0 * pitch) * t) * np.exp(-120.0 * t)
-    return 0.65 * n + 0.35 * b
-
-def pop_chime(m, dur=0.38):
-    t = span(dur)
-    f = midi_hz(m)
-    s = np.sin(TAU * f * t) * np.exp(-7.2 * t) + 0.34 * np.sin(TAU * 2.0 * f * t) * np.exp(-12.0 * t)
-    return s * np.minimum(1.0, t / 0.004)
 
 def sub_hit(dur=0.55):
     t = span(dur)
@@ -158,42 +142,14 @@ for tx, g in [(A1 - 0.18, 0.22), (A2 - 0.18, 0.24), (A3 - 0.18, 0.25), (A4 - 0.1
     put(swoosh(0.36), tx, g, 0.5)
     put(sub_hit(0.45), tx + 0.18, 0.36, 0.5)
 
-# Act 2 wipe accent ping when curtain settles
-t2_len = A2 - A1
-put(pop_chime(74, 0.42), A1 + t2_len * 0.22, 0.14, 0.6)
-put(pop_chime(79, 0.42), A1 + t2_len * 0.58, 0.12, 0.4)
-
-# Act 3 mouse click + typing bursts + zoom lift
+# Act 3 camera zoom swoosh (keep swooshes clean, no synthetic clicks/chimes)
 t3_len = A3 - A2
-click_t = A2 + t3_len * 0.24
-put(mouse_click(), click_t, 0.32, 0.48)
-cmd = cfg.get("terminal_cmd", "ikarus render --preset launch")
-type_s = A2 + t3_len * 0.28
-type_e = A2 + t3_len * 0.58
-for k, ch in enumerate(cmd):
-    if ch != " ":
-        tk = type_s + (type_e - type_s) * (k / max(1, len(cmd)))
-        put(key_tap(0.9 + 0.28 * rng.random()), tk, 0.12, 0.44 + 0.14 * (k % 2))
-# Camera zoom lock chime
 put(swoosh(0.45, 2400.0), A2 + t3_len * 0.63, 0.18, 0.5)
-put(pop_chime(76, 0.5), A2 + t3_len * 0.72, 0.15, 0.56)
-
-# Act 4 bento card pops + 4K toggle + checklist ticks
-t4_len = A4 - A3
-for i, frac in enumerate([0.04, 0.10, 0.16, 0.22, 0.28]):
-    put(pop_chime([67, 69, 72, 74, 76][i], 0.32), A3 + t4_len * frac, 0.12, 0.35 + i * 0.08)
-# 4K switch snap
-put(mouse_click(), A3 + t4_len * 0.48, 0.26, 0.52)
-put(pop_chime(81, 0.42), A3 + t4_len * 0.49, 0.14, 0.55)
-# Checklist ticks
-for i in range(4):
-    put(pop_chime(74 + i * 2, 0.24), A3 + t4_len * (0.42 + i * 0.085), 0.10, 0.64)
 
 # Act 5 clean final chord hit + tail
 end_dur = max(1.0, DUR - A4 - 0.1)
 put(sub_hit(min(1.1, end_dur)), A4 + 0.02, 0.46, 0.5)
-for i, m in enumerate([50, 57, 62, 69, 74]):
-    put(pop_chime(m, end_dur), A4 + 0.03 + i * 0.025, 0.14, 0.34 + i * 0.08)
+put(stab_chord([50, 57, 62, 69, 74], min(1.35, end_dur), decay=2.8), A4 + 0.03, 0.24, 0.5)
 
 # Edge fades & clean loudness ceiling
 fi = int(0.015 * SR)

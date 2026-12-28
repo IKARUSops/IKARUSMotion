@@ -25,8 +25,11 @@ Must pass with **0 violations**.
 - Write client-facing copy at a plain 5th to 7th grade reading level for non-technical SMB buyers (Unbounce/Designbase 2026: **12.9%** vs **2.1%** conversion for jargon); replace developer terms (`BT.709`, `CLI`, `OptiX`, `GitHub brief`) with plain outcomes.
 - Structure multi-service offers as a single 3-stage **Value Ladder** (`Attract -> Convert -> Operate`) with audience self-selection, a `USD`/`BDT` currency toggle, and an interactive manual-work ROI estimator so the studio never reads like an unfocused generalist.
 - Reference 2026 BD SMB market pricing anchors (`MARKET_ANALYSIS.md`): websites `18K-60K BDT` (`NextCore BD`, `Trust Soft BD`), single-shop POS/inventory `10K-30K BDT` (`GeeksSort`), custom 1-module tool `$800` / custom SME ERP `3-10 lakh BDT` (`BengalTech`), per-seat SaaS ERP like Odoo `$11.20/user/mo`.
+- Keep the hero immediately visible on first paint (never gate LCP behind `opacity: 0`), include a passive `scroll` + `hashchange` fallback for `.reveal` elements, respect `prefers-reduced-motion`, and step-scroll before Playwright `full_page=True` captures.
+- Use `object-fit: contain` (on matching dark ground) for UI screenshot thumbnails inside bento/video cards so left-aligned headlines are never clipped.
 
 ## Don'ts (AI Markers & Traps)
+- No synthetic sine-wave chime/pop ("tao tao") or mechanical click/typing SFX in launch videos; stick to clean musical grooves, filtered swooshes, and low sub hits.
 - No eyebrow biscuit pills or pulsing dots above headings (`U1`, `U10`).
 - No decorative `01 / 02 / 03` equal-card grids or floating `BEST START` badges (`U2`, `U23`).
 - No arrows (`->` / `→`) on buttons or links (`U21`).
