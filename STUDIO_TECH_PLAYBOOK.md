@@ -181,6 +181,23 @@ Built natively on **`HyperFrames` + `GSAP` + `Blender`** (zero stack friction!).
 
 - **Adopted workflow rule:** Combine `shot-director` camera specs + `rediumvex` hook formulas + `hook-master` `visual-match` (shot, text, and spoken line agree on frame 0), and log **our own real retention/reply results** in a local `brand/my-winning-hooks.md` file instead of relying on unverified viral claims.
 
+---
+
+## 11. `Ootto-AI/claude-virality-skill` & 10-Style Mapping (Dec 2026)
+
+### A. `Ootto-AI/claude-virality-skill` (**MIT**, `41` stars, `8 KB`) — **Adopt Checklist Only**
+Real A/B lesson from 262 posts (`3.5M` views): the *exact same text hook* (`"99% don't know"`) flopped at `522` views on a static card and hit `35,834` views when typed live inside a real app. **Skip** Ootto's auto-posting MCP service; **adopt the 8-point Frame-0 Hook QA + Two Silent Questions**:
+- **Two Silent Questions (answered in `<1.6s`):** (1) *What is this about?* (2) *What do I get if I stay?*
+- **8-Point Frame-0 Checklist:** (1) moving on frame 0 (no black/fade-in), (2) recognizable real app/logo/problem (no abstract tunnels), (3) main element `>= 40%` of frame, (4) big visual event before `3.0s`, (5) claim lands word-by-word at `1.2–1.6s`, (6) first spoken word `<0.5s` (no `"Hi guys"` filler), (7) works 100% on mute, (8) about the *viewer's* business/account.
+
+### B. Magiclight.AI (`Gemini 4 Argon`) & 10 Animation Styles
+- **Skip Magiclight.AI:** closed cloud SaaS (`argon` is a script model inside Magiclight's paid plans, not an open-source repo). Also skip unverified Facebook DM/share ZIP funnels.
+- **Map all 10 styles to our `$0` commercial-safe stack:**
+  - *Pixel Art, Hand Sketch, Watercolor, Comic Book, Paper Cutout, Retro 8-Bit* -> **`cloveric/claude-drawing-skill` (MIT, CPU)** + **`bang-motion` (MIT)**.
+  - *Claymation, LEGO, Low-Poly 3D, Cinematic 3D CGI* -> **`Blender 4.5 LTS` (Cycles OptiX + `mcp-for-blender` on RTX 3060 12GB)** or **`Three.js` 12-pass WebGL**.
+- **Official Anthropic `skill-creator`** (`anthropics/skills`): useful pattern for distilling our own winning call/video transcripts into reusable `SKILL.md` files once we gather client data.
+
+
 
 
 
