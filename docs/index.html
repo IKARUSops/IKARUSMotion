@@ -1465,7 +1465,7 @@
               </div>
               <div class="voice-tags mono">
                 <span class="voice-tag">English &amp; Bangla</span>
-                <span class="voice-tag">No robotic clicks</span>
+                <span class="voice-tag">Real CC0 Foley</span>
                 <span class="voice-tag">Clean loudness</span>
               </div>
             </div>
@@ -2007,6 +2007,24 @@
       tags: "3d studio hardware product reveal film"
     },
     {
+      cat: "video", catLabel: "Editorial", title: "VO-First Editorial Explainer",
+      desc: "Voice-timed story cut with chart reveals and CC0 Foley.",
+      meta: "16:9 + 9:16 / 72h", price: "$45 / 4,800 BDT", img: "assets/voice_studio.jpg",
+      tags: "editorial vox explainer voiceover sound effects chart bangla english"
+    },
+    {
+      cat: "websites", catLabel: "Websites", title: "Interactive 3D Web Hero",
+      desc: "Smooth 3D product hero with mobile fallback poster.",
+      meta: "5 to 7 days", price: "$80 / 9,000 BDT", img: "assets/cta_backdrop.jpg",
+      tags: "3d webgl threejs interactive hero website product lighting"
+    },
+    {
+      cat: "packages", catLabel: "Art Pack", title: "Code-Drawn Art Pack",
+      desc: "5 custom illustrations + draw-on clips, zero stock photos.",
+      meta: "48h", price: "$30 / 3,200 BDT", img: "assets/hero_backdrop.jpg",
+      tags: "custom illustration art pack drawing animation website social"
+    },
+    {
       cat: "websites", catLabel: "Websites", title: "Business Website",
       desc: "Fast 1 to 5 page mobile site with WhatsApp inquiry.",
       meta: "4 to 5 days", price: "$75 / 8,500 BDT", img: "assets/studio_desk.jpg",
@@ -2022,7 +2040,7 @@
   function renderFormats() {
     const q = search.value.trim().toLowerCase();
     const list = FORMATS.filter((item) => {
-      const catOk = activeCat === "all" ? item.cat !== "websites" : item.cat === activeCat;
+      const catOk = activeCat === "all" ? item.title !== "Business Website" : item.cat === activeCat;
       const qOk = !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.tags.includes(q);
       return (q && activeCat === "all" ? true : catOk) && qOk;
     });
@@ -2102,9 +2120,9 @@
         items: ["Backups & uptime checks", "Security updates", "2 hrs monthly tweaks", "Direct support"]
       },
       {
-        name: "Content Retainer", time: "Weekly", usd: "$120/mo", bdt: "12,000 BDT/mo", focus: true,
+        name: "Content & Explainer Retainer", time: "Weekly", usd: "$120/mo", bdt: "12,000 BDT/mo", focus: true,
         scope: "Launch Video ($25)",
-        items: ["4 short videos every month", "16:9 + 9:16 exports", "Landing page updates", "Priority 48h queue"]
+        items: ["4 launch, whiteboard, or editorial cuts", "16:9 + 9:16 with real CC0 Foley", "Custom art or page updates", "Priority 48h queue"]
       }
     ]
   };

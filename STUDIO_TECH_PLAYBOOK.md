@@ -1,0 +1,105 @@
+# IKARUS Motion Studio Tech Playbook
+
+Living engineering, sound-design, 3D graphics, and client-offering guide for `IKARUSops/IKARUSMotion`.
+Built for **$0-upfront commercial-safe production** from Bangladesh (`RTX 3050 4GB` laptop + `RTX 3060 12GB` PC).
+
+---
+
+## 1. New Production Skills Evaluated (Dec 2026)
+
+| Repo | License & Stars | Decision | What We Use / Steal |
+|---|---|---|---|
+| `bangtutorial/bang-motion` (v1.53.1) | **MIT** | **Adopt Now** | **Brand-derived style brief** (3 concept candidates + sourced palette so every client site/video looks distinct). **10 style directions x 19 opener concepts x 7 explainer styles** outputting a single interactive `index.html` (`?debug=1` scrub bar + MP4 export + AE JSX export). Includes **continuous-action worlds**, **satellite-map explainers** (public-domain NASA Blue Marble + Natural Earth), **talking-head edits**, and **5-finger cartoon stage**. Zero paid API cost. |
+| `cloveric/claude-drawing-skill` | **MIT** (817 stars) | **Adopt Now** | Pure CPU Python (`numpy + Pillow`) with **83 procedural art styles** (ink wash, oil pastel, impasto, watercolor, stained glass, vintage engraving, pixel art, CRT, ASCII, isometric 2.5D, chalk, overlay sheets, VHS). Deterministic seeds + `--stages` export for **draw-on animations/GIFs** for websites, thumbnails, and explainer cutaways. Zero GPU/API cost. Set `INKPAINT_FONT` to a Latin/Bangla font (e.g., Inter or Noto Sans Bengali) when rendering titles. |
+| `CK42BB/vox-explainer-skill` | **MIT** (568 stars) | **Steal Workflow Only** | **Skip Atlas Cloud API** (`$3 to $8` per 60s video breaks `$0`-upfront rule). **Adopt its 4 free engineering patterns immediately:** (1) **VO-first master clock** (measure narration durations in `vo_durations.json` before animating any beat), (2) **style-anchor frame** (lock one approved frame for palette/texture consistency), (3) **subtle collage motion table** (move cutouts like motion graphics, not handheld footage), and (4) **resumable per-beat JSON state** (tweak 1 beat without re-rendering the whole film). |
+
+### Upgraded Video & Web Workflow
+1. **Brief + Style Brief (`bang-motion`):** Propose 3 distinct concepts and a sourced palette before building so clients get original art direction instead of recycled templates.
+2. **VO-First Timing (`vox-explainer` pattern):** Write script in plain language, record/generate voiceover (`voiceover/studio_vo.py`), measure exact clip durations in `vo_durations.json`, and lock each scene length to speech.
+3. **Art & Interactive Scenes (`claude-drawing` + `HyperFrames` + `GSAP` + `Three.js`):** Combine real UI captures, bespoke procedural illustrations (plus optional `--stages` draw-on clips), kinetic HTML/CSS/SVG motion, and interactive WebGL heroes when budget warrants.
+4. **Resumable Per-Beat State:** Store `script.json`, `vo_durations.json`, and scene assets separately so client revisions re-render only the edited scene.
+5. **Commercial-Safe Sound Design:** Source real recordings via `Openverse CC0` + `Earshot MIT`, duck `-8.5 dB` under voiceover (`voiceover/mixer.py`), and listen to the final exported MP4 before delivery.
+6. **QA Gate:** Inspect desktop (`1280x720`, `1280x900`), mobile (`390x844`), `320px` overflow, `hyperframes check --json` (`errors=0 warnings=0`), and `python3 scripts/audit_ai_markers.py` (`0 violations`).
+
+---
+
+## 2. Commercial-Safe Sound Effects (SFX) Stack
+
+No synthetic sine-wave chime/pop ("tao tao") or harsh mechanical click SFX in client launch films.
+
+| Tool | License & Cost | Best Job | Traps & Rules |
+|---|---|---|---|
+| **Earshot** (`Leonxlnx/earshot`) | **MIT** (8,135 stars), `$0` CPU | Local SFX generation & audio critique: **922 designs in 384 families** (309 learned from 692 public-domain recordings), `earshot build` JSON recipes + 99 cookbook recipes, 252 film sound bank, and optional `earshot[listen]` models to check realness, match score, and timeline balance. | Install from GitHub (`pip install "earshot @ git+https://github.com/Leonxlnx/earshot"`). PyPI `earshot` is an unrelated package. |
+| **Openverse API** (`api.openverse.org/v1/audio/`) | WordPress open search, `$0`, no API key | Real recorded Foley, swooshes, impacts, and ambience from `Freesound`, `Wikimedia Commons`, and `Jamendo` (`5.2M+` audio files). | Anonymous quota: `20 req/min`, `200 req/day` (search once per category). **Always pass `license=cc0&source=freesound`** for commercial client ads. Never use `CC BY-NC`; verify the source page URL. If ever using `CC BY`, include verbatim `credits.txt`. Use [`scripts/openverse_sfx.py`](scripts/openverse_sfx.py). |
+| **Real SFX** (`Clipwing/skills` `skills/real-sfx`) | **No repo license** (workflow reference only; includes 78 CC0 UI pack) | Reference workflow for cue-list/HyperFrames-synced real recordings, removing baked-in fake SFX, ducking under voice, and outputting separate SFX WAV stems plus a "5 moments to check by ear" report. | **Do not copy its skill scripts into paid studio templates** because the GitHub repo has no license file. Follow the workflow cleanly with our own Python mixer + Openverse CC0 / Earshot assets. |
+
+### Recommended Sound Pass
+1. Build a small reusable CC0 Foley library (`whoosh`, `paper_flip`, `soft_impact`, `room_tone`, `marker_stroke`) using `scripts/openverse_sfx.py --query "whoosh" --limit 5`.
+2. Fill missing or custom effects locally with `earshot make` / `earshot build`.
+3. Place effects on exact scene transition timestamps, keep them subtle (`-16 dB` to `-22 dB` relative to voice), duck music `-8.5 dB` under narration, and verify the **exported MP4** by ear (AAC encoding and phone speakers change balance).
+
+---
+
+## 3. 12-Pass Cinematic Three.js / WebGL Scene Upgrade Checklist
+
+Synthesized from the **10-step Three.js Lighthouse upgrade** (`PBR`, `stone`, `foliage`, `water`, `light`, `particles`, `film color`) and **12-term Underwater Dive upgrade** (`noise`, `normal maps`, `metallic-roughness`, `Beer-Lambert`, `caustics`, `vertex animation`, `boids`, `SSS`, `god rays`, `marine snow`, `volumetric spotlights`, `filmic tone mapping`).
+
+**Golden Rule:** Apply **one pass at a time** and inspect rendered pixels after each pass so a shader bug never breaks the whole scene.
+
+1. **Baseline Geometry & Camera:** Lock silhouettes, terrain proportions, and camera framing before touching shaders or lights.
+2. **PBR Metallic-Roughness Workflow:** Replace basic/flat materials with `MeshStandardMaterial` or `MeshPhysicalMaterial` (`metalness` `0` dielectric / `1` metal, `roughness` `[0,1]`). Mask paint vs. bare metal/wear with cavity/edge maps; feed `PMREMGenerator` environment reflections.
+3. **Procedural Noise (fBM):** Layer multi-octave Simplex/Perlin/Value noise in world space to break repeating sand, concrete, rock, or plaster textures. Feed noise into albedo, micro-height, and roughness before lighting.
+4. **Normal & Bump Mapping:** Sample tangent-space normal maps (triplanar/world-space on slopes to prevent stretching) for stone cracks, wood grain, and ripples without extra triangles. Scale strength down over distance to prevent shimmering.
+5. **Instanced Foliage & Vertex Animation:** Use instanced/alpha-tested cards instead of solid primitives. Store sway weight (`0` root to `1` tip) in vertex color/UV; displace along phase-shifted sine/wind waves in the vertex shader while preserving approximate length and updating normals.
+6. **Water Shader & Beer-Lambert Absorption:** Replace flat blue planes with animated normal ripples, Fresnel reflections, and wavelength-dependent exponential depth attenuation (`exp(-sigma * depth)`, red drops fastest, then green, then blue). Blend far terrain into water scatter fog.
+7. **Water Caustics:** Project dual-layer animated Voronoi or summed wave-interference patterns onto upward-facing surfaces (`dot(N, L)`) using world XZ coords. Fade with depth and occlude inside shadows.
+8. **Subsurface Scattering (SSS):** For translucent glass, petals, resin, food, skin, or jellyfish, author a thickness map and add a wrap-diffuse / view-dependent backlit term tinted with warm or bioluminescent scatter plus subtle rim glow.
+9. **Calibrated Lighting & Soft Shadows:** One strong directional key sun with soft shadows, hemisphere or PMREM fill light, and disciplined exposure before post-processing.
+10. **Particles, Marine Snow & Boids Flocking:** Spawn camera-wrapped 3D drifting particles (mist, dust, embers, marine snow) with curl/sine drift, near-depth fade (never block the lens), and fog blending. For living groups (fish, birds, floating icons), run GPU-instanced Boids (`separation`, `alignment`, `cohesion` + boundary avoidance) with per-instance animation phase.
+11. **God Rays & Volumetric Spotlights:** Build crepuscular shafts via camera-facing additive cones/planes (angle + depth faded) or screen-space radial blur. For visible beams (lighthouse, headlamp, spotlight), ray-march or use froxel fog with Henyey-Greenstein forward scattering, 3D noise streaks, and depth/shadow occlusion.
+12. **Filmic Tone Mapping & Color Grade:** Render lighting, emissives, and volumetrics in a linear HDR buffer. Finish with **ACES Filmic** or **AgX** tone mapping, subtle highlight-only bloom, and gentle LUT/color grading so bright lights roll off cleanly while shadows keep color separation.
+
+### Mobile & Low-GPU Safety Budget (Bangladesh Buyers!)
+- Clamp `renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))` on mobile.
+- Disable expensive volumetric ray-marching and caustics below `768px` width or low-power GPU flags.
+- Always ship a sharp static fallback poster image and honor `prefers-reduced-motion: reduce`.
+
+---
+
+## 4. Full 16-Tool Animation Stack Audit (Repeat-Client Retention View)
+
+| Category | Tool | License & Stars | Status in Our Repo | Repeat-Client / Retainer Value |
+|---|---|---|---|---|
+| **Cartoons** | `doorlessai/stickman-video-director` | MIT (15,415) | **Inspired** (`templates/stickman_explainer/`) | **High** — recurring YouTube, TikTok & SMB explainer series |
+| **Cartoons** | `krishnagoswami52/stickman-skill` | MIT (218) | **Adopt Next** | **High** — code-drawn stories with free commercial-OK voiceover; zero API bill for monthly Shorts retainers |
+| **Cartoons** | `atharv01h/Stickman-Studio` | MIT (133) | **Test on Windows PC** | **Medium** — offline Windows stickman editor useful for batching recurring series on `RTX 3050` |
+| **Cartoons** | `i-amraj/free_stick_man_video_skill` | **NONE** (86) | **Skip (legal risk)** | Do not copy code into paid templates without a license |
+| **2D** | `GSAP` (`greensock/GSAP`) | Free commercial (Webflow) | **Active Today** (`3.15.1`) | **Core** — powers launch timelines & interactive scroll websites |
+| **2D** | `anime.js` (`juliangarnier/anime`) | MIT | **Optional** | Lightweight micro-interactions on tiny static sites where full GSAP isn't needed |
+| **2D** | `Konva` (`konvajs/konva`) | MIT | **Optional (on demand)** | Only when a client asks for a canvas editor / drag-drop builder in a Mini-ERP |
+| **2D** | `Two.js` (`jonobr1/two.js`) | MIT | **Optional / low priority** | Mostly covered by GSAP + inline SVG + Canvas |
+| **2.5D / 3D** | `Three.js` (`mrdoob/three.js`) | MIT | **Adopt Next (#1 Web Upgrade)** | **Very High** — interactive 3D hero scenes justify `$120 to $290+` web builds & ongoing care retainers (use 12-pass checklist above) |
+| **2.5D / 3D** | `Lottie` (`airbnb/lottie-web`) | MIT | **Adopt Next** | **High** — tiny vector UI animations for fast mobile client sites & Mini-ERPs |
+| **2.5D / 3D** | `Zdog` (`metafizzy/zdog`) | MIT | **Optional** | Charming pseudo-3D toy/badge accents for playful consumer landing pages |
+| **2.5D / 3D** | `Motion Canvas` | MIT | **Skip (overlap)** | Overlaps with HyperFrames + GSAP which renders faster with our HTML/CSS/font pipeline |
+| **Physics/Loop** | `HyperFrames` (`heygen-com/hyperframes`) | **Apache 2.0** | **Active Today** (`0.10.80`) | **Core** — zero seat cap, `check --json` QA, exact A/V parity |
+| **Physics/Loop** | `Matter.js` (`liabru/matter-js`) | MIT | **Optional** | Playful interactive 2D physics hero widgets for consumer/edtech brands |
+| **Physics/Loop** | `p5.js` (`processing/p5.js`) | LGPL | **Optional** | Live generative backdrops (stills already handled faster by `claude-drawing-skill`) |
+| **Physics/Loop** | `Remotion` | Source-available (paid >3 seats) | **Skip (seat cap)** | Only use if a client explicitly requests React video source |
+
+---
+
+## 5. Updated Studio Offerings (Designed for Repeat Clients)
+
+| Offer | Rate (USD / BDT) | Turnaround | Repeat / Retainer Hook |
+|---|---|---|---|
+| **Launch Video Teaser** | `$25` / `2,500 BDT` | 48 hours | First win; upgrades into Website + Video Pack or Content Retainer |
+| **Whiteboard / Stickman Explainer** | `$35` / `3,500 BDT` | 48 hours | Monthly YouTube / Reels explainer series (`4x/mo` retainer!) |
+| **VO-First Editorial Explainer** (Vox-style pacing) | `$45` / `4,800 BDT` | 72 hours | Style-locked collage/chart storytelling + CC0 SFX + Bangla/English VO |
+| **Custom Code-Drawn Art Pack** (`claude-drawing`) | `$30` / `3,200 BDT` | 48 hours | 5 bespoke illustrations + draw-on animation for sites, ads & posts |
+| **Full Launch Film (5-Act)** | `$50` / `5,000 BDT` | 48 hours | Real UI capture, cursor choreography, voiceover ducking |
+| **Interactive 3D Web Hero Add-On** (`Three.js`) | `$80` / `9,000 BDT` | 5 to 7 days | 12-pass WebGL hero + mobile fallback poster; drives Care Retainer |
+| **Website + Video Launch Pack** | `$95` / `10,500 BDT` | 4 to 5 days | Core SMB conversion pack + WhatsApp leads |
+| **Mini-ERP / Business Ops Tool** | `$190` / `22,000 BDT` | 7 to 14 days | `$0/seat` ownership -> System Care Retainer (`$30/mo`) |
+| **Complete Digital Upgrade** | `$290` / `32,000 BDT` | 14 to 21 days | Site + 30s film + 2-module ERP + 30-day launch care |
+| **Monthly Content & Explainer Retainer** | `$120/mo` / `12,000 BDT/mo` | Weekly | 4 short videos (launch, whiteboard, or Vox-style) + site updates |
