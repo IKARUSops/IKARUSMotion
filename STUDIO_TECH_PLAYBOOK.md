@@ -61,8 +61,16 @@ Synthesized from the **10-step Three.js Lighthouse upgrade** (`PBR`, `stone`, `f
 
 ### Mobile & Low-GPU Safety Budget (Bangladesh Buyers!)
 - Clamp `renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))` on mobile.
-- Disable expensive volumetric ray-marching and caustics below `768px` width or low-power GPU flags.
+- Disable expensive volumetric ray-marching, full-res planar reflections, and caustics below `768px` width or low-power GPU flags (drop planar reflection target to `0.5x` or PMREM fallback on phones).
 - Always ship a sharp static fallback poster image and honor `prefers-reduced-motion: reduce`.
+
+### Shrine-Lake Addendum (Dec 2026: Jdlemakesai 10-Term Card)
+*Source note: skips the `SHRINE` comment/DM funnel (no public repo). `AustinZ21/cinematic-skills` from the same page is already audited in Section 10. Six terms overlap passes 5, 6, 8, 9, 10, and 12 above; the **4 net-new upgrades** and **practical implementation locks** are:*
+- **Vertex Height Displacement (new):** Displace a subdivided mesh with a height map (`displacementMap` + `displacementScale` or custom vertex shader) for shorelines, rocks, terrain, and embossed product surfaces, then recompute vertex normals so shadows catch real silhouettes.
+- **CC0 Scanned PBR Textures (new):** Prefer real photogrammetry sets from **`ambientCG` (CC0-1.0)** or **`Poly Haven` (CC0-1.0)** (albedo + roughness + normal + AO + height; `$0` commercial-safe, zero attribution) over flat procedural gradients for stone, plaster, wood, and hero products.
+- **Planar Reflection (new):** For calm lakes, marble floors, and glossy product tables, render the scene from a mirrored clip-plane camera (`Reflector` / offscreen render target), perturb UVs slightly with animated water normals, and blend by Fresnel angle. Use `0.5x` resolution on desktop and skip/fallback to PMREM on low-GPU phones.
+- **Height-Based Volumetric Fog (new):** Layer cheap exponential height fog (`exp(-worldY * k)`) over distance fog (`FogExp2`) to hug lakes, ground, and temple bases with strong atmospheric depth at minimal GPU cost.
+- **Locks for existing passes:** (a) **Alpha-cut foliage (`alphaTest`):** pair `DoubleSide` with a matching `customDepthMaterial` so leaf shadows render as leaf shapes, not solid quads. (b) **Animated normals:** scroll **two opposing normal layers** (`uv * s1 + v1*t`, `uv * s2 - v2*t`) to hide tiling loops. (c) **Soft shadows:** tighten the directional light's orthographic frustum around the hero subject and tune `shadow.bias` / `normalBias` with `PCFSoftShadowMap`. (d) **Emissive + bloom:** set emissive intensity `> 1.0` (`toneMapped: false`) and bloom `luminanceThreshold > 1.0` so only lanterns/accents glow without washing out white UI or highlights.
 
 ---
 
