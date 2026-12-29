@@ -1,1674 +1,1952 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>IKARUS Motion | Websites, Launch Videos &amp; Simple Business Systems</title>
-<meta name="description" content="Websites, launch videos, and simple Mini-ERP systems built in days. Packages from $25 (2,500 BDT) with a free preview before you pay." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<style>
-  :root {
-    --bg: #070709;
-    --surface: #111114;
-    --surface-hi: #16161b;
-    --line: rgba(255, 255, 255, 0.09);
-    --line-strong: rgba(255, 255, 255, 0.16);
-    --ink: #ffffff;
-    --muted: #a0a0aa;
-    --quiet: #767680;
-    --accent: #e61e32;
-    --accent-dark: #b81425;
-    --accent-glow: rgba(230, 30, 50, 0.24);
-    --sans: "Plus Jakarta Sans", "Liberation Sans", "DejaVu Sans", system-ui, sans-serif;
-    --mono: "JetBrains Mono", "Liberation Mono", "DejaVu Sans Mono", ui-monospace, monospace;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  html, body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--sans);
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  img, video { display: block; max-width: 100%; }
-  button, input { font-family: inherit; }
-  a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
-
-  .mono { font-family: var(--mono); }
-  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-
-  /* Single-row sticky header */
-  header {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    height: 68px;
-    background: #070709;
-    border-bottom: 1px solid var(--line);
-  }
-  .nav-inner {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-  }
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-    color: var(--ink);
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    white-space: nowrap;
-  }
-  .brand .red { color: var(--accent); }
-  .brand-mark {
-    width: 24px;
-    height: 24px;
-    border-radius: 6px;
-    background: var(--accent);
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-  }
-  nav {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-  }
-  nav a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-    transition: color 150ms ease;
-    white-space: nowrap;
-  }
-  nav a:hover { color: var(--ink); }
-  .nav-cta {
-    padding: 8px 16px;
-    border-radius: 6px;
-    background: var(--ink);
-    color: var(--bg);
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: background-color 150ms ease, color 150ms ease;
-  }
-  .nav-cta:hover { background: var(--accent); color: var(--ink); }
-
-  /* Asymmetric split hero: outcome + proof above the fold on 1280x720 */
-  .hero {
-    position: relative;
-    padding: 56px 0 60px;
-    background: radial-gradient(560px ellipse at 74% 48%, var(--accent-glow), transparent 68%);
-    border-bottom: 1px solid var(--line);
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.06fr 1fr;
-    gap: 44px;
-    align-items: center;
-  }
-  .hero-copy { min-width: 0; }
-  .hero h1 {
-    font-size: clamp(36px, 4.35vw, 56px);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 1.04;
-    color: var(--ink);
-    margin-bottom: 18px;
-  }
-  .hero h1 .red { color: var(--accent); }
-  .hero-sub {
-    max-width: 560px;
-    margin-bottom: 28px;
-    font-size: clamp(16px, 1.55vw, 18px);
-    color: var(--muted);
-    font-weight: 400;
-    line-height: 1.55;
-  }
-  .hero-actions {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-bottom: 32px;
-  }
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 12px 24px;
-    border-radius: 6px;
-    background: var(--ink);
-    color: var(--bg);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    border: none;
-    cursor: pointer;
-    transition: background-color 150ms ease, color 150ms ease;
-  }
-  .btn-primary:hover { background: var(--accent); color: var(--ink); }
-  .link-quiet {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.24);
-    padding-bottom: 2px;
-    transition: color 150ms ease, border-color 150ms ease;
-  }
-  .link-quiet:hover { color: var(--ink); border-color: var(--accent); }
-
-  .hero-facts {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    padding-top: 22px;
-    border-top: 1px solid var(--line);
-    font-variant-numeric: tabular-nums;
-  }
-  .hero-fact strong {
-    display: block;
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--ink);
-    letter-spacing: -0.02em;
-    margin-bottom: 2px;
-  }
-  .hero-fact span {
-    font-size: 12px;
-    color: var(--quiet);
-  }
-
-  .hero-media {
-    min-width: 0;
-    animation: heroRise 380ms 40ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  .reel {
-    border-radius: 12px;
-    overflow: hidden;
-    background: #040405;
-    border: 1px solid var(--line-strong);
-    box-shadow: 0 30px 76px rgba(0, 0, 0, 0.72);
-    transition: border-color 240ms ease, box-shadow 260ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .reel:hover {
-    border-color: rgba(255, 255, 255, 0.26);
-    box-shadow: 0 34px 86px rgba(0, 0, 0, 0.84);
-  }
-  .reel video {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #040405;
-  }
-  .reel-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 11px 16px;
-    border-top: 1px solid var(--line);
-    background: #0c0c0f;
-    font-size: 12px;
-    color: var(--muted);
-    flex-wrap: wrap;
-  }
-  .reel-tabs {
-    display: flex;
-    gap: 4px;
-    padding: 8px 10px;
-    border-top: 1px solid var(--line);
-    background: #09090b;
-  }
-  .reel-tab {
-    flex: 1 1 0;
-    padding: 7px 8px;
-    border-radius: 5px;
-    font-size: 11.5px;
-    font-weight: 500;
-    color: var(--muted);
-    background: transparent;
-    border: 1px solid transparent;
-    text-align: center;
-    white-space: nowrap;
-    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
-  }
-  .reel-tab:hover {
-    color: var(--ink);
-    background: var(--surface-hi);
-  }
-  .reel-tab.active {
-    color: var(--ink);
-    background: #17171c;
-    border-color: var(--accent);
-  }
-  @media (max-width: 520px) {
-    .reel-tabs { flex-wrap: wrap; }
-    .reel-tab { flex: 1 1 auto; }
-  }
-
-  /* Editorial sections */
-  section.block { padding: 72px 0; }
-  section.block + section.block { border-top: 1px solid var(--line); }
-  .ed-head {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-bottom: 28px;
-  }
-  .ed-head h2 {
-    font-size: clamp(26px, 3vw, 34px);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    color: var(--ink);
-    line-height: 1.1;
-  }
-  .ed-head p {
-    font-size: clamp(15px, 1.6vw, 18px);
-    color: var(--muted);
-    font-weight: 400;
-  }
-
-  /* Two-path audience split and before/after operations table */
-  .track-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    margin-bottom: 40px;
-  }
-  .track-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, background-color 240ms ease;
-  }
-  .track-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(255, 255, 255, 0.22);
-    background: #131317;
-  }
-  .track-thumb {
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    background: #09090b;
-    border-bottom: 1px solid var(--line);
-  }
-  .track-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .track-card:hover .track-thumb img { transform: scale(1.045); }
-  .track-body {
-    padding: 24px 28px 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    flex: 1;
-  }
-  .track-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--accent);
-    letter-spacing: 0.01em;
-  }
-  .track-card h3 {
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.2;
-    color: var(--ink);
-  }
-  .track-card p {
-    font-size: 15px;
-    color: var(--muted);
-    line-height: 1.55;
-  }
-  .chk-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
-  .chk-list li {
-    font-size: 14px;
-    color: #e4e4e7;
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-  }
-  .chk-list li span {
-    color: var(--accent);
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-  .track-action {
-    margin-top: auto;
-    padding-top: 8px;
-  }
-
-  .ops-table {
-    width: 100%;
-    border-collapse: collapse;
-    border-top: 1px solid var(--line-strong);
-  }
-  .ops-table th, .ops-table td {
-    text-align: left;
-    padding: 16px 20px 16px 0;
-    border-bottom: 1px solid var(--line);
-    vertical-align: top;
-    font-size: 14px;
-  }
-  .ops-table tbody tr { transition: background-color 180ms ease; }
-  .ops-table tbody tr:hover { background-color: rgba(255, 255, 255, 0.025); }
-  .ops-table th {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--quiet);
-    padding-top: 12px;
-    padding-bottom: 12px;
-  }
-  .ops-table td:first-child { color: var(--muted); width: 44%; padding-left: 8px; }
-  .ops-table td:last-child { color: var(--ink); padding-right: 8px; }
-
-  /* Before/After interactive compare */
-  .compare-frame {
-    position: relative;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--line-strong);
-    background: #0a0a0d;
-    aspect-ratio: 16 / 9;
-    user-select: none;
-    touch-action: pan-y;
-  }
-  .compare-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .compare-img.off {
-    filter: saturate(0.18) brightness(0.58) contrast(0.84) blur(0.4px);
-  }
-  .compare-on-wrap {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    clip-path: inset(0 0 0 50%);
-  }
-  .compare-divider {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    width: 2px;
-    background: var(--ink);
-    pointer-events: none;
-    z-index: 6;
-  }
-  .compare-handle {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: var(--ink);
-    color: var(--bg);
-    display: grid;
-    place-items: center;
-    font-size: 13px;
-    font-weight: 700;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
-    pointer-events: none;
-    z-index: 7;
-  }
-  .compare-pill {
-    position: absolute;
-    top: 18px;
-    z-index: 5;
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
-    pointer-events: none;
-  }
-  .compare-pill.off {
-    right: calc(50% + 14px);
-    background: rgba(14, 14, 18, 0.88);
-    color: var(--ink);
-  }
-  .compare-pill.on {
-    left: calc(50% + 14px);
-    background: var(--accent);
-    color: var(--ink);
-  }
-  .compare-range {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    cursor: ew-resize;
-    z-index: 8;
-  }
-  .compare-caption {
-    margin-top: 12px;
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    font-size: 13px;
-    color: var(--quiet);
-    flex-wrap: wrap;
-  }
-
-  /* Searchable deliverable catalog */
-  .catalog-shell {
-    border-radius: 12px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    padding: 20px;
-  }
-  .catalog-bar {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 18px;
-    flex-wrap: wrap;
-  }
-  .search-input {
-    flex: 1;
-    min-width: 220px;
-    height: 42px;
-    padding: 0 14px;
-    border-radius: 6px;
-    border: 1px solid var(--line-strong);
-    background: #09090b;
-    color: var(--ink);
-    font-size: 14px;
-  }
-  .search-input::placeholder { color: var(--quiet); }
-  .search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
-  .filter-tabs {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .f-tab {
-    min-height: 36px;
-    padding: 7px 14px;
-    border-radius: 6px;
-    border: 1px solid transparent;
-    background: #09090b;
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background-color 150ms ease, color 150ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .f-tab:hover { color: var(--ink); background: var(--surface-hi); transform: translateY(-1px); }
-  .f-tab.active { background: var(--accent); color: var(--ink); }
-
-  .format-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-  }
-  .f-card {
-    background: #09090b;
-    border-radius: 8px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    border: 1px solid transparent;
-    min-width: 0;
-    animation: fadeUpSm 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, background-color 180ms ease;
-  }
-  .f-card:hover {
-    background: #141418;
-    border-color: rgba(255, 255, 255, 0.16);
-    transform: translateY(-4px);
-  }
-  .f-thumb {
-    position: relative;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background: #141418;
-  }
-  .f-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .f-card:hover .f-thumb img { transform: scale(1.045); }
-  .f-body {
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    flex: 1;
-  }
-  .f-cat {
-    font-size: 11px;
-    color: var(--accent);
-    font-weight: 600;
-  }
-  .f-title {
-    font-size: 17px;
-    font-weight: 600;
-    color: var(--ink);
-    letter-spacing: -0.015em;
-  }
-  .f-desc {
-    font-size: 13.5px;
-    color: var(--muted);
-    margin-bottom: 10px;
-    flex: 1;
-  }
-  .f-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 12px;
-    color: var(--quiet);
-    padding-top: 10px;
-    border-top: 1px solid var(--line);
-    font-variant-numeric: tabular-nums;
-    flex-wrap: wrap;
-  }
-  .f-meta strong { color: var(--ink); font-weight: 600; }
-  .empty-state {
-    grid-column: 1 / -1;
-    padding: 40px 20px;
-    text-align: center;
-    color: var(--muted);
-    font-size: 14px;
-  }
-
-  /* Pricing controls & architectural table */
-  .pricing-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    margin-bottom: 22px;
-    flex-wrap: wrap;
-  }
-  .seg-switch {
-    display: inline-flex;
-    padding: 4px;
-    border-radius: 8px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    gap: 4px;
-    flex-wrap: wrap;
-  }
-  .seg-btn {
-    padding: 8px 14px;
-    border-radius: 5px;
-    border: none;
-    background: transparent;
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 150ms ease, color 150ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-    white-space: nowrap;
-  }
-  .seg-btn:hover { color: var(--ink); transform: translateY(-1px); }
-  .seg-btn.active { background: var(--accent); color: var(--ink); }
-
-  .rate-table {
-    width: 100%;
-    border-collapse: collapse;
-    border-top: 1px solid var(--line-strong);
-  }
-  .rate-table th, .rate-table td {
-    text-align: left;
-    padding: 20px 16px 20px 0;
-    border-bottom: 1px solid var(--line);
-    vertical-align: top;
-  }
-  .rate-table tbody tr {
-    animation: fadeUpSm 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    transition: background-color 180ms ease;
-  }
-  .rate-table tbody tr:hover { background-color: rgba(255, 255, 255, 0.025); }
-  .rate-table th {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--quiet);
-    padding-top: 14px;
-    padding-bottom: 14px;
-  }
-  .rate-table td:first-child { padding-left: 8px; }
-  .rate-name {
-    font-size: 18px;
-    font-weight: 600;
-    color: var(--ink);
-    display: block;
-    margin-bottom: 4px;
-  }
-  .rate-local { font-size: 12px; color: var(--muted); }
-  .rate-scope { font-size: 14px; color: var(--muted); max-width: 470px; line-height: 1.55; }
-  .rate-time { font-size: 14px; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .rate-price {
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--ink);
-    text-align: right !important;
-    padding-right: 8px !important;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-  }
-  .rate-foot {
-    margin-top: 16px;
-    font-size: 13px;
-    color: var(--quiet);
-    line-height: 1.55;
-  }
-
-  /* Manual-work savings estimator (single flat container) */
-  .roi-box {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 28px;
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 36px;
-    align-items: center;
-  }
-  .roi-inputs {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-  .roi-field label {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--ink);
-    margin-bottom: 10px;
-  }
-  .roi-field output {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--accent);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  .roi-slider {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 100%;
-    height: 6px;
-    border-radius: 999px;
-    background: #232329;
-    cursor: pointer;
-  }
-  .roi-slider::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: var(--accent);
-    border: 2px solid var(--ink);
-  }
-  .roi-slider::-moz-range-thumb {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: var(--accent);
-    border: 2px solid var(--ink);
-  }
-  .roi-output {
-    border-left: 1px solid var(--line);
-    padding-left: 32px;
-    font-variant-numeric: tabular-nums;
-  }
-  .roi-big {
-    font-size: clamp(32px, 4vw, 44px);
-    font-weight: 700;
-    letter-spacing: -0.035em;
-    color: var(--ink);
-    line-height: 1.08;
-    margin-bottom: 6px;
-  }
-  .roi-sub {
-    font-size: 14px;
-    color: var(--muted);
-    margin-bottom: 18px;
-  }
-  .roi-metrics {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
-    margin-bottom: 14px;
-  }
-  .roi-metrics strong {
-    display: block;
-    font-size: 18px;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .roi-metrics span {
-    font-size: 12px;
-    color: var(--quiet);
-  }
-  .roi-note {
-    font-size: 12px;
-    color: var(--quiet);
-    line-height: 1.5;
-  }
-
-  /* 5-cell asymmetric ownership & craft Bento */
-  .bento {
-    display: grid;
-    grid-template-columns: 1.08fr 0.92fr 1.05fr;
-    gap: 14px;
-  }
-  .b-cell {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    min-width: 0;
-    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, background-color 200ms ease;
-  }
-  .b-cell:hover {
-    transform: translateY(-4px);
-    border-color: rgba(255, 255, 255, 0.22);
-    background: #131317;
-  }
-  .b-cell h3 {
-    font-size: 17px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-  }
-  .b-wide { grid-column: 1 / 3; }
-  .b-highlight {
-    background: radial-gradient(300px circle at 50% 68%, rgba(230, 30, 50, 0.28), transparent 72%), var(--surface);
-  }
-  .b-highlight:hover {
-    background: radial-gradient(300px circle at 50% 68%, rgba(230, 30, 50, 0.36), transparent 72%), #131317;
-  }
-  .b-stat {
-    font-size: clamp(32px, 3.6vw, 42px);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 1;
-    color: var(--ink);
-    margin: auto 0 4px;
-    font-variant-numeric: tabular-nums;
-  }
-  .b-stat .red { color: var(--accent); }
-  .aspect-row {
-    display: grid;
-    grid-template-columns: 1.25fr 0.85fr 1.1fr;
-    gap: 12px;
-    align-items: end;
-    flex: 1;
-  }
-  .aspect-shot {
-    border-radius: 6px;
-    overflow: hidden;
-    background: #09090b;
-  }
-  .aspect-shot img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .aspect-shot:hover img { transform: scale(1.045); }
-  .aspect-shot.r16 { aspect-ratio: 16 / 10; }
-  .aspect-shot.r9 { aspect-ratio: 4 / 3; }
-  .aspect-shot.rpost { aspect-ratio: 16 / 10; }
-  .aspect-label {
-    margin-top: 6px;
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  .swatch-row {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .swatch-btn {
-    width: 34px;
-    height: 34px;
-    border-radius: 6px;
-    border: 2px solid transparent;
-    cursor: pointer;
-    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms ease;
-  }
-  .swatch-btn:hover { transform: scale(1.08); }
-  .swatch-btn.active { border-color: var(--ink); }
-  .swatch-preview {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px;
-    border-radius: 6px;
-    background: #09090b;
-    font-size: 13px;
-  }
-  .swatch-chip {
-    width: 28px;
-    height: 28px;
-    border-radius: 5px;
-    background: var(--accent);
-    flex-shrink: 0;
-  }
-  .b-note { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
-
-  .res-switch {
-    display: inline-flex;
-    align-self: flex-start;
-    padding: 4px;
-    border-radius: 6px;
-    background: #09090b;
-    gap: 4px;
-    margin-top: auto;
-  }
-  .res-btn {
-    padding: 8px 16px;
-    border-radius: 4px;
-    border: none;
-    background: transparent;
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 150ms ease, color 150ms ease;
-  }
-  .res-btn:hover { color: var(--ink); }
-  .res-btn.active { background: var(--accent); color: var(--ink); }
-
-  /* Two-column editorial process section with studio photograph */
-  .process-grid {
-    display: grid;
-    grid-template-columns: 1.35fr 0.85fr;
-    gap: 36px;
-    align-items: start;
-  }
-  .step-list {
-    border-top: 1px solid var(--line-strong);
-  }
-  .step-row {
-    display: grid;
-    grid-template-columns: 124px 1fr;
-    gap: 20px;
-    padding: 22px 8px;
-    border-bottom: 1px solid var(--line);
-    align-items: baseline;
-    transition: background-color 180ms ease;
-  }
-  .step-row:hover { background-color: rgba(255, 255, 255, 0.025); }
-  .step-time {
-    font-size: 13px;
-    color: var(--accent);
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-  }
-  .step-title {
-    font-size: 18px;
-    font-weight: 600;
-    color: var(--ink);
-    letter-spacing: -0.02em;
-    margin-bottom: 6px;
-  }
-  .step-desc {
-    font-size: 14.5px;
-    color: var(--muted);
-    line-height: 1.55;
-  }
-  .process-media {
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--line-strong);
-    background: var(--surface);
-    transition: border-color 240ms ease, box-shadow 260ms ease;
-  }
-  .process-media:hover {
-    border-color: rgba(255, 255, 255, 0.26);
-    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.56);
-  }
-  .process-media-img {
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    background: #09090b;
-  }
-  .process-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .process-media:hover img { transform: scale(1.045); }
-  .process-cap {
-    padding: 14px 18px;
-    font-size: 13px;
-    color: var(--muted);
-    border-top: 1px solid var(--line);
-  }
-
-  /* Native FAQ accordion */
-  .faq-list {
-    border-top: 1px solid var(--line-strong);
-    max-width: 860px;
-  }
-  .faq-item {
-    border-bottom: 1px solid var(--line);
-  }
-  .faq-item summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 20px 36px 20px 8px;
-    font-size: 17px;
-    font-weight: 600;
-    color: var(--ink);
-    position: relative;
-    line-height: 1.35;
-    transition: background-color 180ms ease;
-  }
-  .faq-item summary:hover { background-color: rgba(255, 255, 255, 0.025); }
-  .faq-item summary::-webkit-details-marker { display: none; }
-  .faq-item summary::after {
-    content: "+";
-    position: absolute;
-    right: 8px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 20px;
-    font-weight: 400;
-    color: var(--accent);
-    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .faq-item summary:hover::after { transform: translateY(-50%) scale(1.18); }
-  .faq-item[open] summary::after { content: "−"; }
-  .faq-body {
-    padding: 0 24px 20px 8px;
-    font-size: 15px;
-    color: var(--muted);
-    line-height: 1.6;
-    max-width: 720px;
-  }
-
-  /* Minimal end lockup + smart package pre-selector */
-  .end-lockup {
-    padding: 84px 0 68px;
-    text-align: center;
-    background: radial-gradient(500px ellipse at 50% 42%, var(--accent-glow), transparent 68%);
-    border-top: 1px solid var(--line);
-  }
-  .end-brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    margin-bottom: 16px;
-  }
-  .end-url {
-    font-size: clamp(22px, 4.4vw, 50px);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 1.12;
-    margin-bottom: 16px;
-  }
-  .end-url .red { color: var(--accent); display: inline-block; }
-  .end-copy {
-    color: var(--muted);
-    max-width: 580px;
-    margin: 0 auto 24px;
-    font-size: 15px;
-  }
-  .scope-chips {
-    display: flex;
-    gap: 8px;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
-  }
-  .scope-chip {
-    min-height: 38px;
-    padding: 8px 14px;
-    border-radius: 6px;
-    border: 1px solid var(--line-strong);
-    background: var(--surface);
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .scope-chip:hover { color: var(--ink); border-color: rgba(255, 255, 255, 0.32); transform: translateY(-1px); }
-  .scope-chip.active { background: var(--accent); border-color: var(--accent); color: var(--ink); }
-  .scope-hint {
-    font-size: 13px;
-    color: var(--quiet);
-    margin: 0 auto 26px;
-    max-width: 540px;
-  }
-  .contact-links {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  .btn-line {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 11px 20px;
-    border-radius: 6px;
-    border: 1px solid var(--line-strong);
-    background: var(--surface);
-    color: var(--ink);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-    transition: border-color 180ms ease, background-color 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .btn-line:hover {
-    border-color: var(--ink);
-    background: var(--surface-hi);
-    transform: translateY(-2px);
-  }
-  .btn-line:active { transform: translateY(0); }
-
-  footer {
-    border-top: 1px solid var(--line);
-    padding: 24px 0 36px;
-    text-align: center;
-    font-size: 13px;
-    color: var(--quiet);
-  }
-
-  /* On-scroll reveal system (progressive enhancement via .js-anim) */
-  .js-anim .reveal {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: var(--delay, 0ms);
-  }
-  .js-anim .reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Responsive */
-  @media (max-width: 960px) {
-    .hero-grid { grid-template-columns: 1fr; gap: 32px; }
-    .hero-sub { max-width: 620px; }
-    .format-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .bento { grid-template-columns: 1fr 1fr; }
-    .b-wide { grid-column: 1 / 3; }
-    .roi-box { grid-template-columns: 1fr; gap: 24px; }
-    .roi-output { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 22px; }
-    .process-grid { grid-template-columns: 1fr; gap: 24px; }
-  }
-  @media (max-width: 720px) {
-    nav a:not(.nav-cta) { display: none; }
-    .wrap { padding: 0 16px; }
-    .hero { padding: 40px 0 44px; }
-    section.block { padding: 52px 0; }
-    .hero-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .hero-fact strong { font-size: 14px; }
-    .hero-fact span { font-size: 11px; }
-    .track-grid { grid-template-columns: 1fr; }
-    .track-body { padding: 20px 22px 22px; }
-    .step-row { grid-template-columns: 1fr; gap: 6px; padding: 18px 0; }
-    .ops-table thead { display: none; }
-    .ops-table tr {
-      display: block;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IKARUS Motion | Websites, Launch Videos &amp; Business Systems</title>
+  <meta name="description" content="Websites, launch videos, whiteboard explainers, and simple billing or stock dashboards built in days. Free custom preview before you pay." />
+  <meta property="og:title" content="IKARUS Motion | Websites, Launch Videos &amp; Business Systems" />
+  <meta property="og:description" content="Studio-grade promo films, mobile websites, and owned Mini-ERP systems at fixed founding rates. Review a free preview first." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/hero_backdrop.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23E61E32'/%3E%3Cpath d='M16 6L26 11.8V20.2L16 26L6 20.2V11.8L16 6Z' fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070709;
+      --bg-cinema: #050507;
+      --bg-graphite: #111116;
+      --bg-slate: #0E0E13;
+      --surface: #15151B;
+      --surface-soft: #1B1B23;
+      --paper: #F7F5F0;
+      --paper-card: #FFFFFF;
+      --paper-ink: #141418;
+      --paper-muted: #4C4C56;
+      --paper-line: rgba(20, 20, 24, 0.14);
+      --paper-accent: #C41628;
+      --white: #FFFFFF;
+      --muted: #A4A4B0;
+      --quiet: #7B7B88;
+      --line: rgba(255, 255, 255, 0.11);
+      --line-strong: rgba(255, 255, 255, 0.22);
+      --accent: #E61E32;
+      --accent-text: #FF5B6B;
+      --accent-soft: rgba(230, 30, 50, 0.14);
+      --preview-accent: #E61E32;
+      --ok: #22C55E;
+      --ok-paper: #15803D;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --max: 1200px;
+      --nav-h: 68px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .ops-table td {
-      display: block;
-      width: 100% !important;
-      border: none;
-      padding: 3px 0;
-    }
-    .ops-table td:last-child { color: var(--ink); font-weight: 500; }
-    .format-grid { grid-template-columns: 1fr; }
-    .bento { grid-template-columns: 1fr; }
-    .b-wide { grid-column: 1 / 2; }
-    .aspect-row { grid-template-columns: 1fr 1fr; }
-    .aspect-row > div:last-child { grid-column: 1 / 3; }
-    .rate-table thead { display: none; }
-    .rate-table tr {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 6px 12px;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .rate-table td { border: none; padding: 0; }
-    .rate-table td:first-child { padding-left: 0; }
-    .rate-table td:nth-child(2) { grid-column: 1 / 3; order: 3; }
-    .rate-table td:nth-child(3) { grid-column: 1 / 3; order: 4; color: var(--quiet); font-size: 13px; }
-    .rate-price { font-size: 20px; padding-right: 0 !important; }
-    .roi-box { padding: 20px; }
-    .compare-pill.off { right: auto; left: 12px; }
-    .compare-pill.on { left: auto; right: 12px; }
-  }
 
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      scroll-behavior: auto !important;
-      transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 18px); }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
+    img, video, svg { display: block; max-width: 100%; }
+    button, input, a { font: inherit; color: inherit; }
+    button { background: none; border: 0; cursor: pointer; padding: 0; }
+    a { text-decoration: none; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .accent { color: var(--accent); }
+    .accent-txt { color: var(--accent-text); }
+    .paper-accent { color: var(--paper-accent); }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0, 0, 0, 0); white-space: nowrap;
+    }
+
+    /* Hide native WebKit blue search cancel button */
+    input[type="search"]::-webkit-search-cancel-button {
+      -webkit-appearance: none; appearance: none; display: none;
+    }
+
+    /* Accessibility focus rings */
+    :focus-visible {
+      outline: 2px solid var(--accent-text);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+    .band-paper :focus-visible { outline-color: var(--paper-accent); }
+
+    /* Scroll progress bar */
+    #scrollProgress {
+      position: fixed; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--accent); transform-origin: left center;
+      transform: scaleX(0); z-index: 200; pointer-events: none;
+    }
+
+    /* On-scroll reveals (never gate hero LCP) */
+    .reveal { opacity: 1; transform: none; }
     .js-anim .reveal {
-      opacity: 1 !important;
-      transform: none !important;
-      transition: none !important;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+      transition-delay: var(--delay, 0ms);
     }
-  }
-</style>
+    .js-anim .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Buttons */
+    .btn-primary, .btn-ghost, .btn-paper, .btn-paper-ghost {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 11px 22px; border-radius: 9px;
+      font-size: 14px; font-weight: 600; white-space: nowrap;
+      transition: transform 0.18s var(--ease), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .btn-primary {
+      background: var(--white); color: var(--bg);
+    }
+    .btn-primary:hover { background: #EAEAEF; transform: translateY(-1px); }
+    .btn-ghost {
+      color: var(--white); border: 1px solid var(--line-strong);
+      background: rgba(14, 14, 18, 0.72);
+    }
+    .btn-ghost:hover { border-color: rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.08); }
+    .btn-paper {
+      background: var(--paper-ink); color: var(--white);
+    }
+    .btn-paper:hover { background: #26262E; transform: translateY(-1px); }
+    .btn-paper-ghost {
+      color: var(--paper-ink); border: 1px solid rgba(20, 20, 24, 0.25);
+    }
+    .btn-paper-ghost:hover { border-color: var(--paper-ink); }
+
+    /* Shared section heading */
+    .sec-head {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+      margin-bottom: 36px; flex-wrap: wrap;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: clamp(28px, 3.6vw, 42px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+    .sec-head p {
+      margin: 0;
+      max-width: 420px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .band-paper .sec-head p { color: var(--paper-muted); }
+
+    /* Sticky Navbar */
+    .site-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 120;
+      height: var(--nav-h);
+      background: rgba(7, 7, 9, 0.88);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .site-nav.scrolled {
+      background: rgba(7, 7, 9, 0.96);
+      border-bottom-color: rgba(255, 255, 255, 0.14);
+    }
+    .nav-in {
+      height: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 14px; font-weight: 700; letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 7px;
+      background: var(--accent); display: grid; place-items: center; flex-shrink: 0;
+    }
+    .brand .m { color: var(--accent); }
+    .nav-links {
+      display: flex; align-items: center; gap: 26px;
+      font-size: 13px; font-weight: 500; color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      min-height: 36px; padding: 8px 15px; font-size: 13px; border-radius: 8px;
+      background: var(--white); color: var(--bg); font-weight: 600;
+    }
+    .nav-cta:hover { background: #E9E9EE; }
+    .nav-toggle {
+      display: none; width: 40px; height: 40px; border-radius: 8px;
+      border: 1px solid var(--line); place-items: center; color: var(--white);
+    }
+    .mobile-menu {
+      display: none; position: fixed; top: var(--nav-h); left: 0; right: 0; z-index: 115;
+      background: #0A0A0E; border-bottom: 1px solid var(--line);
+      padding: 16px 20px 24px;
+    }
+    .mobile-menu.open { display: grid; gap: 4px; }
+    .mobile-menu a {
+      padding: 12px 6px; font-size: 15px; font-weight: 500;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .mobile-menu a.btn-primary { margin-top: 12px; border-bottom: 0; color: var(--bg); }
+
+    /* =============================================
+       1. FULL-BLEED CINEMATIC HERO (VARIATION B)
+       ============================================= */
+    .hero {
+      position: relative;
+      padding: calc(var(--nav-h) + 38px) 0 46px;
+      min-height: min(760px, 100svh);
+      display: flex; align-items: center;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: 50% 42%;
+      pointer-events: none;
+    }
+    .hero-scrim {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 72% 65% at 50% 38%, rgba(7, 7, 9, 0.44) 0%, rgba(7, 7, 9, 0.84) 76%, #070709 100%),
+        linear-gradient(180deg, rgba(7, 7, 9, 0.56) 0%, rgba(7, 7, 9, 0.25) 38%, #070709 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; text-align: center; }
+    .hero h1 {
+      margin: 0 auto 16px;
+      max-width: 920px;
+      font-size: clamp(36px, 5.2vw, 66px);
+      line-height: 1.02;
+      letter-spacing: -0.042em;
+      font-weight: 700;
+    }
+    .hero-sub {
+      margin: 0 auto 24px;
+      max-width: 560px;
+      font-size: clamp(15px, 1.4vw, 17px);
+      line-height: 1.5;
+      color: #C4C4D0;
+    }
+    .hero-actions {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 34px;
+    }
+    .hero-triptych {
+      display: grid;
+      grid-template-columns: 1fr 1.24fr 1fr;
+      gap: 18px;
+      align-items: end;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .trip-card {
+      position: relative;
+      text-align: left;
+      border-radius: 13px;
+      overflow: hidden;
+      background: #0D0D12;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.62);
+      transition: transform 0.28s var(--ease), border-color 0.24s ease;
+    }
+    .trip-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+    .trip-card.trip-center {
+      border-color: rgba(230, 30, 50, 0.62);
+    }
+    .trip-card.trip-center:hover {
+      border-color: var(--accent);
+    }
+    .trip-card.trip-side { transform: translateY(10px); }
+    .trip-card.trip-side:hover { transform: translateY(3px); }
+    .trip-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0B0B0F;
+      overflow: hidden;
+    }
+    .trip-media img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.45s var(--ease);
+    }
+    .trip-card:hover .trip-media img { transform: scale(1.03); }
+    .trip-play {
+      position: absolute; bottom: 10px; right: 10px;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(7, 7, 9, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      display: grid; place-items: center;
+      transition: transform 0.22s var(--ease), background-color 0.22s ease, border-color 0.22s ease;
+    }
+    .trip-card:hover .trip-play {
+      transform: scale(1.08);
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .trip-foot {
+      padding: 11px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 12px; color: #D4D4DE;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .trip-foot strong { font-weight: 600; color: var(--white); }
+    .trip-foot span.mono { color: var(--muted); font-size: 11px; white-space: nowrap; }
+    .trip-center .trip-foot span.mono { color: var(--accent-text); }
+
+    /* =============================================
+       2. CAPABILITY MARQUEE STRIP
+       ============================================= */
+    .marquee-band {
+      background: #0B0B10;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      padding: 15px 0;
+    }
+    .marquee-track {
+      display: flex; width: max-content; gap: 40px;
+      animation: marquee 32s linear infinite;
+    }
+    .marquee-band:hover .marquee-track { animation-play-state: paused; }
+    .marquee-item {
+      display: inline-flex; align-items: center; gap: 14px;
+      font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); white-space: nowrap;
+    }
+    .marquee-dot {
+      width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* =============================================
+       3. SELECTED REELS (PITCH CINEMA #050507)
+       ============================================= */
+    .band-cinema {
+      background: var(--bg-cinema);
+      padding: 88px 0;
+    }
+    .reel-shell {
+      display: grid;
+      grid-template-columns: 1.55fr 0.72fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .reel-stage {
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0A0A0E;
+      border: 1px solid var(--line);
+    }
+    .reel-player-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+    .reel-player-wrap video {
+      width: 100%; height: 100%; object-fit: cover; background: #000;
+    }
+    .reel-meta-bar {
+      padding: 16px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      border-top: 1px solid var(--line); flex-wrap: wrap;
+    }
+    .reel-meta-title { font-size: 16px; font-weight: 600; color: var(--white); }
+    .reel-meta-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .reel-spec-row {
+      display: flex; align-items: center; gap: 14px; font-size: 12px; color: var(--muted);
+    }
+    .reel-chapters {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      background: #0C0C11;
+    }
+    .chapter-btn {
+      padding: 11px 12px;
+      text-align: left;
+      border-right: 1px solid var(--line);
+      transition: background-color 0.18s ease;
+    }
+    .chapter-btn:last-child { border-right: 0; }
+    .chapter-btn:hover { background: rgba(255, 255, 255, 0.05); }
+    .chapter-btn.active { background: var(--accent-soft); }
+    .chapter-btn span {
+      display: block; font-size: 10px; color: var(--accent-text); margin-bottom: 2px;
+    }
+    .chapter-btn strong {
+      display: block; font-size: 12px; font-weight: 600; color: var(--white);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .reel-list { display: grid; gap: 12px; }
+    .reel-item {
+      display: grid;
+      grid-template-columns: 116px 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 10px;
+      border-radius: 12px;
+      text-align: left;
+      background: #0D0D12;
+      border: 1px solid var(--line);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease);
+    }
+    .reel-item:hover {
+      border-color: var(--line-strong);
+      transform: translateX(3px);
+    }
+    .reel-item.active {
+      border-color: var(--accent);
+      background: #141015;
+    }
+    .reel-item-thumb {
+      aspect-ratio: 16 / 9;
+      border-radius: 7px;
+      overflow: hidden;
+      background: #08080A;
+    }
+    .reel-item-thumb img {
+      width: 100%; height: 100%; object-fit: contain; background: #0A0A0E;
+    }
+    .reel-item-thumb.light-ground img { background: var(--paper); object-fit: cover; }
+    .reel-item-tag {
+      font-size: 11px; color: var(--accent-text); display: block; margin-bottom: 3px;
+    }
+    .reel-item-title {
+      font-size: 14px; font-weight: 600; color: var(--white); display: block; line-height: 1.25;
+    }
+    .reel-item-dur {
+      font-size: 11px; color: var(--muted); display: block; margin-top: 4px;
+    }
+    .reel-proof-strip {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: #0D0D12;
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .reel-proof-strip strong { display: block; font-size: 18px; font-weight: 700; color: var(--white); }
+    .reel-proof-strip span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* =============================================
+       4. VALUE LADDER & TRACKS (GRAPHITE #111116)
+       ============================================= */
+    .band-graphite {
+      background:
+        radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 26px 26px,
+        var(--bg-graphite);
+      padding: 92px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .ladder-diagram {
+      width: 100%;
+      margin-bottom: 44px;
+      padding: 26px;
+      border-radius: 16px;
+      background: #0C0C10;
+      border: 1px solid var(--line);
+    }
+    .ladder-grid {
+      display: grid;
+      grid-template-columns: 1fr 48px 1fr 48px 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+    .ladder-node {
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: #14141B;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .ladder-node.active-node {
+      border-color: rgba(230, 30, 50, 0.55);
+      background: #181116;
+    }
+    .ladder-step {
+      font-size: 11px; color: var(--accent-text); letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .ladder-node h3 {
+      margin: 6px 0 4px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em;
+    }
+    .ladder-node p {
+      margin: 0; font-size: 13px; color: var(--muted);
+    }
+    .ladder-price {
+      display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--white);
+    }
+    .ladder-conn {
+      display: grid; place-items: center; color: var(--accent);
+    }
+    .track-bar {
+      display: inline-flex; padding: 4px; border-radius: 10px;
+      background: #0B0B0F; border: 1px solid var(--line); margin-bottom: 24px;
+    }
+    .track-btn {
+      padding: 10px 18px; border-radius: 7px; font-size: 13px; font-weight: 600;
+      color: var(--muted); transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .track-btn.active { background: var(--accent); color: var(--white); }
+    .track-panel {
+      display: none;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .track-panel.active { display: grid; }
+    .flow-visual {
+      display: grid; gap: 14px;
+    }
+    .flow-row {
+      display: grid;
+      grid-template-columns: 1fr 32px 1fr;
+      align-items: center;
+      gap: 10px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #0C0C10;
+      border: 1px solid var(--line);
+    }
+    .flow-side-label {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px;
+      display: block;
+    }
+    .flow-before strong { color: #B4B4C0; font-size: 14px; font-weight: 500; }
+    .flow-after strong { color: var(--white); font-size: 14px; font-weight: 600; }
+    .track-bullets {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
+    }
+    .track-tag {
+      padding: 7px 12px; border-radius: 7px;
+      background: #171720; border: 1px solid var(--line);
+      font-size: 12px; color: #E6E6EE;
+    }
+    .track-cta { margin-top: 20px; }
+    .track-photo {
+      border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--line-strong);
+      background: #0A0A0E;
+      aspect-ratio: 16 / 10;
+    }
+    .track-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* =============================================
+       5. WARM STUDIO PAPER BAND (#craft - #F7F5F0)
+       ============================================= */
+    .band-paper {
+      background:
+        radial-gradient(rgba(20, 20, 24, 0.09) 1px, transparent 1px) 0 0 / 24px 24px,
+        var(--paper);
+      color: var(--paper-ink);
+      padding: 92px 0;
+    }
+    .compare-card {
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--paper-card);
+      border: 1px solid var(--paper-line);
+      box-shadow: 0 24px 56px rgba(20, 20, 24, 0.08);
+    }
+    .compare-top {
+      padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      border-bottom: 1px solid var(--paper-line);
+      font-size: 13px; color: var(--paper-muted);
+    }
+    .compare-top strong { color: var(--paper-ink); }
+    .compare-stage {
+      position: relative;
+      aspect-ratio: 16 / 8.2;
+      background: #101014;
+      overflow: hidden;
+      user-select: none;
+    }
+    .compare-img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    }
+    .compare-img.raw { filter: grayscale(0.95) contrast(0.72) brightness(0.72); }
+    .compare-on-wrap {
+      position: absolute; inset: 0; clip-path: inset(0 0 0 50%);
+    }
+    .compare-img.graded { filter: contrast(1.09) saturate(1.18); }
+    .compare-divider {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 2px;
+      background: var(--paper-accent); pointer-events: none;
+    }
+    .compare-handle {
+      position: absolute; top: 50%; left: 50%;
+      width: 42px; height: 42px; border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--white); color: var(--paper-ink);
+      border: 2px solid var(--paper-accent);
+      display: grid; place-items: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+    .compare-pill {
+      position: absolute; top: 16px; padding: 6px 12px; border-radius: 6px;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+      background: rgba(7, 7, 9, 0.84); color: var(--white); pointer-events: none;
+    }
+    .compare-pill.off { right: calc(50% + 14px); }
+    .compare-pill.on { left: calc(50% + 14px); background: var(--accent); }
+    .compare-range {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      opacity: 0; cursor: ew-resize; margin: 0;
+    }
+    .audio-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .audio-card {
+      border-radius: 16px;
+      overflow: hidden;
+      background: #101014;
+      color: var(--white);
+      display: grid;
+      grid-template-rows: 220px auto;
+    }
+    .audio-card img { width: 100%; height: 100%; object-fit: cover; }
+    .audio-body { padding: 22px 24px; }
+    .audio-body h3 { margin: 0 0 6px; font-size: 20px; font-weight: 700; }
+    .audio-body p { margin: 0 0 16px; font-size: 14px; color: #C2C2CE; }
+    .wave-bars {
+      display: flex; align-items: flex-end; gap: 4px; height: 34px; margin-bottom: 14px;
+    }
+    .wave-bars i {
+      flex: 1; display: block; border-radius: 3px;
+      background: var(--accent); opacity: 0.88;
+      animation: wave 1.4s ease-in-out infinite alternate;
+    }
+    .wave-bars i:nth-child(2n) { background: rgba(255, 255, 255, 0.72); animation-duration: 1.1s; }
+    .wave-bars i:nth-child(3n) { animation-delay: 0.3s; animation-duration: 1.6s; }
+    @keyframes wave {
+      from { height: 22%; }
+      to { height: var(--h, 88%); }
+    }
+    .voice-tags {
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .voice-tag {
+      font-size: 11px; padding: 5px 10px; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08); color: #EAEAF0;
+    }
+    .wb-card {
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--paper-card);
+      border: 1px solid var(--paper-line);
+      display: grid;
+      grid-template-rows: 220px auto;
+    }
+    .wb-card img { width: 100%; height: 100%; object-fit: contain; background: #F7F5F0; padding: 6px; }
+    .wb-body { padding: 22px 24px; }
+    .wb-body h3 { margin: 0 0 6px; font-size: 20px; font-weight: 700; color: var(--paper-ink); }
+    .wb-body p { margin: 0 0 14px; font-size: 14px; color: var(--paper-muted); }
+
+    /* =============================================
+       6. FORMATS GALLERY (OBSIDIAN #070709)
+       ============================================= */
+    .band-obsidian {
+      background: var(--bg);
+      padding: 92px 0;
+    }
+    .catalog-controls {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+      margin-bottom: 28px;
+    }
+    .search-box {
+      position: relative; flex: 1 1 260px; max-width: 380px;
+    }
+    .search-box svg {
+      position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+      color: var(--quiet); pointer-events: none;
+    }
+    .search-input {
+      width: 100%; min-height: 44px; padding: 10px 14px 10px 38px;
+      border-radius: 9px;
+      background: #101015; border: 1px solid var(--line);
+      color: var(--white); font-size: 14px;
+    }
+    .search-input::placeholder { color: var(--quiet); }
+    .search-input:focus { border-color: var(--accent); outline: none; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .f-tab {
+      min-height: 40px; padding: 8px 15px; border-radius: 8px;
+      font-size: 13px; font-weight: 500; color: var(--muted);
+      background: #101015; border: 1px solid var(--line);
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .f-tab:hover { color: var(--white); border-color: var(--line-strong); }
+    .f-tab.active {
+      background: var(--accent); color: var(--white); border-color: var(--accent);
+    }
+    .format-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .f-card {
+      border-radius: 14px; overflow: hidden;
+      background: #0F0F14; border: 1px solid var(--line);
+      display: flex; flex-direction: column;
+      transition: transform 0.24s var(--ease), border-color 0.2s ease;
+    }
+    .f-card:hover { transform: translateY(-4px); border-color: var(--line-strong); }
+    .f-thumb {
+      aspect-ratio: 16 / 10; background: #0B0B0F; overflow: hidden;
+    }
+    .f-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s var(--ease); }
+    .f-thumb.contain { background: #08080A; padding: 10px; }
+    .f-thumb.contain img { object-fit: contain; background: #08080A; }
+    .f-card:hover .f-thumb img { transform: scale(1.03); }
+    .f-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+    .f-cat { font-size: 11px; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.06em; }
+    .f-title { margin: 5px 0 6px; font-size: 17px; font-weight: 700; letter-spacing: -0.015em; }
+    .f-desc { margin: 0 0 14px; font-size: 13px; color: var(--muted); flex: 1; }
+    .f-meta {
+      padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 12px; color: var(--muted);
+    }
+    .f-meta strong { color: var(--white); font-size: 13px; }
+    .empty-state {
+      grid-column: 1 / -1; padding: 48px 24px; text-align: center;
+      border-radius: 12px; border: 1px dashed var(--line-strong); color: var(--muted);
+    }
+
+    /* =============================================
+       7. PRICING & MARKET COMPARISON (#pricing)
+       ============================================= */
+    .band-slate {
+      background: var(--bg-slate);
+      padding: 92px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .price-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 14px; margin-bottom: 28px;
+    }
+    .seg-group {
+      display: inline-flex; padding: 4px; border-radius: 10px;
+      background: #08080B; border: 1px solid var(--line);
+    }
+    .seg-btn {
+      padding: 9px 16px; border-radius: 7px; font-size: 13px; font-weight: 600;
+      color: var(--muted); transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .seg-btn.active { background: var(--accent); color: var(--white); }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .tier-grid.two-col { grid-template-columns: repeat(2, 1fr); }
+    .tier-card {
+      padding: 26px 24px;
+      border-radius: 16px;
+      background: #14141B;
+      border: 1px solid var(--line);
+      display: flex; flex-direction: column;
+      transition: transform 0.24s var(--ease), border-color 0.2s ease;
+    }
+    .tier-card:hover { transform: translateY(-4px); border-color: var(--line-strong); }
+    .tier-card.tier-focus {
+      border-color: rgba(230, 30, 50, 0.58);
+      background: #181116;
+    }
+    .tier-time { font-size: 11px; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.08em; }
+    .tier-name { margin: 8px 0 6px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .tier-price {
+      font-size: 38px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1;
+      margin: 10px 0 4px; color: var(--white);
+    }
+    .tier-alt { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
+    .tier-list {
+      list-style: none; margin: 0 0 22px; padding: 16px 0 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid; gap: 10px; font-size: 13px; color: #D8D8E2; flex: 1;
+    }
+    .tier-list li { display: flex; align-items: flex-start; gap: 9px; }
+    .tier-list li::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent); margin-top: 7px; flex-shrink: 0;
+    }
+    .market-visual {
+      padding: 28px;
+      border-radius: 16px;
+      background: #0A0A0E;
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .market-visual h3 { margin: 0 0 6px; font-size: 19px; font-weight: 700; }
+    .market-visual p { margin: 0 0 20px; font-size: 13px; color: var(--muted); }
+    .cost-bars { display: grid; gap: 14px; }
+    .cbar-head {
+      display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px;
+      color: #D4D4DE;
+    }
+    .cbar-track {
+      height: 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden;
+    }
+    .cbar-fill { height: 100%; border-radius: 99px; background: #52525E; }
+    .cbar-fill.ours { background: var(--accent); }
+    .alt-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+    }
+    .alt-col {
+      padding: 16px; border-radius: 12px;
+      background: #13131A;
+    }
+    .alt-col.alt-ours { background: #1A1115; }
+    .alt-col h4 { margin: 0 0 10px; font-size: 14px; font-weight: 700; }
+    .alt-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 12px; color: var(--muted); }
+    .alt-col .pro { color: #D8F5DF; }
+    .alt-col .con { color: #D6A8AE; }
+
+    /* =============================================
+       8. INTERACTIVE ROI + LIVE SVG CHART (#roi)
+       ============================================= */
+    .roi-wrap {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .roi-controls, .roi-chart-card {
+      padding: 28px;
+      border-radius: 16px;
+      background: #0F0F14;
+      border: 1px solid var(--line);
+    }
+    .roi-field { margin-bottom: 24px; }
+    .roi-field label {
+      display: flex; justify-content: space-between; gap: 12px;
+      font-size: 14px; margin-bottom: 10px;
+    }
+    .roi-field output { font-weight: 600; color: var(--accent-text); white-space: nowrap; }
+    .roi-slider {
+      width: 100%; appearance: none; height: 6px; border-radius: 99px;
+      background: #282832; cursor: pointer;
+    }
+    .roi-slider::-webkit-slider-thumb {
+      appearance: none; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--white); border: 3px solid var(--accent);
+    }
+    .roi-kpis {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+      padding-top: 18px; border-top: 1px solid var(--line);
+    }
+    .roi-big { font-size: clamp(28px, 3vw, 38px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+    .roi-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .roi-note { margin: 16px 0 0; font-size: 12px; color: var(--quiet); }
+    .roi-chart-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .chart-legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); }
+    .chart-legend i {
+      display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px;
+      vertical-align: middle;
+    }
+    #roiSvg { width: 100%; height: 230px; overflow: visible; }
+
+    /* =============================================
+       9. PROCESS TIMELINE + LIVE SPECS (WARM PAPER)
+       ============================================= */
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 44px;
+    }
+    .timeline-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      position: relative;
+    }
+    .t-card {
+      padding: 22px 20px;
+      border-radius: 14px;
+      background: var(--paper-card);
+      border: 1px solid var(--paper-line);
+    }
+    .t-day { font-size: 11px; font-weight: 600; color: var(--paper-accent); text-transform: uppercase; letter-spacing: 0.08em; }
+    .t-card h3 { margin: 8px 0 6px; font-size: 18px; font-weight: 700; color: var(--paper-ink); }
+    .t-card p { margin: 0; font-size: 13px; color: var(--paper-muted); }
+    .process-photo {
+      border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--paper-line);
+      aspect-ratio: 16 / 10;
+      background: #141418;
+    }
+    .process-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .specs-row {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+    .spec-card {
+      padding: 24px;
+      border-radius: 16px;
+      background: var(--paper-card);
+      border: 1px solid var(--paper-line);
+    }
+    .spec-card h3 { margin: 0 0 6px; font-size: 18px; font-weight: 700; color: var(--paper-ink); }
+    .spec-card p { margin: 0 0 18px; font-size: 13px; color: var(--paper-muted); }
+    .ratio-strip {
+      display: grid;
+      grid-template-columns: 1.5fr 0.65fr 1fr;
+      gap: 14px;
+      align-items: end;
+    }
+    .ratio-box {
+      border-radius: 10px;
+      background: linear-gradient(160deg, #1B1B24 0%, #0E0E13 100%);
+      color: var(--white);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 12px;
+      border-top: 3px solid var(--preview-accent);
+    }
+    .ratio-lines { display: grid; gap: 5px; }
+    .ratio-lines i {
+      display: block; height: 4px; border-radius: 99px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .ratio-lines i.short { width: 58%; background: var(--preview-accent); opacity: 0.9; }
+    .ratio-box.r16 { aspect-ratio: 16 / 9; }
+    .ratio-box.r9 { aspect-ratio: 9 / 14; }
+    .ratio-box.r1 { aspect-ratio: 1 / 1; }
+    .ratio-box strong { font-size: 13px; display: block; }
+    .ratio-box span { font-size: 11px; color: #B4B4C2; }
+    .swatch-controls { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .swatch-btn {
+      width: 32px; height: 32px; border-radius: 8px;
+      border: 2px solid rgba(20, 20, 24, 0.22);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .swatch-btn.active { transform: scale(1.1); box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #141418; }
+    .mini-preview {
+      padding: 14px 16px; border-radius: 11px;
+      background: #0F0F14; color: var(--white);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 14px;
+    }
+    .mini-preview-bar {
+      width: 10px; height: 34px; border-radius: 4px; background: var(--preview-accent); flex-shrink: 0;
+    }
+    .mini-preview-btn {
+      padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 600;
+      background: var(--preview-accent); color: #FFFFFF; white-space: nowrap;
+    }
+    .mini-preview-btn.dark-txt { color: #070709; }
+    .res-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-top: 14px; border-top: 1px solid var(--paper-line); flex-wrap: wrap;
+    }
+    .res-switch {
+      display: inline-flex; padding: 3px; border-radius: 8px;
+      background: #ECE9E2;
+    }
+    .res-btn {
+      padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600;
+      color: var(--paper-muted);
+    }
+    .res-btn.active { background: var(--paper-ink); color: var(--white); }
+
+    /* =============================================
+       10. COMPACT 2-COLUMN FAQ (#0D0D12)
+       ============================================= */
+    .band-faq {
+      background: #0D0D12;
+      padding: 82px 0;
+      border-top: 1px solid var(--line);
+    }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .faq-item {
+      border-radius: 12px;
+      background: #14141B;
+      border: 1px solid var(--line);
+      padding: 18px 20px;
+    }
+    .faq-item summary {
+      cursor: pointer; list-style: none;
+      font-size: 15px; font-weight: 600;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+"; font-family: 'JetBrains Mono', monospace;
+      color: var(--accent-text); font-size: 18px; flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+    .faq-item[open] summary::after { transform: rotate(45deg); }
+    .faq-body {
+      margin-top: 10px; font-size: 14px; color: var(--muted); line-height: 1.55;
+    }
+
+    /* =============================================
+       11. FULL-BLEED FINALE CTA (cta_backdrop.jpg)
+       ============================================= */
+    .end-lockup {
+      position: relative;
+      padding: 108px 0;
+      overflow: hidden;
+      background: var(--bg);
+      text-align: center;
+    }
+    .end-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center; pointer-events: none;
+    }
+    .end-scrim {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 62% 72% at 52% 50%, rgba(7, 7, 9, 0.78) 0%, rgba(7, 7, 9, 0.56) 62%, rgba(7, 7, 9, 0.84) 100%),
+        linear-gradient(180deg, rgba(13, 13, 18, 0.92) 0%, rgba(7, 7, 9, 0.25) 28%, rgba(7, 7, 9, 0.35) 75%, rgba(5, 5, 7, 0.95) 100%);
+    }
+    .end-in { position: relative; z-index: 2; }
+    .end-brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 14px; font-weight: 700; letter-spacing: 0.1em; margin-bottom: 14px;
+    }
+    .end-url {
+      font-size: clamp(26px, 4.4vw, 54px);
+      font-weight: 700; letter-spacing: -0.035em; line-height: 1.08;
+      margin-bottom: 14px;
+    }
+    .end-url .path { display: inline-block; color: var(--accent); }
+    .end-copy {
+      margin: 0 auto 24px; max-width: 520px; font-size: 15px; color: #C4C4D0;
+    }
+    .scope-chips {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 14px;
+    }
+    .scope-chip {
+      min-height: 38px; padding: 8px 14px; border-radius: 8px;
+      font-size: 13px; font-weight: 500; color: #D8D8E2;
+      background: rgba(14, 14, 18, 0.85); border: 1px solid var(--line-strong);
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .scope-chip:hover { border-color: rgba(255, 255, 255, 0.5); }
+    .scope-chip.active { background: var(--accent); border-color: var(--accent); color: var(--white); }
+    .scope-hint {
+      margin: 0 auto 24px; max-width: 560px; font-size: 13px; color: var(--muted); min-height: 22px;
+    }
+    .contact-links {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+    }
+
+    footer {
+      background: #050507;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 26px 0;
+      text-align: center;
+      font-size: 13px;
+      color: var(--quiet);
+    }
+
+    /* =============================================
+       RESPONSIVE BREAKPOINTS
+       ============================================= */
+    @media (max-width: 980px) {
+      .reel-shell,
+      .track-panel.active,
+      .audio-grid,
+      .market-visual,
+      .roi-wrap,
+      .timeline-row,
+      .specs-row {
+        grid-template-columns: 1fr;
+      }
+      .format-grid,
+      .tier-grid,
+      .timeline-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .ladder-grid { grid-template-columns: 1fr; }
+      .ladder-conn { transform: rotate(90deg); height: 28px; }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 28px); }
+      .nav-links, .nav-cta, .desk-br { display: none; }
+      .nav-toggle { display: grid; }
+      .hero { padding-top: calc(var(--nav-h) + 26px); min-height: auto; padding-bottom: 38px; }
+      .hero-triptych { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .trip-card.trip-center { grid-column: 1 / -1; order: -1; }
+      .trip-card.trip-side { transform: none; }
+      .trip-foot { padding: 9px 10px; font-size: 11px; }
+      .reel-chapters { grid-template-columns: repeat(2, 1fr); }
+      .chapter-btn { border-bottom: 1px solid var(--line); }
+      .format-grid, .tier-grid, .tier-grid.two-col, .timeline-steps, .faq-grid, .alt-grid {
+        grid-template-columns: 1fr;
+      }
+      .ratio-strip { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+      .flow-row { grid-template-columns: 1fr; gap: 6px; }
+      .flow-row svg { transform: rotate(90deg); margin: 0 auto; }
+      .band-cinema, .band-graphite, .band-paper, .band-obsidian, .band-slate, .band-faq {
+        padding: 62px 0;
+      }
+      .end-lockup { padding: 76px 0; }
+      .compare-pill.off { right: auto; left: 10px; }
+      .compare-pill.on { left: auto; right: 10px; }
+    }
+    @media (max-width: 380px) {
+      .hero-triptych { grid-template-columns: 1fr; }
+      .reel-item { grid-template-columns: 92px 1fr; gap: 10px; }
+      .contact-links a, .contact-links button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js-anim .reveal { opacity: 1; transform: none; transition: none; }
+      .marquee-track, .wave-bars i { animation: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
 </head>
 <body>
+  <div id="scrollProgress" aria-hidden="true"></div>
 
-<header>
-  <div class="wrap nav-inner">
-    <a class="brand" href="#">
-      <span class="brand-mark" aria-hidden="true">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-          <path d="M8 1.5L14 5V11L8 14.5L2 11V5L8 1.5Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M8 5L10.6 6.5V9.5L8 11L5.4 9.5V6.5L8 5Z" fill="#070709"/>
-        </svg>
-      </span>
-      <span>IKARUS <span class="red">MOTION</span></span>
-    </a>
-    <nav aria-label="Primary">
-      <a href="#solutions">Solutions</a>
-      <a href="#formats">Work</a>
-      <a href="#pricing">Packages</a>
-      <a href="#process">Process</a>
-      <a href="#faq">FAQ</a>
+  <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+    <div class="wrap nav-in">
+      <a class="brand" href="#top" aria-label="IKARUS Motion home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M8 1.5L14 5V11L8 14.5L2 11V5L8 1.5Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>IKARUS <span class="m">MOTION</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#work">Reels</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#craft">Craft</a>
+        <a href="#pricing">Packages</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+      </div>
       <a class="nav-cta" href="#order">Get a free preview</a>
-    </nav>
-  </div>
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-</header>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
 
-<main>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <h1>Websites, launch videos, and simple systems <span class="red">built in days.</span></h1>
-        <p class="hero-sub">For growing businesses leaving paper and Excel behind, and product teams launching online. Clean websites, promo videos, and custom billing or inventory tools with zero tech headaches.</p>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#work">Reels</a>
+    <a href="#solutions">Solutions</a>
+    <a href="#craft">Craft &amp; Audio</a>
+    <a href="#pricing">Packages</a>
+    <a href="#process">Process</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn-primary" href="#order">Get a free preview</a>
+  </div>
+
+  <main id="top">
+    <!-- 1. FULL-BLEED CINEMATIC HERO -->
+    <header class="hero">
+      <img class="hero-bg" src="assets/hero_backdrop.jpg" alt="" fetchpriority="high" />
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <h1>Websites, launch videos &amp;<br class="desk-br" /> systems <span class="accent">built in days.</span></h1>
+        <p class="hero-sub">Turn paper workflows into calm software and ship studio promo films at fixed founding rates. Review a free preview before you pay.</p>
         <div class="hero-actions">
           <a class="btn-primary" href="#order">Get a free preview</a>
-          <a class="link-quiet" href="#pricing">Compare packages</a>
+          <a class="btn-ghost" href="#pricing">See packages</a>
         </div>
-        <div class="hero-facts">
-          <div class="hero-fact">
-            <strong>From $25</strong>
-            <span>2,500 BDT entry</span>
-          </div>
-          <div class="hero-fact">
-            <strong>48h to 14d</strong>
-            <span>Fixed turnaround</span>
-          </div>
-          <div class="hero-fact">
-            <strong>Preview first</strong>
-            <span>Pay after approval</span>
-          </div>
+
+        <div class="hero-triptych" aria-label="Preview our three live video formats">
+          <button class="trip-card trip-side" type="button" data-select-reel="whiteboard" aria-label="Play Whiteboard Explainer reel">
+            <div class="trip-media">
+              <img src="assets/poster_stickman_explainer.jpg" alt="Whiteboard stickman explainer scene on warm dotted paper" />
+              <span class="trip-play" aria-hidden="true">
+                <svg width="14" height="16" viewBox="0 0 14 16" fill="#FFFFFF"><path d="M1 1.5L13 8L1 14.5V1.5Z"/></svg>
+              </span>
+            </div>
+            <div class="trip-foot"><strong>Whiteboard Explainer</strong><span class="mono">18s · $35</span></div>
+          </button>
+
+          <button class="trip-card trip-center" type="button" data-select-reel="metrics" aria-label="Play Metrics Launch Cut reel">
+            <div class="trip-media">
+              <img src="assets/poster_hyperframes_launch.jpg" alt="Metrics launch cut showing SaaS savings chart" />
+              <span class="trip-play" aria-hidden="true">
+                <svg width="14" height="16" viewBox="0 0 14 16" fill="#FFFFFF"><path d="M1 1.5L13 8L1 14.5V1.5Z"/></svg>
+              </span>
+            </div>
+            <div class="trip-foot"><strong>Metrics Launch Cut</strong><span class="mono">18s · PLAY</span></div>
+          </button>
+
+          <button class="trip-card trip-side" type="button" data-select-reel="flagship" aria-label="Play Flagship 5-Act Film reel">
+            <div class="trip-media">
+              <img src="assets/bundle_studio.jpg" alt="Studio monitor and smartphone setup for flagship launch film" />
+              <span class="trip-play" aria-hidden="true">
+                <svg width="14" height="16" viewBox="0 0 14 16" fill="#FFFFFF"><path d="M1 1.5L13 8L1 14.5V1.5Z"/></svg>
+              </span>
+            </div>
+            <div class="trip-foot"><strong>Flagship 5-Act Film</strong><span class="mono">24s · $50</span></div>
+          </button>
         </div>
       </div>
+    </header>
 
-      <div class="hero-media">
-        <div class="reel">
-          <video id="heroVideo" controls playsinline preload="metadata" poster="assets/bundle_studio.jpg">
-            <source src="assets/demo_launch_16x9.mp4" type="video/mp4" />
-            Your browser does not support embedded MP4 playback.
-          </video>
-          <div class="reel-meta">
-            <span id="reelLabel">Studio showcase: 5-act cut</span>
-            <span class="mono" id="reelSpec">24s · 16:9</span>
-          </div>
-          <div class="reel-tabs" role="tablist" aria-label="Switch studio demo video">
-            <button class="reel-tab active" type="button" role="tab" aria-selected="true"
-              data-src="assets/demo_launch_16x9.mp4"
-              data-poster="assets/bundle_studio.jpg"
-              data-label="Studio showcase: 5-act cut"
-              data-spec="24s · 16:9">Flagship Launch</button>
-            <button class="reel-tab" type="button" role="tab" aria-selected="false"
-              data-src="assets/demo_hyperframes_launch.mp4"
-              data-poster="assets/poster_hyperframes_launch.jpg"
-              data-label="GSAP metrics &amp; ROI chart cut"
-              data-spec="18s · 16:9">Metrics Cut</button>
-            <button class="reel-tab" type="button" role="tab" aria-selected="false"
-              data-src="assets/demo_stickman_explainer.mp4"
-              data-poster="assets/poster_stickman_explainer.jpg"
-              data-label="Whiteboard &amp; stickman explainer"
-              data-spec="18s · 16:9">Whiteboard</button>
-          </div>
-        </div>
+    <!-- 2. CAPABILITY MARQUEE -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track mono">
+        <span class="marquee-item"><i class="marquee-dot"></i>Launch Videos</span>
+        <span class="marquee-item"><i class="marquee-dot"></i>Business Websites</span>
+        <span class="marquee-item"><i class="marquee-dot"></i>Whiteboard Explainers</span>
+        <span class="marquee-item"><i class="marquee-dot"></i>Mini-ERP Dashboards</span>
+        <span class="marquee-item"><i class="marquee-dot"></i>Bangla &amp; English Voiceover</span>
+        <span class="marquee-item"><i class="marquee-dot"></i>3D Product Films</span>
+        <span class="marquee-item"><i class="marquee-dot"></i>Zero Monthly Seat Fees</span>
+        <span class="marquee-item"><i class="marquee-dot"></i>Launch Videos</span>
+        <span class="marquee-item"><i class="marquee-dot"></i>Business Websites</span>
+        <span class="marquee-item"><i class="marquee-dot"></i>Whiteboard Explainers</span>
+        <span class="marquee-item"><i class="marquee-dot"></i>Mini-ERP Dashboards</span>
+        <span class="marquee-item"><i class="marquee-dot"></i>Bangla &amp; English Voiceover</span>
+        <span class="marquee-item"><i class="marquee-dot"></i>3D Product Films</span>
+        <span class="marquee-item"><i class="marquee-dot"></i>Zero Monthly Seat Fees</span>
       </div>
     </div>
-  </section>
 
-  <section class="block" id="solutions">
-    <div class="wrap">
-      <div class="ed-head reveal">
-        <h2>Built for two kinds of teams</h2>
-        <p>Start with one deliverable or connect your site, video, and daily operations under one roof.</p>
-      </div>
+    <!-- 3. INTERACTIVE CINEMA STAGE (#work) -->
+    <section class="band-cinema" id="work">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2>Three playable formats. Zero stock reels.</h2>
+          <p>Switch cuts below and jump directly to any scene beat.</p>
+        </div>
 
-      <div class="track-grid">
-        <article class="track-card reveal" style="--delay:0ms">
-          <div class="track-thumb">
-            <img src="assets/erp_dashboard.jpg" alt="Laptop and phone showing clean business orders and stock dashboard" loading="lazy" />
+        <div class="reel-shell reveal">
+          <div class="reel-stage">
+            <div class="reel-player-wrap">
+              <video id="stageVideo" controls playsinline preload="metadata" poster="assets/poster_hyperframes_launch.jpg">
+                <source src="assets/demo_hyperframes_launch.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="reel-meta-bar">
+              <div>
+                <div class="reel-meta-title" id="reelTitle">Metrics Launch Cut</div>
+                <div class="reel-meta-sub" id="reelSub">Animated savings chart, screen tour, and synced soundtrack</div>
+              </div>
+              <div class="reel-spec-row mono">
+                <span id="reelDur">18s</span>
+                <span>16:9 + 9:16</span>
+                <span class="accent-txt" id="reelPrice">$25 to $50</span>
+              </div>
+            </div>
+            <div class="reel-chapters" id="reelChapters" aria-label="Jump to scene"></div>
           </div>
-          <div class="track-body">
-            <span class="track-label mono">Non-Tech &amp; Local Businesses</span>
-            <h3>Digital transformation without the jargon</h3>
-            <p>Running orders through WhatsApp, tracking stock in notebooks, or relying only on a Facebook page costs hours every week. We build your website, produce a short promo video, and move billing, stock, or bookings into one simple web dashboard anyone on your team can use.</p>
-            <ul class="chk-list">
-              <li><span aria-hidden="true">✓</span>Fast mobile website with WhatsApp and email lead capture</li>
-              <li><span aria-hidden="true">✓</span>Short promo video for Facebook, Instagram, and your homepage</li>
-              <li><span aria-hidden="true">✓</span>Simple orders, stock, and customer-due system with $0 per-seat fees</li>
-            </ul>
-            <div class="track-action">
-              <a class="link-quiet" href="#pricing" data-jump-tab="bundles">View business packages</a>
+
+          <div>
+            <div class="reel-list" role="tablist" aria-label="Choose video reel">
+              <button class="reel-item active" type="button" role="tab" aria-selected="true" data-reel="metrics">
+                <div class="reel-item-thumb"><img src="assets/poster_hyperframes_launch.jpg" alt="" /></div>
+                <div>
+                  <span class="reel-item-tag mono">SaaS &amp; Metrics</span>
+                  <span class="reel-item-title">Metrics Launch Cut</span>
+                  <span class="reel-item-dur mono">18s · 1280x720</span>
+                </div>
+              </button>
+              <button class="reel-item" type="button" role="tab" aria-selected="false" data-reel="flagship">
+                <div class="reel-item-thumb"><img src="assets/bundle_studio.jpg" alt="" /></div>
+                <div>
+                  <span class="reel-item-tag mono">Flagship Cut</span>
+                  <span class="reel-item-title">5-Act Launch Film</span>
+                  <span class="reel-item-dur mono">24s · 1280x720</span>
+                </div>
+              </button>
+              <button class="reel-item" type="button" role="tab" aria-selected="false" data-reel="whiteboard">
+                <div class="reel-item-thumb light-ground"><img src="assets/poster_stickman_explainer.jpg" alt="" /></div>
+                <div>
+                  <span class="reel-item-tag mono">Bangla + English</span>
+                  <span class="reel-item-title">Whiteboard Explainer</span>
+                  <span class="reel-item-dur mono">18s · 1280x720</span>
+                </div>
+              </button>
+            </div>
+
+            <div class="reel-proof-strip">
+              <div><strong class="tabular">$25</strong><span>Entry cut</span></div>
+              <div><strong class="tabular">48h</strong><span>Turnaround</span></div>
+              <div><strong>Free</strong><span>8s preview</span></div>
             </div>
           </div>
-        </article>
+        </div>
+      </div>
+    </section>
 
-        <article class="track-card reveal" style="--delay:90ms">
-          <div class="track-thumb">
-            <img src="assets/web_showcase.jpg" alt="Matte laptop displaying a high-contrast modern business website" loading="lazy" />
-          </div>
-          <div class="track-body">
-            <span class="track-label mono">Software, SaaS &amp; E-Commerce Teams</span>
-            <h3>Launch videos and pages that ship this week</h3>
-            <p>Built from real captures of your product screens, studio lighting, and 3D hardware renders. Get crisp launch assets and fast landing pages in 48 to 72 hours instead of waiting weeks for an agency.</p>
-            <ul class="chk-list">
-              <li><span aria-hidden="true">✓</span>Horizontal and vertical launch films with synced audio</li>
-              <li><span aria-hidden="true">✓</span>3D studio product reveals for hardware or physical goods</li>
-              <li><span aria-hidden="true">✓</span>Mobile-ready launch pages built to turn visitors into leads</li>
-            </ul>
-            <div class="track-action">
-              <a class="link-quiet" href="#pricing" data-jump-tab="single">View launch rates</a>
+    <!-- 4. VALUE LADDER & BEFORE/AFTER FLOW (#solutions) -->
+    <section class="band-graphite" id="solutions">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2>Start small. Connect as you grow.</h2>
+          <p>One studio for your promo video, website, and daily operations tool.</p>
+        </div>
+
+        <div class="ladder-diagram reveal" aria-label="Three-stage studio ladder">
+          <div class="ladder-grid">
+            <div class="ladder-node">
+              <span class="ladder-step mono">Stage 1 · Attract</span>
+              <h3>Launch Video</h3>
+              <p>Grab attention on feeds and your homepage.</p>
+              <span class="ladder-price mono">From $25 / 2,500 BDT</span>
+            </div>
+            <div class="ladder-conn" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </div>
+            <div class="ladder-node active-node">
+              <span class="ladder-step mono">Stage 2 · Convert</span>
+              <h3>Website + Video Pack</h3>
+              <p>Turn clicks into WhatsApp or email leads.</p>
+              <span class="ladder-price mono">$95 / 10,500 BDT</span>
+            </div>
+            <div class="ladder-conn" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </div>
+            <div class="ladder-node">
+              <span class="ladder-step mono">Stage 3 · Operate</span>
+              <h3>Mini-ERP Dashboard</h3>
+              <p>Replace paper, Excel, and order chasing.</p>
+              <span class="ladder-price mono">$190 / 22,000 BDT</span>
             </div>
           </div>
-        </article>
-      </div>
-
-      <table class="ops-table reveal" aria-label="Before and after digital operations">
-        <thead>
-          <tr>
-            <th>Manual work today</th>
-            <th>Replaced with one simple system</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Orders buried in WhatsApp chats and paper pads</td>
-            <td>Central order list with instant printable invoice and delivery status</td>
-          </tr>
-          <tr>
-            <td>Stock and unpaid customer dues split across Excel files</td>
-            <td>Live inventory count, low-stock alerts, and daily owner summary on phone</td>
-          </tr>
-          <tr>
-            <td>Slow Facebook-only replies with no clear catalog</td>
-            <td>Fast mobile website paired with a 20s explainer video and inquiry form</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="block" id="compare">
-    <div class="wrap">
-      <div class="ed-head reveal">
-        <h2>Studio finish</h2>
-        <p>Flat captures vs. graded visual craft. Drag to compare.</p>
-      </div>
-      <div class="compare-frame reveal" id="compareFrame">
-        <img class="compare-img off" src="assets/studio_hardware.jpg" alt="Ungraded flat studio hardware frame" />
-        <div class="compare-on-wrap" id="compareOnWrap">
-          <img class="compare-img" src="assets/studio_hardware.jpg" alt="Graded studio hardware frame with red dial accent" />
         </div>
-        <span class="compare-pill off">Off</span>
-        <span class="compare-pill on">Studio on</span>
-        <div class="compare-divider" id="compareDivider" aria-hidden="true"></div>
-        <div class="compare-handle" id="compareHandle" aria-hidden="true">‹›</div>
-        <input class="compare-range" id="compareRange" type="range" min="8" max="92" value="50" aria-label="Compare flat capture and graded studio cut" />
-      </div>
-      <div class="compare-caption">
-        <span>Same shot, graded contrast and controlled red accent separation.</span>
-        <span class="mono" id="compareReadout">Split: 50%</span>
-      </div>
-    </div>
-  </section>
 
-  <section class="block" id="formats">
-    <div class="wrap">
-      <div class="ed-head reveal">
-        <h2>Explore what we build</h2>
-        <p>Filter by bundle, video, website, or business system.</p>
+        <div class="track-bar reveal" role="tablist" aria-label="Choose your team type">
+          <button class="track-btn active" type="button" role="tab" aria-selected="true" data-track="local">Local &amp; Non-Tech Business</button>
+          <button class="track-btn" type="button" role="tab" aria-selected="false" data-track="saas">SaaS &amp; Product Teams</button>
+        </div>
+
+        <div class="track-panel active reveal" id="track-local">
+          <div>
+            <div class="flow-visual">
+              <div class="flow-row">
+                <div class="flow-before"><span class="flow-side-label mono">Before</span><strong>Orders lost in WhatsApp</strong></div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E61E32" stroke-width="2"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+                <div class="flow-after"><span class="flow-side-label mono accent-txt">After</span><strong>One live order queue</strong></div>
+              </div>
+              <div class="flow-row">
+                <div class="flow-before"><span class="flow-side-label mono">Before</span><strong>Stock in paper notebooks</strong></div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E61E32" stroke-width="2"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+                <div class="flow-after"><span class="flow-side-label mono accent-txt">After</span><strong>Phone + laptop stock alerts</strong></div>
+              </div>
+              <div class="flow-row">
+                <div class="flow-before"><span class="flow-side-label mono">Before</span><strong>Monthly per-seat fees</strong></div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E61E32" stroke-width="2"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+                <div class="flow-after"><span class="flow-side-label mono accent-txt">After</span><strong>You own the system ($0/seat)</strong></div>
+              </div>
+            </div>
+            <div class="track-bullets">
+              <span class="track-tag">Clinics &amp; coaching</span>
+              <span class="track-tag">Shops &amp; wholesale</span>
+              <span class="track-tag">Facebook commerce</span>
+              <span class="track-tag">bKash / Nagad ready</span>
+            </div>
+            <div class="track-cta"><a class="btn-primary" href="#pricing" data-jump-tab="bundles">View business bundles</a></div>
+          </div>
+          <div class="track-photo">
+            <img src="assets/erp_dashboard.jpg" alt="Simple business operations dashboard shown on laptop and phone" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="track-panel" id="track-saas">
+          <div>
+            <div class="flow-visual">
+              <div class="flow-row">
+                <div class="flow-before"><span class="flow-side-label mono">Before</span><strong>Weeks waiting on agencies</strong></div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E61E32" stroke-width="2"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+                <div class="flow-after"><span class="flow-side-label mono accent-txt">After</span><strong>Launch film in 48 hours</strong></div>
+              </div>
+              <div class="flow-row">
+                <div class="flow-before"><span class="flow-side-label mono">Before</span><strong>Static landing screenshots</strong></div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E61E32" stroke-width="2"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+                <div class="flow-after"><span class="flow-side-label mono accent-txt">After</span><strong>Real UI motion + cursor flow</strong></div>
+              </div>
+              <div class="flow-row">
+                <div class="flow-before"><span class="flow-side-label mono">Before</span><strong>$1,200+ studio quotes</strong></div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E61E32" stroke-width="2"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+                <div class="flow-after"><span class="flow-side-label mono accent-txt">After</span><strong>$25 to $60 fixed rates</strong></div>
+              </div>
+            </div>
+            <div class="track-bullets">
+              <span class="track-tag">Product Hunt launches</span>
+              <span class="track-tag">16:9 + 9:16 exports</span>
+              <span class="track-tag">3D hardware reveals</span>
+              <span class="track-tag">Fast landing pages</span>
+            </div>
+            <div class="track-cta"><a class="btn-primary" href="#pricing" data-jump-tab="single">View launch rates</a></div>
+          </div>
+          <div class="track-photo">
+            <img src="assets/web_showcase.jpg" alt="Modern dark product website displayed on matte laptop" />
+          </div>
+        </div>
       </div>
-      <div class="catalog-shell reveal">
-        <div class="catalog-bar">
-          <input id="formatSearch" class="search-input" type="search" placeholder="Search (for example: launch, website, ERP, 3D)" aria-label="Search packages and formats" />
-          <div class="filter-tabs" role="tablist" aria-label="Catalog categories">
+    </section>
+
+    <!-- 5. WARM STUDIO PAPER CONTRAST BAND (#craft) -->
+    <section class="band-paper" id="craft">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2>Craft you can see and hear.</h2>
+          <p>Drag the bar to compare raw footage with our studio finish, then check voiceover and whiteboard styles.</p>
+        </div>
+
+        <div class="compare-card reveal">
+          <div class="compare-top">
+            <strong>Studio Grade &amp; Lighting Pass</strong>
+            <span class="mono" id="compareReadout">Split: 50%</span>
+          </div>
+          <div class="compare-stage">
+            <img class="compare-img raw" src="assets/studio_hardware.jpg" alt="Raw ungraded hardware shot" loading="lazy" />
+            <div class="compare-on-wrap" id="compareOnWrap">
+              <img class="compare-img graded" src="assets/studio_hardware.jpg" alt="Color-graded studio hardware shot" loading="lazy" />
+            </div>
+            <div class="compare-divider" id="compareDivider"></div>
+            <div class="compare-handle" id="compareHandle" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>
+            </div>
+            <span class="compare-pill off">Raw capture</span>
+            <span class="compare-pill on">IKARUS grade</span>
+            <input class="compare-range" id="compareRange" type="range" min="8" max="92" value="50" aria-label="Before and after studio color grade slider" />
+          </div>
+        </div>
+
+        <div class="audio-grid">
+          <article class="audio-card reveal">
+            <img src="assets/voice_studio.jpg" alt="Broadcast condenser microphone in dark studio booth" loading="lazy" />
+            <div class="audio-body">
+              <h3>Emotional voiceover, clean music mix</h3>
+              <p>Music ducks smoothly under speech so every word cuts clearly on phone speakers.</p>
+              <div class="wave-bars" aria-hidden="true">
+                <i style="--h:36%"></i><i style="--h:68%"></i><i style="--h:92%"></i><i style="--h:54%"></i>
+                <i style="--h:80%"></i><i style="--h:42%"></i><i style="--h:96%"></i><i style="--h:60%"></i>
+                <i style="--h:48%"></i><i style="--h:84%"></i><i style="--h:38%"></i><i style="--h:76%"></i>
+                <i style="--h:90%"></i><i style="--h:52%"></i><i style="--h:66%"></i><i style="--h:40%"></i>
+                <i style="--h:78%"></i><i style="--h:58%"></i><i style="--h:88%"></i><i style="--h:44%"></i>
+              </div>
+              <div class="voice-tags mono">
+                <span class="voice-tag">English &amp; Bangla</span>
+                <span class="voice-tag">No robotic clicks</span>
+                <span class="voice-tag">Clean loudness</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="wb-card reveal" style="--delay:80ms">
+            <img src="assets/poster_stickman_explainer.jpg" alt="Warm paper whiteboard stickman explainer frame" loading="lazy" />
+            <div class="wb-body">
+              <h3>Whiteboard stories for everyday buyers</h3>
+              <p>Warm paper animation built for clinics, coaching centers, shops, and YouTube explainers.</p>
+              <button class="btn-paper" type="button" data-select-reel="whiteboard">Watch 18s explainer</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FORMATS GALLERY (#formats) -->
+    <section class="band-obsidian" id="formats">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2>Pick your format</h2>
+          <p>Filter by package, video, website, or business system.</p>
+        </div>
+
+        <div class="catalog-controls reveal">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input class="search-input" id="formatSearch" type="search" placeholder="Search video, website, ERP, whiteboard..." aria-label="Search formats" />
+          </div>
+          <div class="filter-pills" role="tablist" aria-label="Filter formats">
             <button class="f-tab active" type="button" data-cat="all">All</button>
             <button class="f-tab" type="button" data-cat="packages">Packages</button>
             <button class="f-tab" type="button" data-cat="video">Video &amp; 3D</button>
             <button class="f-tab" type="button" data-cat="websites">Websites</button>
-            <button class="f-tab" type="button" data-cat="erp">ERP &amp; Ops</button>
+            <button class="f-tab" type="button" data-cat="erp">Mini-ERP</button>
           </div>
         </div>
-        <div class="format-grid" id="formatGrid"></div>
-      </div>
-    </div>
-  </section>
 
-  <section class="block" id="pricing">
-    <div class="wrap">
-      <div class="ed-head reveal">
-        <h2>Packages and transparent rates</h2>
-        <p>Fixed scope. Review your free preview before you pay.</p>
+        <div class="format-grid reveal" id="formatGrid"></div>
       </div>
-      <div class="pricing-controls reveal">
-        <div class="seg-switch" role="tablist" aria-label="Package categories">
-          <button class="seg-btn active" type="button" data-ptab="bundles">Bundles &amp; Systems</button>
-          <button class="seg-btn" type="button" data-ptab="single">Video &amp; Standalone</button>
-          <button class="seg-btn" type="button" data-ptab="care">Monthly Care</button>
+    </section>
+
+    <!-- 7. PRICING & COMPETITOR COMPARISON (#pricing) -->
+    <section class="band-slate" id="pricing">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2>Fixed founding rates</h2>
+          <p>Pay once after preview approval. No hidden fees.</p>
         </div>
-        <div class="seg-switch" role="group" aria-label="Display currency">
-          <button class="seg-btn active" type="button" data-curr="usd">USD ($)</button>
-          <button class="seg-btn" type="button" data-curr="bdt">BDT (৳)</button>
-        </div>
-      </div>
 
-      <table class="rate-table reveal">
-        <thead>
-          <tr>
-            <th>Package</th>
-            <th>What is included</th>
-            <th>Turnaround</th>
-            <th style="text-align:right" id="priceColHead">Rate (USD)</th>
-          </tr>
-        </thead>
-        <tbody id="rateBody"></tbody>
-      </table>
-      <p class="rate-foot">Typical agencies quote $1,200 to $4,000 for launch films, $800+ for custom internal tools, and 18,000 to 60,000 BDT for business websites. Founding rates stay open while we build our public catalog. Third-party domain or hosting accounts always stay in your name at cost.</p>
-    </div>
-  </section>
-
-  <section class="block" id="roi">
-    <div class="wrap">
-      <div class="ed-head reveal">
-        <h2>See what manual work costs</h2>
-        <p>Estimate the staff hours a simple orders, stock, or billing system gives back every month.</p>
-      </div>
-      <div class="roi-box reveal">
-        <div class="roi-inputs">
-          <div class="roi-field">
-            <label for="roiStaff">
-              <span>People doing manual entry or order chasing</span>
-              <output id="roiStaffOut" for="roiStaff">3 people</output>
-            </label>
-            <input class="roi-slider" id="roiStaff" type="range" min="1" max="12" value="3" />
+        <div class="price-toolbar reveal">
+          <div class="seg-group" role="tablist" aria-label="Pricing category">
+            <button class="seg-btn active" type="button" data-ptab="bundles">Bundles &amp; Systems</button>
+            <button class="seg-btn" type="button" data-ptab="single">Video &amp; Standalone</button>
+            <button class="seg-btn" type="button" data-ptab="care">Monthly Care</button>
           </div>
-          <div class="roi-field">
-            <label for="roiHours">
-              <span>Hours spent per person each week</span>
-              <output id="roiHoursOut" for="roiHours">8 hrs / wk</output>
-            </label>
-            <input class="roi-slider" id="roiHours" type="range" min="2" max="20" value="8" />
+          <div class="seg-group" role="group" aria-label="Currency toggle">
+            <button class="seg-btn active" type="button" data-curr="usd">USD ($)</button>
+            <button class="seg-btn" type="button" data-curr="bdt">BDT (&#2547;)</button>
           </div>
         </div>
-        <div class="roi-output">
-          <div class="roi-big" id="roiSavedValue">$730 / mo</div>
-          <div class="roi-sub" id="roiSavedSub">Estimated value of staff time saved at $10/hr blended rate</div>
-          <div class="roi-metrics">
-            <div>
-              <strong id="roiHoursSaved">73 hrs</strong>
-              <span>Freed every month</span>
-            </div>
-            <div>
-              <strong id="roiPayback">~1.1 weeks</strong>
-              <span id="roiPaybackBase">Mini-ERP payback ($190)</span>
+
+        <div class="tier-grid reveal" id="tierGrid"></div>
+
+        <div class="market-visual reveal">
+          <div>
+            <h3>How we compare on cost</h3>
+            <p>Typical 2026 quotes for a launch film, site, or small-team system.</p>
+            <div class="cost-bars mono">
+              <div>
+                <div class="cbar-head"><span>Custom SME ERP (agency)</span><span>$2,500 to $8,500</span></div>
+                <div class="cbar-track"><div class="cbar-fill" style="width:94%"></div></div>
+              </div>
+              <div>
+                <div class="cbar-head"><span>Per-seat SaaS ERP (20 staff / yr)</span><span>$2,688 / yr</span></div>
+                <div class="cbar-track"><div class="cbar-fill" style="width:74%"></div></div>
+              </div>
+              <div>
+                <div class="cbar-head"><span>SaaS launch video studio</span><span>$1,200 to $4,000</span></div>
+                <div class="cbar-track"><div class="cbar-fill" style="width:58%"></div></div>
+              </div>
+              <div>
+                <div class="cbar-head"><strong class="accent-txt">IKARUS Motion (one-time)</strong><strong>$25 to $290</strong></div>
+                <div class="cbar-track"><div class="cbar-fill ours" style="width:14%"></div></div>
+              </div>
             </div>
           </div>
-          <p class="roi-note">Rough estimate from your inputs assuming 70% manual-step reduction, not a guaranteed outcome.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="block" id="specs">
-    <div class="wrap">
-      <div class="ed-head reveal">
-        <h2>Built to own, ready to scale</h2>
-      </div>
-      <div class="bento">
-        <div class="b-cell b-wide reveal" style="--delay:0ms">
-          <h3>Multi-format delivery</h3>
-          <div class="aspect-row">
-            <div>
-              <div class="aspect-shot r16"><img src="assets/web_showcase.jpg" alt="Responsive business website layout on matte laptop" /></div>
-              <div class="aspect-label mono">Website (Phone + Desktop)</div>
+          <div class="alt-grid">
+            <div class="alt-col">
+              <h4>Random Freelancer</h4>
+              <ul>
+                <li class="pro">+ Low entry price</li>
+                <li class="con">- Mixed visual polish</li>
+                <li class="con">- Rarely covers site + ERP</li>
+              </ul>
             </div>
-            <div>
-              <div class="aspect-shot r9"><img src="assets/bundle_studio.jpg" alt="Studio monitor, smartphone, and control dial for multi-format delivery" /></div>
-              <div class="aspect-label mono">16:9 + 9:16 Video</div>
+            <div class="alt-col">
+              <h4>Traditional Agency</h4>
+              <ul>
+                <li class="pro">+ Large team</li>
+                <li class="con">- 3 to 6 week delays</li>
+                <li class="con">- $1,200 to $8,500 quotes</li>
+              </ul>
             </div>
-            <div>
-              <div class="aspect-shot rpost"><img src="assets/erp_dashboard.jpg" alt="Business operations dashboard on laptop and phone" /></div>
-              <div class="aspect-label mono">Ops Dashboard</div>
+            <div class="alt-col">
+              <h4>Per-Seat SaaS Tools</h4>
+              <ul>
+                <li class="pro">+ Ready templates</li>
+                <li class="con">- Monthly fee per staff</li>
+                <li class="con">- You never own the tool</li>
+              </ul>
+            </div>
+            <div class="alt-col alt-ours">
+              <h4 class="accent-txt">IKARUS Motion</h4>
+              <ul>
+                <li class="pro">+ Free preview first</li>
+                <li class="pro">+ 48h to 14d turnaround</li>
+                <li class="pro">+ Owned code ($0/seat)</li>
+              </ul>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="b-cell reveal" style="--delay:70ms">
-          <h3>Brand color matching</h3>
-          <div class="swatch-row" role="group" aria-label="Preview accent color">
-            <button class="swatch-btn active" type="button" data-color="#E61E32" data-name="Signal Vermilion" style="background:#E61E32" aria-label="Signal Vermilion"></button>
-            <button class="swatch-btn" type="button" data-color="#FFFFFF" data-name="Pure White" style="background:#FFFFFF" aria-label="Pure White"></button>
-            <button class="swatch-btn" type="button" data-color="#22C55E" data-name="Terminal Green" style="background:#22C55E" aria-label="Terminal Green"></button>
-            <button class="swatch-btn" type="button" data-color="#F59E0B" data-name="Amber Signal" style="background:#F59E0B" aria-label="Amber Signal"></button>
+    <!-- 8. INTERACTIVE ROI + LIVE SVG CHART (#roi) -->
+    <section class="band-obsidian" id="roi">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2>See what manual work costs</h2>
+          <p>Compare 12 months of per-seat fees and lost hours against one owned Mini-ERP.</p>
+        </div>
+
+        <div class="roi-wrap reveal">
+          <div class="roi-controls">
+            <div class="roi-field">
+              <label for="roiStaff">
+                <span>Staff doing manual entry or chasing orders</span>
+                <output id="roiStaffOut" for="roiStaff" class="mono">6 people</output>
+              </label>
+              <input class="roi-slider" id="roiStaff" type="range" min="1" max="25" value="6" />
+            </div>
+            <div class="roi-field">
+              <label for="roiHours">
+                <span>Manual hours per person each week</span>
+                <output id="roiHoursOut" for="roiHours" class="mono">6 hrs / wk</output>
+              </label>
+              <input class="roi-slider" id="roiHours" type="range" min="2" max="20" value="6" />
+            </div>
+
+            <div class="roi-kpis">
+              <div>
+                <div class="roi-big tabular" id="roiSavedValue">$1,090 / mo</div>
+                <div class="roi-lbl" id="roiSavedSub">Staff time value saved</div>
+              </div>
+              <div>
+                <div class="roi-big tabular accent-txt" id="roiPayback">~0.8 wks</div>
+                <div class="roi-lbl" id="roiPaybackBase">Mini-ERP payback ($190)</div>
+              </div>
+            </div>
+            <p class="roi-note" id="roiNote">Assumes 70% fewer manual steps. Estimate only, not a guarantee.</p>
           </div>
-          <div class="swatch-preview">
-            <span class="swatch-chip" id="swatchChip"></span>
-            <div>
-              <strong id="swatchName" style="display:block;font-size:14px">Signal Vermilion</strong>
-              <span class="mono" id="swatchCode" style="font-size:12px;color:var(--muted)">#E61E32</span>
+
+          <div class="roi-chart-card">
+            <div class="roi-chart-head">
+              <strong style="font-size:15px">12-month software fee comparison</strong>
+              <div class="chart-legend mono">
+                <span><i style="background:#8A8A98"></i>Per-seat SaaS (<span id="roiSaasTotal">$806/yr</span>)</span>
+                <span><i style="background:#E61E32"></i>Owned ERP (<span id="roiOursTotal">$190 once</span>)</span>
+              </div>
+            </div>
+            <svg id="roiSvg" viewBox="0 0 560 230" role="img" aria-label="12-month cumulative software cost comparison chart"></svg>
+            <div class="roi-lbl" id="roiHoursSummary" style="margin-top:8px">109 staff hours freed every month</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. PROCESS TIMELINE + LIVE SPECS (WARM PAPER #F7F5F0) -->
+    <section class="band-paper" id="process">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2>From rough note to live launch.</h2>
+          <p>Simple three-step handover with zero discovery decks.</p>
+        </div>
+
+        <div class="timeline-row reveal">
+          <div class="timeline-steps">
+            <div class="t-card">
+              <span class="t-day mono">Day 0</span>
+              <h3>Send your link</h3>
+              <p>Share your page, logo, or a photo of the sheet you use today.</p>
+            </div>
+            <div class="t-card">
+              <span class="t-day mono">24 to 48 hours</span>
+              <h3>Free preview</h3>
+              <p>See an 8s video cut or 1-screen mockup built for your business.</p>
+            </div>
+            <div class="t-card">
+              <span class="t-day mono">2 to 14 days</span>
+              <h3>Launch &amp; own</h3>
+              <p>Approve, get trained, and receive every file in your own name.</p>
             </div>
           </div>
-          <div class="b-note">Every website, video, and dashboard ships matched to your brand colors.</div>
-        </div>
-
-        <div class="b-cell b-highlight reveal" style="--delay:140ms">
-          <h3>Zero per-seat traps</h3>
-          <div class="b-stat">$0 <span class="red">/ user</span></div>
-          <div class="b-note">No recurring per-employee ERP license fees. You own your database, files, and code.</div>
-        </div>
-
-        <div class="b-cell reveal" style="--delay:210ms">
-          <h3>Hosting &amp; export resolution</h3>
-          <p style="font-size:13px;color:var(--muted)">Responsive phone and desktop web apps plus crisp H.264 MP4 video exports ready for instant playback.</p>
-          <div class="res-switch" role="group" aria-label="Export resolution">
-            <button class="res-btn" type="button" data-res="1080p">1080p</button>
-            <button class="res-btn active" type="button" data-res="4K">4K</button>
+          <div class="process-photo">
+            <img src="assets/studio_desk.jpg" alt="Studio camera lens and matte laptop desk setup" loading="lazy" />
           </div>
-          <div class="b-note mono" id="resReadout">3840x2160 master / faststart MP4</div>
         </div>
 
-        <div class="b-cell reveal" style="--delay:280ms">
-          <h3>Standard in every order</h3>
-          <ul class="chk-list">
-            <li><span aria-hidden="true">✓</span>Free preview before payment</li>
-            <li><span aria-hidden="true">✓</span>Works on phone and desktop</li>
-            <li><span aria-hidden="true">✓</span>Source files and accounts in your name</li>
-            <li><span aria-hidden="true">✓</span>bKash, Nagad, Payoneer, or Fiverr</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="process">
-    <div class="wrap">
-      <div class="ed-head reveal">
-        <h2>How it works</h2>
-        <p>No long discovery cycles or confusing technical decks.</p>
-      </div>
-      <div class="process-grid">
-        <div class="step-list">
-          <div class="step-row reveal" style="--delay:0ms">
-            <div class="step-time mono">Day 0</div>
-            <div>
-              <div class="step-title">Share your goal or messy workflow</div>
-              <div class="step-desc">Send your product link, Facebook page, spreadsheet sample, or a short note explaining what slows you down.</div>
+        <div class="specs-row reveal" id="specs">
+          <div class="spec-card">
+            <h3>Every format, ready to post</h3>
+            <p>Horizontal web video, vertical reels, and square cards matched to one layout.</p>
+            <div class="ratio-strip">
+              <div class="ratio-box r16">
+                <div class="ratio-lines"><i class="short"></i><i></i></div>
+                <div><strong>16:9</strong><span>Web &amp; YouTube</span></div>
+              </div>
+              <div class="ratio-box r9">
+                <div class="ratio-lines"><i class="short"></i><i></i><i></i></div>
+                <div><strong>9:16</strong><span>Reels</span></div>
+              </div>
+              <div class="ratio-box r1">
+                <div class="ratio-lines"><i class="short"></i><i></i></div>
+                <div><strong>1:1</strong><span>Feed</span></div>
+              </div>
             </div>
           </div>
-          <div class="step-row reveal" style="--delay:80ms">
-            <div class="step-time mono">24 to 48 hours</div>
-            <div>
-              <div class="step-title">Review a free preview first</div>
-              <div class="step-desc">We deliver an 8-second custom video cut or a clickable 1-screen mockup of your site or system before you pay.</div>
+
+          <div class="spec-card">
+            <h3>Live brand accent preview</h3>
+            <p>Tap a swatch to preview how every screen adapts to your color.</p>
+            <div class="swatch-controls" role="group" aria-label="Preview accent color">
+              <button class="swatch-btn active" type="button" data-color="#E61E32" data-name="Signal Vermilion" style="background:#E61E32" aria-label="Signal Vermilion"></button>
+              <button class="swatch-btn" type="button" data-color="#0EA5E9" data-name="Sky Signal" style="background:#0EA5E9" aria-label="Sky Signal"></button>
+              <button class="swatch-btn" type="button" data-color="#22C55E" data-name="Terminal Green" style="background:#22C55E" aria-label="Terminal Green"></button>
+              <button class="swatch-btn" type="button" data-color="#F59E0B" data-name="Amber Signal" style="background:#F59E0B" aria-label="Amber Signal"></button>
+              <span class="mono" id="swatchName" style="font-size:12px;color:var(--paper-muted)">Signal Vermilion</span>
             </div>
-          </div>
-          <div class="step-row reveal" style="--delay:160ms">
-            <div class="step-time mono">2 to 14 days</div>
-            <div>
-              <div class="step-title">Build, train, and hand over</div>
-              <div class="step-desc">Once you approve the preview, we finish the build, walk your team through it, and hand over full access.</div>
+            <div class="mini-preview">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span class="mini-preview-bar"></span>
+                <div>
+                  <strong style="display:block;font-size:13px">Your Brand Launch</strong>
+                  <span style="font-size:11px;color:#A4A4B0">Site · Video · Dashboard</span>
+                </div>
+              </div>
+              <span class="mini-preview-btn" id="miniPreviewBtn">Book now</span>
+            </div>
+            <div class="res-row">
+              <span class="mono" id="resReadout" style="font-size:12px;color:var(--paper-muted)">3840x2160 master MP4</span>
+              <div class="res-switch" role="group" aria-label="Export resolution">
+                <button class="res-btn" type="button" data-res="1080p">1080p</button>
+                <button class="res-btn active" type="button" data-res="4K">4K</button>
+              </div>
             </div>
           </div>
         </div>
-        <figure class="process-media reveal" style="--delay:120ms">
-          <div class="process-media-img">
-            <img src="assets/studio_desk.jpg" alt="Studio camera lens and matte laptop workstation" loading="lazy" />
-          </div>
-          <figcaption class="process-cap">Built in-house. Every site, video, and dashboard ships clean and ready to run.</figcaption>
-        </figure>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="block" id="faq">
-    <div class="wrap">
-      <div class="ed-head reveal">
-        <h2>Common questions</h2>
-        <p>Plain answers before we start.</p>
+    <!-- 10. COMPACT 2-COLUMN FAQ (#faq) -->
+    <section class="band-faq" id="faq">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2>Quick answers</h2>
+          <p>Plain details before we start.</p>
+        </div>
+        <div class="faq-grid">
+          <details class="faq-item reveal">
+            <summary>Will non-tech staff actually use it?</summary>
+            <div class="faq-body">Yes. Screens follow your current sheet columns with big mobile buttons and a short walkthrough video.</div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Are there monthly per-seat fees?</summary>
+            <div class="faq-body">No. You own the code and data with $0 per-user fees. Domain and hosting stay under your own account.</div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>How does the free preview work?</summary>
+            <div class="faq-body">Send a link, logo, or sheet photo. We build an 8s video cut or 1-screen mockup before you pay anything.</div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>How do I pay from Bangladesh or abroad?</summary>
+            <div class="faq-body">bKash, Nagad, or bank transfer inside Bangladesh. Payoneer Payment Request or Fiverr escrow globally.</div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Can I add voiceover in Bangla or English?</summary>
+            <div class="faq-body">Yes. We mix natural human or commercial-safe voiceovers smoothly over clean music beds.</div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Can we start with $25 and upgrade later?</summary>
+            <div class="faq-body">Yes. Most clients start with a quick video or Launch Pack, then add a Mini-ERP once orders grow.</div>
+          </details>
+        </div>
       </div>
-      <div class="faq-list">
-        <details class="faq-item reveal" style="--delay:0ms">
-          <summary>I am not technical. Will my staff actually be able to use a Mini-ERP or website?</summary>
-          <div class="faq-body">Yes. We design every screen around your current paper sheet or Excel columns with plain labels and big mobile buttons. We also record a short walkthrough video so new staff learn it in minutes.</div>
-        </details>
-        <details class="faq-item reveal" style="--delay:50ms">
-          <summary>Do I have to pay monthly software fees per employee?</summary>
-          <div class="faq-body">No. Unlike per-seat ERP subscriptions, our systems belong to you after handover with zero per-user licensing fees. Third-party domain or hosting stays in your own name, typically free tier to low monthly cost for small teams.</div>
-        </details>
-        <details class="faq-item reveal" style="--delay:100ms">
-          <summary>How does the free preview work?</summary>
-          <div class="faq-body">Send your logo, Facebook page, product URL, or a photo of the sheet you use today. We build an 8-second sample video or 1-screen clickable preview using your real business details before you pay anything.</div>
-        </details>
-        <details class="faq-item reveal" style="--delay:150ms">
-          <summary>How do payments work from Bangladesh or abroad?</summary>
-          <div class="faq-body">Clients in Bangladesh can pay directly via bKash, Nagad, or local bank transfer. International clients pay via Payoneer Payment Request (card or ACH) or Fiverr escrow.</div>
-        </details>
-        <details class="faq-item reveal" style="--delay:200ms">
-          <summary>Can we start with a $25 video or Launch Pack and add an ERP later?</summary>
-          <div class="faq-body">Yes. Most clients begin with a quick promo video or the Website + Video Launch Pack to bring in leads first, then add an Orders, Stock, or Dues system once volume grows.</div>
-        </details>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="end-lockup" id="order">
-    <div class="wrap reveal">
-      <div class="end-brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-            <path d="M8 1.5L14 5V11L8 14.5L2 11V5L8 1.5Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M8 5L10.6 6.5V9.5L8 11L5.4 9.5V6.5L8 5Z" fill="#070709"/>
-          </svg>
-        </span>
-        <span>IKARUS MOTION</span>
-      </div>
-      <div class="end-url">ikarusops.github.io<wbr><span class="red">/IKARUSMotion</span></div>
-      <p class="end-copy">Pick a starting point below to pre-fill your message. Pay only after approving your free preview.</p>
+    <!-- 11. FULL-BLEED FINALE CTA (#order) -->
+    <section class="end-lockup" id="order">
+      <img class="end-bg" src="assets/cta_backdrop.jpg" alt="" loading="lazy" />
+      <div class="end-scrim" aria-hidden="true"></div>
+      <div class="wrap end-in reveal">
+        <div class="end-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path d="M8 1.5L14 5V11L8 14.5L2 11V5L8 1.5Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>IKARUS MOTION</span>
+        </div>
+        <div class="end-url">ikarusops.github.io<wbr /><span class="path">/IKARUSMotion</span></div>
+        <p class="end-copy">Pick a starting point to pre-fill your message. Pay only after approving your free preview.</p>
 
-      <div class="scope-chips" role="group" aria-label="Select package for your inquiry">
-        <button class="scope-chip" type="button" data-scope="Launch Video ($25)">Launch Video ($25)</button>
-        <button class="scope-chip" type="button" data-scope="Whiteboard Explainer ($35)">Whiteboard Explainer ($35)</button>
-        <button class="scope-chip active" type="button" data-scope="Website + Video ($95)">Website + Video ($95)</button>
-        <button class="scope-chip" type="button" data-scope="Mini-ERP / Ops ($190)">Mini-ERP / Ops ($190)</button>
-        <button class="scope-chip" type="button" data-scope="Full Upgrade ($290)">Full Upgrade ($290)</button>
-      </div>
-      <p class="scope-hint" id="scopeHint">Share your business name, Facebook page or website link, and any photos or prices you want included.</p>
+        <div class="scope-chips" role="group" aria-label="Select package for your inquiry">
+          <button class="scope-chip" type="button" data-scope="Launch Video ($25)">Launch Video ($25)</button>
+          <button class="scope-chip" type="button" data-scope="Whiteboard Explainer ($35)">Whiteboard ($35)</button>
+          <button class="scope-chip active" type="button" data-scope="Website + Video ($95)">Web + Video ($95)</button>
+          <button class="scope-chip" type="button" data-scope="Mini-ERP / Ops ($190)">Mini-ERP ($190)</button>
+          <button class="scope-chip" type="button" data-scope="Full Upgrade ($290)">Full Upgrade ($290)</button>
+        </div>
+        <p class="scope-hint" id="scopeHint">Share your business name, Facebook page or website link, and WhatsApp number.</p>
 
-      <div class="contact-links">
-        <a class="btn-primary" id="orderEmailBtn" href="mailto:sharif.md.omar.faruq1@gmail.com?subject=Free%20Preview%3A%20Website%20%2B%20Video%20(%2495)">Email sharif.md.omar.faruq1@gmail.com</a>
-        <a class="btn-line" href="https://x.com/IKARUSmotion" target="_blank" rel="noopener">Message @IKARUSmotion on X</a>
-        <a class="btn-line" id="orderBriefBtn" href="https://github.com/IKARUSops/IKARUSMotion/issues/new?title=Project+Brief%3A+Website+%2B+Video">Open project brief</a>
+        <div class="contact-links">
+          <a class="btn-primary" id="orderEmailBtn" href="mailto:sharif.md.omar.faruq1@gmail.com?subject=Free%20Preview%3A%20Website%20%2B%20Video%20(%2495)">Email sharif.md.omar.faruq1@gmail.com</a>
+          <button class="btn-ghost" id="copyEmailBtn" type="button">Copy email</button>
+          <a class="btn-ghost" href="https://x.com/IKARUSmotion" target="_blank" rel="noopener">Message @IKARUSmotion</a>
+          <a class="btn-ghost" id="orderBriefBtn" href="https://github.com/IKARUSops/IKARUSMotion/issues/new?title=Project+Brief%3A+Website+%2B+Video">Open brief</a>
+        </div>
       </div>
-    </div>
-  </section>
-</main>
+    </section>
+  </main>
 
-<footer>
-  <div class="wrap">IKARUS Motion · Dhaka, Bangladesh · Videos, Websites &amp; Business Systems</div>
-</footer>
+  <footer>
+    <div class="wrap">IKARUS Motion · Dhaka, Bangladesh · Videos, Websites &amp; Business Systems</div>
+  </footer>
 
 <script>
 (() => {
-  // 1. Before/After compare slider
+  // 0. Navbar scroll state & mobile drawer
+  const siteNav = document.getElementById("siteNav");
+  const navToggle = document.getElementById("navToggle");
+  const mobileMenu = document.getElementById("mobileMenu");
+  navToggle.addEventListener("click", () => {
+    const open = mobileMenu.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  mobileMenu.querySelectorAll("a").forEach((a) => {
+    a.addEventListener("click", () => {
+      mobileMenu.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  // 1. Cinema stage video switcher + scene chapter jump buttons
+  const REELS = {
+    metrics: {
+      title: "Metrics Launch Cut",
+      sub: "Animated savings chart, screen tour, and synced soundtrack",
+      dur: "18s",
+      price: "$25 to $50",
+      src: "assets/demo_hyperframes_launch.mp4",
+      poster: "assets/poster_hyperframes_launch.jpg",
+      chapters: [
+        { t: 0, label: "0:00", name: "Outcome hook" },
+        { t: 4.5, label: "0:04", name: "Real screens" },
+        { t: 9.2, label: "0:09", name: "Savings chart" },
+        { t: 14.0, label: "0:14", name: "CTA lockup" }
+      ]
+    },
+    flagship: {
+      title: "5-Act Launch Film",
+      sub: "Cursor choreography, visual wipe, and full product tour",
+      dur: "24s",
+      price: "$50",
+      src: "assets/demo_launch_16x9.mp4",
+      poster: "assets/bundle_studio.jpg",
+      chapters: [
+        { t: 0, label: "0:00", name: "Title drop" },
+        { t: 5.0, label: "0:05", name: "UI zoom" },
+        { t: 12.0, label: "0:12", name: "Catalog filter" },
+        { t: 19.0, label: "0:19", name: "End lockup" }
+      ]
+    },
+    whiteboard: {
+      title: "Whiteboard Explainer",
+      sub: "Warm paper stickman story for Bangla or English voiceovers",
+      dur: "18s",
+      price: "$35",
+      src: "assets/demo_stickman_explainer.mp4",
+      poster: "assets/poster_stickman_explainer.jpg",
+      chapters: [
+        { t: 0, label: "0:00", name: "Daily pain" },
+        { t: 4.5, label: "0:04", name: "Aha moment" },
+        { t: 9.2, label: "0:09", name: "One screen" },
+        { t: 14.0, label: "0:14", name: "Call to action" }
+      ]
+    }
+  };
+
+  const stageVideo = document.getElementById("stageVideo");
+  const sourceEl = stageVideo.querySelector("source");
+  const reelTitle = document.getElementById("reelTitle");
+  const reelSub = document.getElementById("reelSub");
+  const reelDur = document.getElementById("reelDur");
+  const reelPrice = document.getElementById("reelPrice");
+  const reelChapters = document.getElementById("reelChapters");
+  const reelItems = Array.from(document.querySelectorAll("[data-reel]"));
+
+  function renderChapters(key, activeIdx = 0) {
+    const chaps = REELS[key].chapters;
+    reelChapters.innerHTML = "";
+    chaps.forEach((c, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chapter-btn" + (idx === activeIdx ? " active" : "");
+      btn.innerHTML = `<span class="mono">${c.label}</span><strong>${c.name}</strong>`;
+      btn.addEventListener("click", () => {
+        reelChapters.querySelectorAll(".chapter-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+        const seek = () => {
+          stageVideo.currentTime = c.t;
+          stageVideo.play().catch(() => {});
+        };
+        if (stageVideo.readyState >= 1) seek();
+        else {
+          stageVideo.addEventListener("loadedmetadata", seek, { once: true });
+          stageVideo.load();
+        }
+      });
+      reelChapters.appendChild(btn);
+    });
+  }
+
+  function selectReel(key, autoplay = false, scrollInto = false) {
+    const data = REELS[key];
+    if (!data) return;
+    reelItems.forEach((btn) => {
+      const act = btn.dataset.reel === key;
+      btn.classList.toggle("active", act);
+      btn.setAttribute("aria-selected", act ? "true" : "false");
+    });
+    stageVideo.pause();
+    stageVideo.poster = data.poster;
+    sourceEl.setAttribute("src", data.src);
+    stageVideo.load();
+    reelTitle.textContent = data.title;
+    reelSub.textContent = data.sub;
+    reelDur.textContent = data.dur;
+    reelPrice.textContent = data.price;
+    renderChapters(key, 0);
+    if (scrollInto) {
+      document.getElementById("work").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    if (autoplay) {
+      stageVideo.play().catch(() => {});
+    }
+  }
+
+  reelItems.forEach((btn) => btn.addEventListener("click", () => selectReel(btn.dataset.reel, false, false)));
+  document.querySelectorAll("[data-select-reel]").forEach((btn) => {
+    btn.addEventListener("click", () => selectReel(btn.dataset.selectReel, true, true));
+  });
+  renderChapters("metrics", 0);
+
+  // 2. Audience track switcher
+  const trackBtns = Array.from(document.querySelectorAll("[data-track]"));
+  trackBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.track;
+      trackBtns.forEach((b) => {
+        const act = b === btn;
+        b.classList.toggle("active", act);
+        b.setAttribute("aria-selected", act ? "true" : "false");
+      });
+      document.getElementById("track-local").classList.toggle("active", id === "local");
+      document.getElementById("track-saas").classList.toggle("active", id === "saas");
+    });
+  });
+
+  // 3. Before/After compare slider
   const range = document.getElementById("compareRange");
   const wrap = document.getElementById("compareOnWrap");
   const divider = document.getElementById("compareDivider");
@@ -1682,7 +1960,7 @@
     divider.style.left = `${pct}%`;
     handle.style.left = `${pct}%`;
     readout.textContent = `Split: ${pct}%`;
-    if (window.innerWidth > 720) {
+    if (window.innerWidth > 760) {
       pillOff.style.right = `calc(${100 - pct}% + 14px)`;
       pillOn.style.left = `calc(${pct}% + 14px)`;
     }
@@ -1690,93 +1968,51 @@
   range.addEventListener("input", (e) => setSplit(e.target.value));
   setSplit(50);
 
-  // 2. Searchable catalog (6 unique real visuals)
+  // 4. Filterable formats gallery
   const FORMATS = [
     {
-      cat: "packages",
-      catLabel: "Package",
-      title: "Website + Video Launch Pack",
-      desc: "Mobile business website plus a 20s promo video in horizontal and vertical formats.",
-      meta: "4 to 5 days",
-      price: "$95 / 10,500 BDT",
-      img: "assets/web_showcase.jpg",
-      tags: "website video launch pack bundle business local facebook whatsapp"
+      cat: "packages", catLabel: "Package", title: "Website + Video Launch Pack",
+      desc: "Mobile site + 20s promo video in 16:9 and 9:16.",
+      meta: "4 to 5 days", price: "$95 / 10,500 BDT", img: "assets/web_showcase.jpg",
+      tags: "website video launch pack bundle local whatsapp"
     },
     {
-      cat: "erp",
-      catLabel: "ERP & Ops",
-      title: "Mini-ERP & Ops Dashboard",
-      desc: "Replace paper logs, Excel sheets, and WhatsApp order chasing with one simple tool.",
-      meta: "7 to 14 days",
-      price: "$190 / 22,000 BDT",
-      img: "assets/erp_dashboard.jpg",
-      tags: "erp ops inventory billing orders stock dues crm excel whatsapp dashboard"
+      cat: "erp", catLabel: "Mini-ERP", title: "Orders, Stock & Dues Tool",
+      desc: "One simple web app replacing paper logs and Excel.",
+      meta: "7 to 14 days", price: "$190 / 22,000 BDT", img: "assets/erp_dashboard.jpg",
+      tags: "erp ops inventory billing orders stock dues crm excel"
     },
     {
-      cat: "packages",
-      catLabel: "Package",
-      title: "Complete Digital Upgrade",
-      desc: "Business website, 30s studio promo film, and a custom 2-module operations system.",
-      meta: "14 to 21 days",
-      price: "$290 / 32,000 BDT",
-      img: "assets/bundle_studio.jpg",
-      tags: "complete digital upgrade website video erp transformation bundle"
+      cat: "packages", catLabel: "Package", title: "Complete Digital Upgrade",
+      desc: "Website, 30s studio film, and 2-module Mini-ERP.",
+      meta: "14 to 21 days", price: "$290 / 32,000 BDT", img: "assets/bundle_studio.jpg",
+      tags: "complete digital upgrade website video erp bundle"
     },
     {
-      cat: "video",
-      catLabel: "Video",
-      title: "Launch Video Teaser",
-      desc: "Tight 15 to 20s promo cut with title drop, visual wipe, and synced soundtrack.",
-      meta: "16:9 + 9:16 / 48h",
-      price: "$25 / 2,500 BDT",
-      img: "assets/demo_poster.jpg",
-      tags: "video launch teaser promo saas social reels product hunt"
+      cat: "video", catLabel: "Video", title: "Metrics Launch Cut",
+      desc: "Animated savings chart, screen tour, and synced beat.",
+      meta: "16:9 + 9:16 / 48h", price: "$25 / 2,500 BDT", img: "assets/poster_hyperframes_launch.jpg",
+      contain: true, tags: "video launch teaser metrics chart saas reels"
     },
     {
-      cat: "video",
-      catLabel: "Video",
-      title: "Full Launch Film",
-      desc: "24 to 45s showcase built from real screens, smooth cursor motion, and voiceover mix.",
-      meta: "24 to 45s / 48h",
-      price: "$50 / 5,000 BDT",
-      img: "assets/studio_desk.jpg",
-      tags: "video launch film walkthrough real screens ui software demo"
+      cat: "video", catLabel: "Explainer", title: "Whiteboard Explainer",
+      desc: "Warm paper story for Bangla or English voiceovers.",
+      meta: "16:9 + 9:16 / 48h", price: "$35 / 3,500 BDT", img: "assets/poster_stickman_explainer.jpg",
+      tags: "whiteboard stickman explainer bangla english youtube clinic"
     },
     {
-      cat: "websites",
-      catLabel: "Websites",
-      title: "3D Product Hero Film",
-      desc: "Studio 3D product reveal with softbox lighting and sound design, or pair with a landing page.",
-      meta: "16:9 / 72h",
-      price: "$60 / 6,000 BDT",
-      img: "assets/studio_hardware.jpg",
-      tags: "3d studio hardware product reveal video website landing"
+      cat: "video", catLabel: "3D & Film", title: "3D Product Hero Film",
+      desc: "Softbox 3D hardware reveal with clean sound design.",
+      meta: "16:9 / 72h", price: "$60 / 6,000 BDT", img: "assets/studio_hardware.jpg",
+      tags: "3d studio hardware product reveal film"
+    },
+    {
+      cat: "websites", catLabel: "Websites", title: "Business Website",
+      desc: "Fast 1 to 5 page mobile site with WhatsApp inquiry.",
+      meta: "4 to 5 days", price: "$75 / 8,500 BDT", img: "assets/studio_desk.jpg",
+      tags: "website business landing page mobile whatsapp"
     }
   ];
-
-  // Keep standalone website discoverable under Websites filter cleanly
-  FORMATS[5].catLabel = "3D Studio";
-  FORMATS[5].cat = "video";
-  FORMATS.push({
-    cat: "websites",
-    catLabel: "Websites",
-    title: "Business Website (Standalone)",
-    desc: "Fast 1 to 5 page mobile site with WhatsApp inquiry button, forms, and Google search setup.",
-    meta: "4 to 5 days",
-    price: "$75 / 8,500 BDT",
-    img: "assets/web_showcase.jpg",
-    tags: "website business landing page mobile whatsapp launch site"
-  });
-  FORMATS.push({
-    cat: "video",
-    catLabel: "Explainer",
-    title: "Whiteboard & Stickman Explainer",
-    desc: "Hand-drawn style animated explainer in Bangla or English for clinics, shops, coaching centers, and YouTube.",
-    meta: "16:9 + 9:16 / 48h",
-    price: "$35 / 3,500 BDT",
-    img: "assets/poster_stickman_explainer.jpg",
-    tags: "whiteboard stickman explainer bangla english youtube reels clinic coaching cartoon"
-  });
 
   const grid = document.getElementById("formatGrid");
   const search = document.getElementById("formatSearch");
@@ -1786,7 +2022,7 @@
   function renderFormats() {
     const q = search.value.trim().toLowerCase();
     const list = FORMATS.filter((item) => {
-      const catOk = activeCat === "all" ? item.title !== "Business Website (Standalone)" : item.cat === activeCat;
+      const catOk = activeCat === "all" ? item.cat !== "websites" : item.cat === activeCat;
       const qOk = !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.tags.includes(q);
       return (q && activeCat === "all" ? true : catOk) && qOk;
     });
@@ -1794,7 +2030,7 @@
     if (!list.length) {
       const empty = document.createElement("div");
       empty.className = "empty-state";
-      empty.textContent = `No items matched "${search.value.trim()}". Try "launch", "website", "ERP", or "3D".`;
+      empty.textContent = `No items matched "${search.value.trim()}". Try "video", "website", "ERP", or "whiteboard".`;
       grid.appendChild(empty);
       return;
     }
@@ -1802,7 +2038,7 @@
       const card = document.createElement("article");
       card.className = "f-card";
       card.innerHTML = `
-        <div class="f-thumb"><img src="${item.img}" alt="${item.title}" loading="lazy" /></div>
+        <div class="f-thumb${item.contain ? " contain" : ""}"><img src="${item.img}" alt="${item.title}" loading="lazy" /></div>
         <div class="f-body">
           <span class="f-cat mono">${item.catLabel}</span>
           <h3 class="f-title">${item.title}</h3>
@@ -1823,110 +2059,83 @@
   });
   renderFormats();
 
-  // 3. Pricing tabs + USD/BDT currency toggle
-  const RATES = {
+  // 5. Visual tier cards + USD/BDT toggle
+  const TIERS = {
     bundles: [
       {
-        name: "Website + Video Launch Pack",
-        scope: "1 to 5 page responsive business or product website, 20s launch promo video (16:9 + 9:16), WhatsApp and email inquiry capture, and Google search basics.",
-        time: "4 to 5 days",
-        usd: "$95",
-        bdt: "10,500 BDT"
+        name: "Website + Video Pack", time: "4 to 5 days", usd: "$95", bdt: "10,500 BDT", focus: true,
+        scope: "Website + Video ($95)",
+        items: ["1 to 5 page mobile site", "20s promo (16:9 + 9:16)", "WhatsApp & email lead button", "Google search basics"]
       },
       {
-        name: "Mini-ERP / Business Ops System",
-        scope: "One focused web tool for phone and desktop replacing paper, Excel, or WhatsApp tracking (Orders and Invoicing, Stock and Inventory, Client Dues Ledger, or Booking CRM), spreadsheet import, role login, and team walkthrough.",
-        time: "7 to 14 days",
-        usd: "$190",
-        bdt: "22,000 BDT"
+        name: "Mini-ERP / Ops Tool", time: "7 to 14 days", usd: "$190", bdt: "22,000 BDT", focus: false,
+        scope: "Mini-ERP / Ops ($190)",
+        items: ["Orders, stock, or dues module", "Excel import + role login", "Mobile & desktop screens", "Team walkthrough video"]
       },
       {
-        name: "Complete Digital Upgrade",
-        scope: "Up to 5-page business website, 30s studio promo film (16:9 + 9:16), custom 2-module operations system (for example Orders + Inventory + Billing), Google Business setup, and 30 days launch support.",
-        time: "14 to 21 days",
-        usd: "$290",
-        bdt: "32,000 BDT"
+        name: "Complete Digital Upgrade", time: "14 to 21 days", usd: "$290", bdt: "32,000 BDT", focus: false,
+        scope: "Full Upgrade ($290)",
+        items: ["5-page site + 30s studio film", "2-module custom ERP system", "Google Business setup", "30 days launch support"]
       }
     ],
     single: [
       {
-        name: "Launch Video Teaser",
-        scope: "15 to 20s cut in 16:9 and 9:16 with title drop, before/after wipe, synced soundtrack, and 1 revision round.",
-        time: "48 hours",
-        usd: "$25",
-        bdt: "2,500 BDT"
+        name: "Launch Video Teaser", time: "48 hours", usd: "$25", bdt: "2,500 BDT", focus: false,
+        scope: "Launch Video ($25)",
+        items: ["15 to 20s kinetic promo", "16:9 + 9:16 MP4 exports", "Synced music groove", "1 revision round"]
       },
       {
-        name: "Whiteboard / Stickman Explainer",
-        scope: "18 to 45s animated whiteboard story in Bangla or English with hand-drawn icons, stickman scenes, and clean voiceover mix.",
-        time: "48 hours",
-        usd: "$35",
-        bdt: "3,500 BDT"
+        name: "Whiteboard Explainer", time: "48 hours", usd: "$35", bdt: "3,500 BDT", focus: true,
+        scope: "Whiteboard Explainer ($35)",
+        items: ["18 to 45s paper story", "Bangla or English ready", "Clean voiceover mix", "Phone-friendly type"]
       },
       {
-        name: "Full Launch Film",
-        scope: "24 to 45s 5-act showcase with real UI screenshots, cursor choreography, zoom, poster JPG, voiceover mix, and 2 revision rounds.",
-        time: "48 hours",
-        usd: "$50",
-        bdt: "5,000 BDT"
-      },
-      {
-        name: "3D Product Hero Film",
-        scope: "12 to 20s studio 3D render of your product or hardware with softbox lighting and sound design.",
-        time: "72 hours",
-        usd: "$60",
-        bdt: "6,000 BDT"
-      },
-      {
-        name: "Business Website (Standalone)",
-        scope: "Clean mobile-ready company or product site (up to 5 pages), WhatsApp and contact form, speed optimization, and domain setup under your own account.",
-        time: "4 to 5 days",
-        usd: "$75",
-        bdt: "8,500 BDT"
+        name: "Full Launch Film", time: "48 hours", usd: "$50", bdt: "5,000 BDT", focus: false,
+        scope: "Launch Video ($25)",
+        items: ["24 to 45s 5-act showcase", "Real UI + cursor motion", "Poster JPG + audio mix", "2 revision rounds"]
       }
     ],
     care: [
       {
-        name: "System & Site Care",
-        scope: "Backups, uptime monitoring, security updates, up to 2 hours of monthly content or tool tweaks, and direct support.",
-        time: "Monthly",
-        usd: "$30/mo",
-        bdt: "3,500 BDT/mo"
+        name: "System & Site Care", time: "Monthly", usd: "$30/mo", bdt: "3,500 BDT/mo", focus: false,
+        scope: "Mini-ERP / Ops ($190)",
+        items: ["Backups & uptime checks", "Security updates", "2 hrs monthly tweaks", "Direct support"]
       },
       {
-        name: "Monthly Content Retainer",
-        scope: "4 short 16:9 + 9:16 promo or product update videos every month plus ongoing landing page updates.",
-        time: "Weekly",
-        usd: "$120/mo",
-        bdt: "12,000 BDT/mo"
+        name: "Content Retainer", time: "Weekly", usd: "$120/mo", bdt: "12,000 BDT/mo", focus: true,
+        scope: "Launch Video ($25)",
+        items: ["4 short videos every month", "16:9 + 9:16 exports", "Landing page updates", "Priority 48h queue"]
       }
     ]
   };
 
   let activePtab = "bundles";
   let activeCurr = "usd";
-  const rateBody = document.getElementById("rateBody");
-  const priceColHead = document.getElementById("priceColHead");
+  const tierGrid = document.getElementById("tierGrid");
   const ptabBtns = Array.from(document.querySelectorAll("[data-ptab]"));
   const currBtns = Array.from(document.querySelectorAll("[data-curr]"));
 
-  function renderRates() {
-    priceColHead.textContent = activeCurr === "usd" ? "Rate (USD)" : "Rate (BDT)";
-    rateBody.innerHTML = "";
-    RATES[activePtab].forEach((row) => {
-      const tr = document.createElement("tr");
-      const mainPrice = activeCurr === "usd" ? row.usd : row.bdt;
-      const altPrice = activeCurr === "usd" ? `Bangladesh: ${row.bdt}` : `Global: ${row.usd}`;
-      tr.innerHTML = `
-        <td>
-          <span class="rate-name">${row.name}</span>
-          <span class="rate-local mono">${altPrice}</span>
-        </td>
-        <td class="rate-scope">${row.scope}</td>
-        <td class="rate-time">${row.time}</td>
-        <td class="rate-price">${mainPrice}</td>
+  function renderTiers() {
+    const list = TIERS[activePtab];
+    tierGrid.className = "tier-grid reveal is-visible" + (list.length === 2 ? " two-col" : "");
+    tierGrid.innerHTML = "";
+    list.forEach((tier) => {
+      const card = document.createElement("article");
+      card.className = "tier-card" + (tier.focus ? " tier-focus" : "");
+      const price = activeCurr === "usd" ? tier.usd : tier.bdt;
+      const alt = activeCurr === "usd" ? `Bangladesh: ${tier.bdt}` : `Global: ${tier.usd}`;
+      card.innerHTML = `
+        <span class="tier-time mono">${tier.time}</span>
+        <h3 class="tier-name">${tier.name}</h3>
+        <div class="tier-price tabular">${price}</div>
+        <div class="tier-alt mono">${alt}</div>
+        <ul class="tier-list">${tier.items.map((x) => `<li>${x}</li>`).join("")}</ul>
+        <a class="${tier.focus ? "btn-primary" : "btn-ghost"}" href="#order" data-pick-scope="${tier.scope}">Start free preview</a>
       `;
-      rateBody.appendChild(tr);
+      tierGrid.appendChild(card);
+    });
+    tierGrid.querySelectorAll("[data-pick-scope]").forEach((link) => {
+      link.addEventListener("click", () => activateScope(link.dataset.pickScope));
     });
     updateRoi();
   }
@@ -1935,128 +2144,192 @@
     btn.addEventListener("click", () => {
       activePtab = btn.dataset.ptab;
       ptabBtns.forEach((b) => b.classList.toggle("active", b === btn));
-      renderRates();
+      renderTiers();
     });
   });
-
   currBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       activeCurr = btn.dataset.curr;
       currBtns.forEach((b) => b.classList.toggle("active", b === btn));
-      renderRates();
+      renderTiers();
     });
   });
-
   document.querySelectorAll("[data-jump-tab]").forEach((link) => {
     link.addEventListener("click", () => {
       activePtab = link.dataset.jumpTab;
       ptabBtns.forEach((b) => b.classList.toggle("active", b.dataset.ptab === activePtab));
-      renderRates();
+      renderTiers();
     });
   });
 
-  // 4. Manual-work savings estimator (synced with USD/BDT toggle)
+  // 6. Interactive ROI Calculator + Live SVG Chart
   const roiStaff = document.getElementById("roiStaff");
   const roiHours = document.getElementById("roiHours");
   const roiStaffOut = document.getElementById("roiStaffOut");
   const roiHoursOut = document.getElementById("roiHoursOut");
   const roiSavedValue = document.getElementById("roiSavedValue");
   const roiSavedSub = document.getElementById("roiSavedSub");
-  const roiHoursSaved = document.getElementById("roiHoursSaved");
   const roiPayback = document.getElementById("roiPayback");
   const roiPaybackBase = document.getElementById("roiPaybackBase");
+  const roiSaasTotal = document.getElementById("roiSaasTotal");
+  const roiOursTotal = document.getElementById("roiOursTotal");
+  const roiHoursSummary = document.getElementById("roiHoursSummary");
+  const roiSvg = document.getElementById("roiSvg");
+
+  function drawRoiChart(staff, isUsd) {
+    const monthlySeat = isUsd ? 11.2 : 1250;
+    const oursOnce = isUsd ? 190 : 22000;
+    const maxY = Math.max(oursOnce * 1.4, staff * monthlySeat * 12) * 1.12;
+    const padL = 52, padR = 16, padT = 16, padB = 30;
+    const w = 560 - padL - padR;
+    const h = 230 - padT - padB;
+    const xAt = (m) => padL + (m / 12) * w;
+    const yAt = (v) => padT + h - (v / maxY) * h;
+
+    const saasPts = [];
+    for (let m = 0; m <= 12; m++) saasPts.push(`${xAt(m).toFixed(1)},${yAt(m * staff * monthlySeat).toFixed(1)}`);
+    const oursY = yAt(oursOnce).toFixed(1);
+    const fmt = (v) => isUsd ? `$${Math.round(v).toLocaleString()}` : `${Math.round(v / 1000)}k`;
+
+    const ticks = [0, 0.33, 0.66, 1].map((f) => maxY * f);
+    const gridLines = ticks.map((val) => {
+      const y = yAt(val).toFixed(1);
+      return `<line x1="${padL}" y1="${y}" x2="${560 - padR}" y2="${y}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 4"/>
+              <text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" font-size="11" fill="#8A8A98" font-family="JetBrains Mono,monospace">${fmt(val)}</text>`;
+    }).join("");
+
+    const xLabels = [1, 4, 8, 12].map((m) =>
+      `<text x="${xAt(m).toFixed(1)}" y="218" text-anchor="middle" font-size="11" fill="#8A8A98" font-family="JetBrains Mono,monospace">M${m}</text>`
+    ).join("");
+
+    const endSaas = staff * monthlySeat * 12;
+    const areaPath = `M ${xAt(0)},${padT + h} L ${saasPts.join(" L ")} L ${xAt(12)},${padT + h} Z`;
+
+    roiSvg.innerHTML = `
+      ${gridLines}
+      <path d="${areaPath}" fill="rgba(160,160,176,0.12)" />
+      <polyline fill="none" stroke="#9A9AA8" stroke-width="2.5" points="${saasPts.join(" ")}" />
+      <line x1="${padL}" y1="${oursY}" x2="${560 - padR}" y2="${oursY}" stroke="#E61E32" stroke-width="3" />
+      <circle cx="${xAt(12).toFixed(1)}" cy="${yAt(endSaas).toFixed(1)}" r="5" fill="#FFFFFF" stroke="#9A9AA8" stroke-width="2"/>
+      <circle cx="${xAt(12).toFixed(1)}" cy="${oursY}" r="5" fill="#E61E32"/>
+      ${xLabels}
+    `;
+  }
 
   function updateRoi() {
     const staff = Number(roiStaff.value);
     const hrs = Number(roiHours.value);
     const monthlySavedHrs = Math.round(staff * hrs * 4.33 * 0.7);
+    const isUsd = activeCurr === "usd";
+
     roiStaffOut.textContent = `${staff} ${staff === 1 ? "person" : "people"}`;
     roiHoursOut.textContent = `${hrs} hrs / wk`;
-    roiHoursSaved.textContent = `${monthlySavedHrs} hrs`;
+    roiHoursSummary.textContent = `${monthlySavedHrs} staff hours freed every month`;
 
-    if (activeCurr === "usd") {
+    if (isUsd) {
       const savedUsd = Math.round(monthlySavedHrs * 10);
-      const weeks = Math.max(0.3, (190 / (savedUsd / 4.33)));
+      const weeks = Math.max(0.2, 190 / (savedUsd / 4.33));
+      const saasYr = Math.round(staff * 11.2 * 12);
       roiSavedValue.textContent = `$${savedUsd.toLocaleString()} / mo`;
-      roiSavedSub.textContent = "Estimated value of staff time saved at $10/hr blended rate";
+      roiSavedSub.textContent = "Staff time value saved ($10/hr avg)";
       roiPayback.textContent = weeks < 4.5 ? `~${weeks.toFixed(1)} wks` : `~${(weeks / 4.33).toFixed(1)} mo`;
       roiPaybackBase.textContent = "Mini-ERP payback ($190)";
+      roiSaasTotal.textContent = `$${saasYr.toLocaleString()}/yr`;
+      roiOursTotal.textContent = "$190 once";
     } else {
       const savedBdt = Math.round(monthlySavedHrs * 400);
-      const weeks = Math.max(0.3, (22000 / (savedBdt / 4.33)));
+      const weeks = Math.max(0.2, 22000 / (savedBdt / 4.33));
+      const saasYr = Math.round(staff * 1250 * 12);
       roiSavedValue.textContent = `${savedBdt.toLocaleString()} BDT / mo`;
-      roiSavedSub.textContent = "Estimated value of staff time saved at 400 BDT/hr blended rate";
+      roiSavedSub.textContent = "Staff time value saved (400 BDT/hr)";
       roiPayback.textContent = weeks < 4.5 ? `~${weeks.toFixed(1)} wks` : `~${(weeks / 4.33).toFixed(1)} mo`;
       roiPaybackBase.textContent = "Mini-ERP payback (22,000 BDT)";
+      roiSaasTotal.textContent = `${Math.round(saasYr / 1000)}k BDT/yr`;
+      roiOursTotal.textContent = "22k BDT once";
     }
+    drawRoiChart(staff, isUsd);
   }
   roiStaff.addEventListener("input", updateRoi);
   roiHours.addEventListener("input", updateRoi);
-  renderRates();
 
-  // 5. Brand color swatch matcher
+  // 7. Live brand color swatch preview
   const swatches = Array.from(document.querySelectorAll(".swatch-btn"));
+  const miniBtn = document.getElementById("miniPreviewBtn");
   swatches.forEach((btn) => {
     btn.addEventListener("click", () => {
       swatches.forEach((b) => b.classList.toggle("active", b === btn));
       const c = btn.dataset.color;
-      document.getElementById("swatchChip").style.background = c;
+      document.documentElement.style.setProperty("--preview-accent", c);
       document.getElementById("swatchName").textContent = btn.dataset.name;
-      document.getElementById("swatchCode").textContent = c;
+      miniBtn.classList.toggle("dark-txt", c === "#F59E0B" || c === "#22C55E");
     });
   });
 
-  // 6. Resolution switch
+  // 8. Export resolution toggle
   const resBtns = Array.from(document.querySelectorAll(".res-btn"));
   const resOut = document.getElementById("resReadout");
   resBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       resBtns.forEach((b) => b.classList.toggle("active", b === btn));
       resOut.textContent = btn.dataset.res === "4K"
-        ? "3840x2160 master / faststart MP4"
-        : "1920x1080 social / faststart MP4";
+        ? "3840x2160 master MP4"
+        : "1920x1080 social MP4";
     });
   });
 
-  // 7. End lockup smart package pre-selector
+  // 9. Scope pre-selector + copy email button
   const SCOPE_META = {
     "Launch Video ($25)": {
-      hint: "Share your product link, logo, and the 2 or 3 main features you want shown in the 8s preview.",
-      body: "Hi IKARUS Motion,\n\nI would like a free 8s preview for a Launch Video ($25 / 2,500 BDT).\n\nProduct / Link:\nKey features to highlight:\nBrand color:\n"
+      hint: "Share your product link, logo, and 2 or 3 main features for your free 8s preview.",
+      body: "Hi IKARUS Motion,\n\nI would like a free 8s preview for a Launch Video ($25 / 2,500 BDT).\n\nProduct / Link:\nKey features:\nBrand color:\n"
     },
     "Whiteboard Explainer ($35)": {
-      hint: "Share your topic, Bangla or English preference, and the 3 points you want viewers to remember.",
-      body: "Hi IKARUS Motion,\n\nI would like a free preview for a Whiteboard / Stickman Explainer ($35 / 3,500 BDT).\n\nBusiness / Channel:\nLanguage (Bangla / English):\nKey problem and solution:\n"
+      hint: "Share your topic, Bangla or English preference, and 3 points to explain.",
+      body: "Hi IKARUS Motion,\n\nI would like a free preview for a Whiteboard Explainer ($35 / 3,500 BDT).\n\nBusiness / Channel:\nLanguage (Bangla / English):\nMain points:\n"
     },
     "Website + Video ($95)": {
-      hint: "Share your business name, Facebook page or website link, and any photos or prices you want included.",
-      body: "Hi IKARUS Motion,\n\nI would like a free preview for the Website + Video Launch Pack ($95 / 10,500 BDT).\n\nBusiness / Link:\nWhat you sell:\nWhatsApp number to connect:\n"
+      hint: "Share your business name, Facebook page or website link, and WhatsApp number.",
+      body: "Hi IKARUS Motion,\n\nI would like a free preview for the Website + Video Pack ($95 / 10,500 BDT).\n\nBusiness / Link:\nWhat you sell:\nWhatsApp number:\n"
     },
     "Mini-ERP / Ops ($190)": {
-      hint: "Tell us which task hurts most today (Orders, Stock, Dues, or Bookings) or attach a photo of your current sheet.",
-      body: "Hi IKARUS Motion,\n\nI would like a free 1-screen preview for a Mini-ERP / Ops System ($190 / 22,000 BDT).\n\nBusiness type:\nTeam size:\nCurrent tracking method (paper / Excel / WhatsApp):\n"
+      hint: "Tell us which task hurts most (Orders, Stock, Dues, or Bookings) or share a sheet photo.",
+      body: "Hi IKARUS Motion,\n\nI would like a free 1-screen preview for a Mini-ERP / Ops System ($190 / 22,000 BDT).\n\nBusiness type:\nTeam size:\nCurrent method (paper / Excel / WhatsApp):\n"
     },
     "Full Upgrade ($290)": {
-      hint: "Share your current page plus the 2 daily operations (for example Orders + Stock) you want connected.",
-      body: "Hi IKARUS Motion,\n\nI would like a free preview for the Complete Digital Upgrade ($290 / 32,000 BDT).\n\nBusiness / Link:\nTwo workflows to digitize:\nTimeline goal:\n"
+      hint: "Share your current page plus the 2 daily operations you want connected.",
+      body: "Hi IKARUS Motion,\n\nI would like a free preview for the Complete Digital Upgrade ($290 / 32,000 BDT).\n\nBusiness / Link:\nTwo workflows:\nTimeline:\n"
     }
   };
   const scopeChips = Array.from(document.querySelectorAll(".scope-chip"));
   const scopeHint = document.getElementById("scopeHint");
   const emailBtn = document.getElementById("orderEmailBtn");
   const briefBtn = document.getElementById("orderBriefBtn");
-  scopeChips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      scopeChips.forEach((c) => c.classList.toggle("active", c === chip));
-      const key = chip.dataset.scope;
-      const meta = SCOPE_META[key];
-      scopeHint.textContent = meta.hint;
-      emailBtn.href = `mailto:sharif.md.omar.faruq1@gmail.com?subject=${encodeURIComponent("Free Preview: " + key)}&body=${encodeURIComponent(meta.body)}`;
-      briefBtn.href = `https://github.com/IKARUSops/IKARUSMotion/issues/new?title=${encodeURIComponent("Project Brief: " + key)}`;
-    });
+
+  function activateScope(key) {
+    const meta = SCOPE_META[key];
+    if (!meta) return;
+    scopeChips.forEach((c) => c.classList.toggle("active", c.dataset.scope === key));
+    scopeHint.textContent = meta.hint;
+    emailBtn.href = `mailto:sharif.md.omar.faruq1@gmail.com?subject=${encodeURIComponent("Free Preview: " + key)}&body=${encodeURIComponent(meta.body)}`;
+    briefBtn.href = `https://github.com/IKARUSops/IKARUSMotion/issues/new?title=${encodeURIComponent("Project Brief: " + key)}`;
+  }
+  scopeChips.forEach((chip) => chip.addEventListener("click", () => activateScope(chip.dataset.scope)));
+
+  const copyBtn = document.getElementById("copyEmailBtn");
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("sharif.md.omar.faruq1@gmail.com");
+      copyBtn.textContent = "Copied email";
+      setTimeout(() => { copyBtn.textContent = "Copy email"; }, 1800);
+    } catch {
+      copyBtn.textContent = "sharif.md.omar.faruq1@gmail.com";
+    }
   });
 
-  // 8. Scroll progress bar & progressive on-scroll reveals
+  // Render pricing + ROI after SCOPE_META exists
+  renderTiers();
+
+  // 10. Scroll progress bar & safe progressive reveals
   const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const scrollProg = document.getElementById("scrollProgress");
   const reveals = Array.from(document.querySelectorAll(".reveal"));
@@ -2075,6 +2348,7 @@
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const ratio = Math.max(0, Math.min(1, window.scrollY / maxScroll));
     if (scrollProg) scrollProg.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    siteNav.classList.toggle("scrolled", window.scrollY > 40);
     revealInView();
     ticking = false;
   }
@@ -2089,7 +2363,7 @@
             io.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.06, rootMargin: "0px 0px -20px 0px" });
+      }, { threshold: 0.05, rootMargin: "0px 0px -20px 0px" });
       reveals.forEach((el) => {
         if (el.getBoundingClientRect().top <= window.innerHeight * 0.98) {
           el.classList.add("is-visible");
@@ -2110,30 +2384,6 @@
     updateProgress();
   } else {
     reveals.forEach((el) => el.classList.add("is-visible"));
-  }
-
-  // Hero 3-reel video switcher
-  const heroVideo = document.getElementById("heroVideo");
-  const reelLabel = document.getElementById("reelLabel");
-  const reelSpec = document.getElementById("reelSpec");
-  const reelTabs = Array.from(document.querySelectorAll(".reel-tab"));
-  if (heroVideo && reelTabs.length) {
-    const sourceEl = heroVideo.querySelector("source");
-    reelTabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        reelTabs.forEach((t) => {
-          const active = t === tab;
-          t.classList.toggle("active", active);
-          t.setAttribute("aria-selected", active ? "true" : "false");
-        });
-        heroVideo.pause();
-        heroVideo.poster = tab.dataset.poster;
-        if (sourceEl) sourceEl.setAttribute("src", tab.dataset.src);
-        heroVideo.load();
-        if (reelLabel) reelLabel.textContent = tab.dataset.label;
-        if (reelSpec) reelSpec.textContent = tab.dataset.spec;
-      });
-    });
   }
 })();
 </script>
