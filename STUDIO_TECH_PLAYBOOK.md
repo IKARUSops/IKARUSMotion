@@ -136,4 +136,17 @@ Before adopting *any* community skill pack:
 | `ahujasid/mcp-for-blender` *(formerly `blender-mcp`)* | **GPL-3.0** (`42,386` stars) | **Adopt on RTX 3060 PC** | Use on the 12GB PC with **Blender 4.5 LTS** (`uvx mcp-for-blender`) to speed up `templates/blender_hero/` lighting, camera, and material iterations. Rendered MP4/PNG client outputs remain 100% yours. Safety note: executes generated Python inside Blender — run only on trusted local `.blend` checkpoints. |
 | `Vincentwei1021/video-shotcraft` *(located real repo!)* | **Apache-2.0** (`29,814` stars) | **Steal Shot Recipes Only** | **124 shot-recipe cards / 150 motion previews** (gallery: `vincentwei1021.github.io/video-shotcraft/`). Port timing/easing/2.5D camera recipes directly into **HyperFrames + GSAP** so edits stay modular ("swap one shot"). **Skip** its Remotion renderer (seat-capped >3 seats) and sponsored **`HiAPI` paid MCP**. *(Sibling `video-talkcraft`, `3,017` stars, has `NOASSERTION` license — check `LICENSE` before copying code.)* |
 
+---
+
+## 8. `petergpt/cpp-3d-styles` Evaluation (Dec 2026: MIT, `3,269` stars)
+
+- **What it is:** **630 numbered procedural C++20 3D styles** + **16 longer films**, **MIT license** (`100%` commercial-safe), searchable via a `2 MiB` SQLite index (`python3 styles.py find "..."` / `show 503` / `extract 503`). Pure CPU renderer (`c++ -std=c++20 -O3 -pthread` -> raw PPM -> FFmpeg `libx264`). Zero GPU or paid API fees.
+- **What we adopt immediately (free, high-ROI):**
+  1. **Directing & review discipline (`filmmaking.md`):** Prove the hardest moving beat first (a still never proves motion); run a **cold audio-only pass** before watching picture (if listeners misidentify a sound source, replace the sound instead of lowering volume); keep one shared edit clock driving motion, shadows, reflections, and audio.
+  2. **Object/local-space wear rule (`examples/wet-enamel`):** Sample scratches, wear, and droplets in **local part coordinates** with a per-part ID so surface detail moves solidly with rotating hardware (apply directly to **Three.js 12-pass shaders** and **Blender** materials!).
+  3. **630-style lookbook:** Use `cpp-3d-styles.petergostev.chatgpt.site` to pitch distinct material, reflection, and lighting moods to premium clients without copying templates.
+- **Why it does NOT replace HyperFrames or Blender:** Default prints are `1024x576 @ 24 fps` on CPU — custom C++ raymarching/compilation is slower than **HyperFrames + GSAP** for `48h` `$25–$50` launches and slower than **Blender 4.5 Cycles OptiX** on the `RTX 3060 12GB` PC. On Windows, shell scripts (`bash run.sh`) require WSL2 or MinGW-w64.
+- **Future offering gate:** Keep out of `IKARUSMotion` git history (clone outside repo or download the `33 MB` skill zip when needed; full offline library is `1.1 GB`). Offer **"Signature Code-Rendered 3D Film"** (`$90 to $180`, `5 to 10 days`) on `docs/index.html` **only after rendering 1 real sample clip** on Linux/WSL2.
+
+
 
