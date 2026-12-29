@@ -148,5 +148,19 @@ Before adopting *any* community skill pack:
 - **Why it does NOT replace HyperFrames or Blender:** Default prints are `1024x576 @ 24 fps` on CPU — custom C++ raymarching/compilation is slower than **HyperFrames + GSAP** for `48h` `$25–$50` launches and slower than **Blender 4.5 Cycles OptiX** on the `RTX 3060 12GB` PC. On Windows, shell scripts (`bash run.sh`) require WSL2 or MinGW-w64.
 - **Future offering gate:** Keep out of `IKARUSMotion` git history (clone outside repo or download the `33 MB` skill zip when needed; full offline library is `1.1 GB`). Offer **"Signature Code-Rendered 3D Film"** (`$90 to $180`, `5 to 10 days`) on `docs/index.html` **only after rendering 1 real sample clip** on Linux/WSL2.
 
+---
+
+## 9. `hassancs91/claude-faceless-shorts-creator` Evaluation (Dec 2026: MIT, `480` stars)
+
+- **What it is:** 5-skill Claude Code Shorts studio (`make-short`, `make-ai-short`, `make-vox`, `vidtsx-2d-generator`, `suggest-sfx`) + 12 TSX example shorts, `blue-man` generative short, and `vox-1-coffee` collage short (`133 MB` repo).
+- **Why we skip its runtime stack:** Requires **paid ElevenLabs** (free tier has NO commercial rights!), optional **paid fal.ai**, and **Remotion** (seat-capped >3 seats). Also skip redistributing its bundled ElevenLabs/fal-generated media; stick to **Openverse CC0**, **`Barty-Bart` CC0 `.ogg`**, and **`Earshot` MIT**.
+- **5 free workflow patterns we adopt immediately into HyperFrames + `studio_vo.py`:**
+  1. **6-Beat Seamless Loop Grammar:** `HOOK (frame 0 = thumbnail) -> SETUP -> QUIZ -> REVEAL -> TWIST -> LOOP (end frame == frame 0)`, with **no dated "like & subscribe" CTA outros**.
+  2. **Per-Client `brand.md` Contract:** One short style sheet (`palette`, `type`, `motion`, `SFX taste`) loaded before every video in a client's monthly Shorts/Reels retainer.
+  3. **Cheapest-Source Collage Layer Hierarchy (`make-vox`):** Build layers as `HTML/SVG -> PNG` -> `claude-drawing-skill` CPU art -> `rembg` cutout -> generated image last. Zero API cost!
+  4. **Local Word-Exact Captions:** Use local timestamps (e.g., `faster-whisper` over our commercial-safe `Qwen3-TTS` / human Bangla/English reads) instead of paid ElevenLabs timestamps.
+  5. **RMS-Diff SFX Audibility Check (`suggest-sfx`):** Verify every cue actually moves the mix RMS instead of getting buried under music/VO, and compound verified CC0 clips in one reusable local library.
+
+
 
 
