@@ -103,3 +103,25 @@ Synthesized from the **10-step Three.js Lighthouse upgrade** (`PBR`, `stone`, `f
 | **Mini-ERP / Business Ops Tool** | `$190` / `22,000 BDT` | 7 to 14 days | `$0/seat` ownership -> System Care Retainer (`$30/mo`) |
 | **Complete Digital Upgrade** | `$290` / `32,000 BDT` | 14 to 21 days | Site + 30s film + 2-module ERP + 30-day launch care |
 | **Monthly Content & Explainer Retainer** | `$120/mo` / `12,000 BDT/mo` | Weekly | 4 short videos (launch, whiteboard, or Vox-style) + site updates |
+
+---
+
+## 6. Motion-Designer Skills Audit (Dec 2026: `Barty-Bart/motion-graphics` & `claude-motion`)
+
+Note: Tokentadka's Reel didn't list specific URLs; audited the two verified GitHub repos supplying those 7 capabilities.
+
+| Repo | License & Stars | Decision | Keep vs. Skip |
+|---|---|---|---|
+| `Barty-Bart/motion-graphics` | **MIT** (`2,006` stars) + bundled **CC0 1.0** SFX | **Adopt Now (High ROI)** | **Keep:** (1) `skills/sound-effects/sfx/` pre-trimmed normalized CC0 `.ogg` bank (`-3 dBFS` peaks, `-35 LUFS` ambience, `48 kHz`; skip the one Mixkit runtime URL row), (2) `skills/object-separation/` **local SAM 2.1** speaker/product/hand cutout (`RTX 3060 12GB`: `large` 898 MB; `RTX 3050 4GB`: `base-plus` 323 MB; zero cloud upload!), (3) `skills/motion-broll/` transcript-timed B-roll cutaways, (4) `explainer-high-energy` / `explainer-default` / `explainer-engaging` pacing blueprints. |
+| `us3ruseruseruser200/claude-motion` *(formerly `whaleyxbt/claude-motion`)* | **MIT** (`1,190` stars) | **Cherry-Pick Only** | **Keep:** (1) shared `timeline.json` beat source for both visuals & audio cues, (2) contact-sheet review loop (`--from`/`--to`/`--every 0.2`) + waveform with beat markers & **`-14 LUFS` / `-2 dBFS` true-peak** verification, (3) `sims/` pure-function-of-time **`render(t)` + headless Chromium 60 FPS capture** (pair with Three.js 12-pass checklist, zero Remotion needed!). **Skip:** Remotion React pipeline (we use Apache 2.0 HyperFrames) and synthetic `pop`/`typing` SFX calls (AI marker). |
+
+### Mandatory Pre-Install Skill Safety Audit (#7)
+Before adopting *any* community skill pack:
+1. Clone into a scratch folder (`/tmp/skill_audit/`), never straight into `.claude/skills/`.
+2. Confirm an explicit open-source `LICENSE` file (MIT / Apache 2.0 / CC0). Skip unlicensed repos.
+3. Read `SKILL.md` and scan scripts for unexpected network calls, `curl`/`wget` piping, telemetry, obfuscation, or hidden installs.
+4. Keep only verified, minimal files we actually need.
+
+### Next Retainer Unlock (After Rendering Real Proof First)
+- Test **`object-separation` (SAM 2.1)** + **`motion-broll`** on one real sample clip on the `RTX 3050` / `RTX 3060` before listing **"Talking-Head Reels & Product Cutouts"** on `docs/index.html` (never promise a service without real proof on screen).
+
