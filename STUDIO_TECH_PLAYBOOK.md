@@ -197,8 +197,41 @@ Real A/B lesson from 262 posts (`3.5M` views): the *exact same text hook* (`"99%
   - *Claymation, LEGO, Low-Poly 3D, Cinematic 3D CGI* -> **`Blender 4.5 LTS` (Cycles OptiX + `mcp-for-blender` on RTX 3060 12GB)** or **`Three.js` 12-pass WebGL**.
 - **Official Anthropic `skill-creator`** (`anthropics/skills`): useful pattern for distilling our own winning call/video transcripts into reusable `SKILL.md` files once we gather client data.
 
+---
 
+## 12. `doorlessai/stickman-video-director` Deep Audit (Dec 2026)
 
+- **Metadata:** `MIT` license, `15,422` stars, `2,531` forks, active (`pushed_at: 2026-12-28`), **`1.1 GB` repo** (`1,125,667 KB`, mostly `assets/readme/` demo `.mp4`/`.gif` files). **Do not full-clone into this repo**; inspect/pull individual files or shallow-clone into `/tmp/skill_audit/` only.
+- **Sister repo spotted:** **`doorlessai/explainer-video`** (`MIT`, `7,703` stars, `301 MB`, updated `2026-12-29`) — 100+ pure `Three.js` & Canvas styles at `$0` AI video cost. Queue for separate evaluation before listing any new 3D styles.
 
+### A. Verified 890-Asset Commercial-Safe Audio Library (`b-audio-library`)
+Audited directly from `skills/directing-stickman-videos/assets/b-audio-library/catalog.json` (`1.79 MB`):
+- **Counts:** `890` deduped assets (`730` SFX, `85` stingers, `44` transitions, `31` music tracks) with `sha256` + `canonical_pcm_sha256` hashes.
+- **Licenses (zero NC / Research-Only files):** **`825` `CC0-1.0`** (Kenney interface/impact/rpg/digital/jingles, artisticdude swishes, fupi erase, etc.), **`59` `CC-BY-4.0`**, **`6` `CC-BY-3.0`** (Incompetech scores like *Sneaky Snitch*, *Carefree*, *Morning*, *Investigations*, *Temple of the Manes*, etc.).
+- **CLI helper:** `node scripts/audio-library.mjs recommend --style B9 --beat diagram` / `export --ids ... --out <dir>` writes portable `audio-selection.json` + ready-to-paste `CREDITS.md` with zero npm dependencies.
 
+### B. Mode B (`B1-B10`) Matrix vs. `$0`-Upfront Fit
+README states all Mode B demos used Codex's built-in `gpt-image-2` for image assets. Verified `references/b-style-profiles.json` + `scripts/` to separate **pure-code `$0` API** styles from **image-gen-dependent** styles:
 
+| Style | Visual Look | Asset Requirement (`$0` Check) | Key Reusable Scripts / Fit |
+| :--- | :--- | :--- | :--- |
+| **`B9` Whiteboard Animation** | `#FEFEFC` canvas, fine ink, red accent, gray captions | **Pure code (`$0` image API)** | `b9_sketch_kit.py` (rounded monoline pen alphabet, 8-handle editor marquee drags), `b9_check_stroke_schedule.py` (`peak_simultaneous_writing == 1`), `b9-preflight.cjs`. **Top direct upgrade for `templates/stickman_explainer/`.** |
+| **`B7` Pixel Theater** | Crisp integer pixel art, white cast, game-like twist | **Pure code (`$0` image API)** | `b7_pure_pixel_kit.py` + `b7_pixel_primitives.py` (1px Bresenham lines, integer sprites, `NEAREST` crops, 11x16 bitmap cursor). **Adopt for retro/tech Shorts after 1 sample clip.** |
+| **`B3` Retro TV** | Luminous white silhouettes, phosphor bloom, CRT bezel | **Pure code (`$0` image API)** | `b3-graphics.mjs` (`16:9` + `9:16`); `b3_crt_engine.py` (`2x` supersampled, RGB aberration, scanlines, landscape only). **Adopt for mystery/science explainers after 1 sample clip.** |
+| `B1` Minimal Line Art | Near-white paper, expressive linework + key text | Needs image gen for characters (code handles diagrams/reveals) | `b1-ui-kit.mjs`, 20s preview gate. |
+| `B2` Colorful Hand-Drawn | Warm paper textures, illustrated rooms + ivory captions | Needs image gen for room/desk plates (code draws stick figures) | Pair with `claude-drawing-skill` backgrounds instead of paid image APIs. |
+| `B4` Survival Thriller | Half-shadowed white-glove suspense, `<= 3s` shot rule | Needs image gen (locks Brian voice override rule) | Borrow `<= 3s` shot-escalation pacing rule only; skip paid image gen. |
+| `B5` Avatar Explainer | Warm paper, corner presenter + expressive stickmen | Simple stickman host is pure code; real/complex presenters need image gen | `b5-caption-rig-kit.mjs` (RMS 3-state mouth sync + word-flash captions). |
+| `B6` Meme Story Animation | Big heads, layered scenery, fast tracking shots | Needs reviewed character image packs | Skip until client pays for custom character art. |
+| `B8` Greek Mythology | Painterly temples, golden light, cartoon cast | **Strictly image gen** (code faces banned) | Skip for `$0`-upfront tier. |
+| `B10` Slice of Life | Faceless white figures, dark cyan / warm lamp moods, no VO | Layered local assets + semantic caption motion | Good portrait-first silent habit Reel concept using HTML/SVG layers. |
+
+### C. Direct Comparison vs. Our `templates/stickman_explainer/`
+- **What we already have that beats it for our stack:** Our local [stickman_explainer](file:///home/antigravity/IKARUSops/ContentCreation/templates/stickman_explainer/) runs on **HyperFrames `0.10.80` (`Apache 2.0`) + GSAP `3.15.1`**, already passes `check --json` (`errors=0 warnings=0`), has warm `#F7F5F0` dotted paper + WCAG AA `#C41628` red, ships `script_explainer_18s.json` (EN + Bangla), and plugs directly into our commercial-safe `voiceover/studio_vo.py` pipeline.
+- **What to steal/port (zero-cost, high leverage):**
+  1. **890-asset `b-audio-library`** (`825` CC0 + `65` CC-BY 3.0/4.0) + `CREDITS.md` export workflow.
+  2. **B9 `SerialPen` single-pen stroke scheduler** (`peak_simultaneous_writing == 1`) + 8-handle marquee drag/copy metaphor (feels hand-edited, not generic slide fades).
+  3. **B7 pure integer pixel kit** & **B3 dual-ratio CRT graphics** for distinct YouTube/Reels retainers (list on `docs/index.html` only after rendering 1 real sample clip each).
+  4. **20-second voiced preview gate** before full 8-min renders, plus **continuous `1x` `WordBoundary` -> `words.json` alignment** pattern from `edge-tts-narrate.mjs` (use `studio_vo.py` or human+Adobe Enhance for final paid voices, not Edge TTS).
+  5. **Thumbnail & Publishing Kit** prompt structure (`T01-T20` layout + 5 title options + pre-publish checklist) as a free/upsell finishing step.
+- **What to skip:** Mode A (`Google Flow` / paid video credits), all **4 README sponsored API partners** (`DeepTime`, `APIMart`, `OpenSpeaker`, `Renoise`), image-API-locked styles (`B8`, complex `B5`, `B6`, `B4` assets), and cloning the full `1.1 GB` repo.
