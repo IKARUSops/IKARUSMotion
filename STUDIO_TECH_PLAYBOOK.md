@@ -125,3 +125,15 @@ Before adopting *any* community skill pack:
 ### Next Retainer Unlock (After Rendering Real Proof First)
 - Test **`object-separation` (SAM 2.1)** + **`motion-broll`** on one real sample clip on the `RTX 3050` / `RTX 3060` before listing **"Talking-Head Reels & Product Cutouts"** on `docs/index.html` (never promise a service without real proof on screen).
 
+---
+
+## 7. Marktalksai 4-Repo Check (Dec 2026: Verified GitHub Audit)
+
+| Repo | License & Stars | Decision | Studio Action |
+|---|---|---|---|
+| `heygen-com/hyperframes` | **Apache-2.0** (`116,237` stars) | **Already Active** | Core HTML-to-MP4 engine (`0.10.80`) powering `templates/hyperframes_launch/` and `templates/stickman_explainer/`. |
+| `greensock/gsap-skills` | **MIT** (`20,661` stars) | **Adopt Now** | Official 8-module skill pack (`gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-performance`, `gsap-plugins`, `gsap-react`, `gsap-frameworks`, `gsap-utils`). Directly improves both HyperFrames video pacing and client ScrollTrigger/React websites. |
+| `ahujasid/mcp-for-blender` *(formerly `blender-mcp`)* | **GPL-3.0** (`42,386` stars) | **Adopt on RTX 3060 PC** | Use on the 12GB PC with **Blender 4.5 LTS** (`uvx mcp-for-blender`) to speed up `templates/blender_hero/` lighting, camera, and material iterations. Rendered MP4/PNG client outputs remain 100% yours. Safety note: executes generated Python inside Blender — run only on trusted local `.blend` checkpoints. |
+| `Vincentwei1021/video-shotcraft` *(located real repo!)* | **Apache-2.0** (`29,814` stars) | **Steal Shot Recipes Only** | **124 shot-recipe cards / 150 motion previews** (gallery: `vincentwei1021.github.io/video-shotcraft/`). Port timing/easing/2.5D camera recipes directly into **HyperFrames + GSAP** so edits stay modular ("swap one shot"). **Skip** its Remotion renderer (seat-capped >3 seats) and sponsored **`HiAPI` paid MCP**. *(Sibling `video-talkcraft`, `3,017` stars, has `NOASSERTION` license — check `LICENSE` before copying code.)* |
+
+
