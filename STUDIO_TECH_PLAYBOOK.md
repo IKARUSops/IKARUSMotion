@@ -161,6 +161,27 @@ Before adopting *any* community skill pack:
   4. **Local Word-Exact Captions:** Use local timestamps (e.g., `faster-whisper` over our commercial-safe `Qwen3-TTS` / human Bangla/English reads) instead of paid ElevenLabs timestamps.
   5. **RMS-Diff SFX Audibility Check (`suggest-sfx`):** Verify every cue actually moves the mix RMS instead of getting buried under music/VO, and compound verified CC0 clips in one reusable local library.
 
+---
+
+## 10. `AustinZ21/cinematic-skills` & Viral Hooks Audit (Dec 2026)
+
+### A. `AustinZ21/cinematic-skills` (**MIT**, `516` stars, `2 MB`) — **Adopt Now**
+Built natively on **`HyperFrames` + `GSAP` + `Blender`** (zero stack friction!).
+- **`shot-director` (Stable, `$0`, CPU):** 22 camera moves, 9 look-alike pairs (zoom vs. dolly, pan vs. truck, tilt vs. pedestal), start/end/hold specs, and failure checklists. Works across HyperFrames, Three.js, Blender, and ad briefs.
+- **`still-to-film` (v0.1, WebGL2 `depthshot.js` + HyperFrames):** Turns a client's **flat product/business photos** into real **2.5D parallax moving shots** with water/energy masks, sprites, film finish, and `flash_check.py` QA. Strong upsell (`$35 to $60`) when clients have no video footage!
+- **Commercial license trap caught (`NOTICE.md`):** **`Depth Anything V2 Large` is NON-COMMERCIAL**. For paid client work, **use `Depth Anything V2 Small` (`Apache-2.0`, fits `RTX 3050 4GB`)**, and verify `Swin2SR` weights before commercial runs (skip 4x upscale when source photos are already high-res).
+
+### B. Viral Hooks Skill Alternatives (Reel unnamed; 4 MIT repos verified)
+| Repo | License & Stars | Best Use |
+|---|---|---|
+| `vyralcontent/content-skills` | **MIT** (`600`, `306 KB`) | Broad platform-specific pack (`viral-short-form`, TikTok, YouTube Shorts, IG Reels) — matches the Reel's "200k+ videos" framing. Ignore any paid Vyral tier. |
+| `rediumvex/viral-hooks-skill` | **MIT** (`208`, `21 KB`) | Fast 100-formula cheat sheet across 10 psychology triggers (Curiosity, Contrarian, Proof, Myth Buster, Data). |
+| `Liamrjohnston/hook-master-skill` | **MIT** (`46`, `29 KB`) | Best **hook critique & QA router** (`viewer-panel`, `four-failures-check`, `visual-match`, `lock-in` payoff; zero fake stat claims!). |
+| `kumard3/viral-hooks-skill` | **MIT** (`3`, `123 KB`) | Optional small niche reference list with source links. |
+
+- **Adopted workflow rule:** Combine `shot-director` camera specs + `rediumvex` hook formulas + `hook-master` `visual-match` (shot, text, and spoken line agree on frame 0), and log **our own real retention/reply results** in a local `brand/my-winning-hooks.md` file instead of relying on unverified viral claims.
+
+
 
 
 
