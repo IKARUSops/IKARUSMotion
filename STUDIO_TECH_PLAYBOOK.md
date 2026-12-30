@@ -243,3 +243,32 @@ README states all Mode B demos used Codex's built-in `gpt-image-2` for image ass
   4. **20-second voiced preview gate** before full 8-min renders, plus **continuous `1x` `WordBoundary` -> `words.json` alignment** pattern from `edge-tts-narrate.mjs` (use `studio_vo.py` or human+Adobe Enhance for final paid voices, not Edge TTS).
   5. **Thumbnail & Publishing Kit** prompt structure (`T01-T20` layout + 5 title options + pre-publish checklist) as a free/upsell finishing step.
 - **What to skip:** Mode A (`Google Flow` / paid video credits), all **4 README sponsored API partners** (`DeepTime`, `APIMart`, `OpenSpeaker`, `Renoise`), image-API-locked styles (`B8`, complex `B5`, `B6`, `B4` assets), and cloning the full `1.1 GB` repo.
+
+---
+
+## 13. 3D Character QA Gate & Layered 360° Interior / Split-Screen Lessons (Dec 2026)
+
+### A. Hype & Skepticism Filter (No Unverified Model Claims or DM Funnels)
+- Both Facebook Reels (`Arieladhidevara` "Opus 5.6 game-ready 3D character" in a BLOK M transit scene, and `Vibecoder.Alagappan` / `@ganz.webdeveloper` "Claude 5.6 bedroom UI") are **social-media engagement / lead-magnet clips** without full transcripts, reproducible tutorials, or public repos.
+- **Rules:** Do **not** build offers or docs around unverified model names (`"Opus 5.6"`, `"Claude 5.6"`), skip `"comment repo"` DM funnels, and treat unverified third-party sites (`thejawara.com`) as untrusted.
+
+### B. 7-Gate Game/Web-Ready 3D Character QA Checklist (Phase 2, RTX 3060 12GB)
+Always separate concepting/scripting (AI chat) from actual 3D geometry, UV packing, and rigging (dedicated pipeline like Blender 4.5 LTS). Never promise a one-shot chat prompt exports a game-ready rig. Before delivering or shipping any character `.glb`:
+1. **Wireframe & topology:** Clean quad flow around shoulders, elbows, knees, and mouth; no non-manifold edges or hidden dense clutter.
+2. **UV checker pass:** Non-overlapping UV islands with consistent texel density (inspect using a checkerboard texture).
+3. **Tangent-space normals & GGX PBR roughness:** Baked high-to-low normal maps plus calibrated roughness/metallic maps (dielectric vs. metal separation).
+4. **Linear Blend Skinning (LBS) & Two-Bone IK:** Weight-paint check across extreme bend poses so joints deform cleanly without pinching or candy-wrapping.
+5. **Facial blendshapes / visemes:** Named shape keys for blink, brow, smile, and basic lip sync when dialogue is required.
+6. **Staged generation & token budget:** Lock proportions, silhouette, and turnaround specs first; iterate parts separately instead of burning tokens on full re-runs.
+7. **Live runtime check:** Load the exported `.glb` inside a real Three.js / browser scene to verify lighting, scale, animations, and mobile FPS.
+- **Pricing boundary:** Keep custom rigged 3D characters **out** of the `$25-$50` 48h wedge offer; quote only as a **Phase 2 custom tier (`$150+`)** on the RTX 3060 12GB PC after rendering 1 real proof clip.
+
+### C. Layered `360°` Interior / Showroom Architecture & Split-Screen Reel Hook
+Interactive property/showroom apps (`3D UI`, `360° Tour`, `Backend`, `Admin panel`) must be built in **4 separate layers** (never one-shot):
+1. **Floorplan & scope lock:** Approve 2D proportions, room labels, and required admin views before touching shaders.
+2. **Lighting & panorama renders:** Render `360°` equirectangular panoramas or baked PBR interiors in **Blender Cycles OptiX** (RTX 3060 12GB) using CC0 scanned textures (`ambientCG` / `Poly Haven`).
+3. **Interactive frontend:** Build the `3D UI` / `360° Tour` viewer in **Three.js** with static mobile fallback posters (`DPR <= 1.5`).
+4. **Backend & Admin panel:** Wire room/inventory/booking state in a separate backend and client-owned admin view (`$0`/seat).
+- **Retainer/upsell fit:** Strong Phase 2 offer for real estate, interior designers, cafes, and showrooms (list on `docs/index.html` only after rendering 1 real sample).
+- **Immediate `$0` marketing win (use now on `@IKARUSmotion`):** Borrow the **split-screen transformation hook** (`Basic Wireframe / Static Post` on top or left vs. `Polished Studio Render / Live Interactive Site` on bottom or right) as an organic X/Reels format — high watch-through, mute-friendly, and directly proves craft without hype claims.
+
