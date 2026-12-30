@@ -65,3 +65,27 @@ bash outreach/make_preview.sh outreach/PROSPECT.json out/PROSPECT.mp4
 ## 6. Day-3 Follow-Up (Send Once)
 
 > Following up once on the {{PRODUCT}} preview above. Happy to adjust colors, copy, or workflow details if you want to test it out.
+
+## 7. Talking-Head Reels (Creators, Coaches, Doctors & Founders)
+
+**Local Bangladesh (bKash / Nagad):**
+
+> Assalamu Alaikum {{NAME}}, I liked your recent video on {{TOPIC}}.
+>
+> Instead of buying and learning editing software yourself, send me one raw phone clip and I will return a finished Reel with clean Bangla or English captions, smooth side-framing, info cards, punch-in zooms, and balanced audio within 48 hours.
+>
+> - Single edited Reel (30 to 60s): 3,500 BDT
+> - Monthly 4-Reel pack: 12,000 BDT/mo
+>
+> Send one raw clip link and I will cut a free 8-second preview first. Pay via bKash or Nagad only if you love it.
+> Catalogue: https://ikarusops.github.io/IKARUSMotion/catalogue.html
+
+**Global Founders / Creators (Payoneer):**
+
+> Hey {{NAME}}, enjoyed your recent clip on {{TOPIC}}.
+>
+> If you want raw phone recordings turned into clean Reels with synced captions, side-split info cards, face-centered zoom beats, and mastered audio, I handle the full edit in 48 hours ($35 single, or $120/mo for 4 Reels).
+>
+> Drop one raw clip and I will send back a free 8-second edited preview first. Pay via Payoneer only if it fits your bar.
+> Samples: https://ikarusops.github.io/IKARUSMotion/catalogue.html
+

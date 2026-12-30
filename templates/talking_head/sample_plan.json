@@ -1,0 +1,130 @@
+{
+  "project": "ikarus_talking_head_demo",
+  "aspect": "16:9",
+  "fps": 30,
+  "duration": 16.0,
+  "enhance": "low",
+  "brand": {
+    "bg": "#070709",
+    "surface": "#0E0E13",
+    "white": "#FFFFFF",
+    "muted": "#A8A8B3",
+    "accent": "#E61E32",
+    "accent_text": "#FF5B6B"
+  },
+  "segments": [
+    {
+      "id": "hook_split",
+      "start": 0.0,
+      "end": 2.6,
+      "layout": "split_compare",
+      "card_type": "before_after",
+      "tag": "SPLIT COMPARISON",
+      "title": "Raw phone clip to client-ready Reel.",
+      "subtitle": "",
+      "left_label": "RAW PHONE CLIP",
+      "right_label": "IKARUS EDIT",
+      "sfx": "none"
+    },
+    {
+      "id": "intro_title",
+      "start": 2.6,
+      "end": 5.4,
+      "layout": "side_left_card",
+      "card_type": "title_lower_third",
+      "tag": "AUTO CAPTIONS + CARDS",
+      "title": "Talking-Head Reels",
+      "subtitle": "একটি ফোন ক্লিপ থেকে পূর্ণাঙ্গ রিল",
+      "sfx": "swoosh"
+    },
+    {
+      "id": "hero_card",
+      "start": 5.4,
+      "end": 8.0,
+      "layout": "side_right_card",
+      "card_type": "hero_icon",
+      "tag": "CLEAN AUDIO + MOTION",
+      "title": "Crisp Voice. Zero Clutter.",
+      "subtitle": "Side-framing flips smoothly so graphics never cover your face.",
+      "icon": "mic",
+      "sfx": "swoosh"
+    },
+    {
+      "id": "zoom_emphasis",
+      "start": 8.0,
+      "end": 10.4,
+      "layout": "punch_zoom_keyword",
+      "card_type": "big_keyword",
+      "tag": "SMART PUNCH-IN",
+      "keyword": "48 HOURS",
+      "subtitle": "Face-centered zoom on key spoken moments",
+      "sfx": "swoosh"
+    },
+    {
+      "id": "checklist_recap",
+      "start": 10.4,
+      "end": 13.4,
+      "layout": "side_left_card",
+      "card_type": "icon_list",
+      "tag": "INCLUDED IN EVERY EDIT",
+      "title": "What You Get",
+      "bullets": [
+        "Accurate Bangla & English captions",
+        "Info cards timed to your voice",
+        "Balanced music & clean audio"
+      ],
+      "sfx": "swoosh"
+    },
+    {
+      "id": "offer_outro",
+      "start": 13.4,
+      "end": 16.0,
+      "layout": "side_right_card",
+      "card_type": "stat_counter",
+      "tag": "FREE 8S PREVIEW FIRST",
+      "metric_value": "$35",
+      "metric_label": "3,500 BDT single edit  |  bKash or Payoneer",
+      "title": "IKARUS Motion",
+      "subtitle": "Send 1 raw clip. Pay only if you love it.",
+      "sfx": "swoosh"
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.2,
+      "end": 2.4,
+      "text": "Same clip. Smarter framing and timing.",
+      "highlight": "Smarter"
+    },
+    {
+      "start": 2.8,
+      "end": 5.2,
+      "text": "বাংলা এবং ইংরেজি ক্যাপশন একদম পরিষ্কার",
+      "highlight": "ক্যাপশন"
+    },
+    {
+      "start": 5.6,
+      "end": 7.8,
+      "text": "Side flips keep every card off your face.",
+      "highlight": "off your face"
+    },
+    {
+      "start": 8.2,
+      "end": 10.2,
+      "text": "Delivered ready to post in 48 hours.",
+      "highlight": "48 hours"
+    },
+    {
+      "start": 10.6,
+      "end": 13.2,
+      "text": "Built for coaches, doctors, and founders.",
+      "highlight": "founders"
+    },
+    {
+      "start": 13.6,
+      "end": 15.8,
+      "text": "Free 8s preview before you pay.",
+      "highlight": "Free 8s preview"
+    }
+  ]
+}

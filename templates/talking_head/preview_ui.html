@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IKARUS Talking-Head EDL Preview</title>
+<style>
+  :root {
+    --bg: #070709;
+    --surface: #111114;
+    --line: rgba(255, 255, 255, 0.12);
+    --text: #FFFFFF;
+    --muted: #A0A0AA;
+    --accent: #E61E32;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 20px;
+    line-height: 1.4;
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 18px;
+  }
+  .brand { font-weight: 700; font-size: 18px; }
+  .brand span { color: var(--accent); }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  button, label.file-btn {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button.primary { background: var(--accent); border-color: var(--accent); }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  video {
+    width: 100%;
+    border-radius: 8px;
+    background: #000000;
+    aspect-ratio: 16 / 9;
+  }
+  .row {
+    border: 1px solid var(--line);
+    border-left: 4px solid transparent;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #0B0B0E;
+  }
+  .row.active {
+    border-left-color: var(--accent);
+    background: #170C0F;
+  }
+  .row-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+  .time-btn {
+    font-family: monospace;
+    background: #1C1C22;
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  select, input[type="text"], input[type="number"] {
+    width: 100%;
+    background: #141419;
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  .full { grid-column: 1 / -1; }
+  .hint { color: var(--muted); font-size: 12px; margin-top: 8px; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand">IKARUS <span>Talking-Head</span> EDL Preview</div>
+    <div class="controls">
+      <label class="file-btn">Load Video<input id="vidFile" type="file" accept="video/*" hidden /></label>
+      <label class="file-btn">Load edl.json<input id="jsonFile" type="file" accept=".json" hidden /></label>
+      <button id="addSegBtn" type="button">+ New part at end</button>
+      <button id="exportBtn" class="primary" type="button">Download edl.json</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <video id="player" controls playsinline></video>
+      <p class="hint">The active segment under the playhead shows a red left edge. Tap any time badge to jump directly there.</p>
+    </div>
+    <div class="panel">
+      <div id="segList"></div>
+    </div>
+  </div>
+
+<script>
+  const LAYOUTS = ["full_speaker", "side_left_card", "side_right_card", "punch_zoom_keyword", "broll_cutaway", "split_compare"];
+  const CARDS = ["none", "title_lower_third", "hero_icon", "icon_list", "stat_counter", "quote_callout", "big_keyword", "before_after"];
+  let plan = {
+    project: "custom_talking_head",
+    aspect: "16:9",
+    fps: 30,
+    duration: 16.0,
+    enhance: "low",
+    segments: [
+      { id: "hook_split", start: 0, end: 2.6, layout: "split_compare", card_type: "before_after", title: "Raw clip to finished Reel.", subtitle: "", sfx: "none" },
+      { id: "part_2", start: 2.6, end: 6.0, layout: "side_left_card", card_type: "title_lower_third", title: "Your Headline", subtitle: "Bangla or English subtitle", sfx: "swoosh" }
+    ],
+    captions: []
+  };
+
+  const player = document.getElementById("player");
+  const segList = document.getElementById("segList");
+
+  function renderRows() {
+    segList.innerHTML = "";
+    plan.segments.forEach((seg, idx) => {
+      const div = document.createElement("div");
+      div.className = "row";
+      div.dataset.idx = String(idx);
+      const lOpts = LAYOUTS.map((l) => `<option value="${l}" ${seg.layout === l ? "selected" : ""}>${l}</option>`).join("");
+      const cOpts = CARDS.map((c) => `<option value="${c}" ${seg.card_type === c ? "selected" : ""}>${c}</option>`).join("");
+      div.innerHTML = `
+        <div class="row-head">
+          <button type="button" class="time-btn" data-jump="${seg.start}">${seg.start.toFixed(1)}s - ${seg.end.toFixed(1)}s</button>
+          <span style="font-size:12px;color:#A0A0AA;">${seg.id}</span>
+        </div>
+        <div class="fields">
+          <select data-k="layout">${lOpts}</select>
+          <select data-k="card_type">${cOpts}</select>
+          <input type="text" class="full" data-k="title" placeholder="Title or keyword" value="${(seg.title || seg.keyword || "").replace(/"/g, "&quot;")}" />
+          <input type="text" class="full" data-k="subtitle" placeholder="Subtitle (English or Bangla)" value="${(seg.subtitle || "").replace(/"/g, "&quot;")}" />
+        </div>`;
+      div.querySelector("[data-jump]").addEventListener("click", () => {
+        player.currentTime = Number(seg.start) || 0;
+      });
+      div.querySelectorAll("[data-k]").forEach((el) => {
+        el.addEventListener("input", () => {
+          const k = el.dataset.k;
+          seg[k] = el.value;
+          if (k === "title" && seg.card_type === "big_keyword") seg.keyword = el.value;
+        });
+      });
+      segList.appendChild(div);
+    });
+    highlightActive();
+  }
+
+  function highlightActive() {
+    const t = player.currentTime || 0;
+    document.querySelectorAll(".row").forEach((el) => {
+      const seg = plan.segments[Number(el.dataset.idx)];
+      el.classList.toggle("active", !!seg && t >= seg.start && t < seg.end);
+    });
+  }
+
+  player.addEventListener("timeupdate", highlightActive);
+  document.getElementById("vidFile").addEventListener("change", (e) => {
+    const f = e.target.files[0];
+    if (f) player.src = URL.createObjectURL(f);
+  });
+  document.getElementById("jsonFile").addEventListener("change", async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    plan = JSON.parse(await f.text());
+    renderRows();
+  });
+  document.getElementById("addSegBtn").addEventListener("click", () => {
+    const lastEnd = plan.segments.length ? plan.segments[plan.segments.length - 1].end : 0;
+    plan.segments.push({
+      id: `part_${plan.segments.length + 1}`,
+      start: Number(lastEnd.toFixed(1)),
+      end: Number((lastEnd + 3.0).toFixed(1)),
+      layout: "side_left_card",
+      card_type: "title_lower_third",
+      title: "New Card",
+      subtitle: "",
+      sfx: "swoosh"
+    });
+    plan.duration = Math.max(plan.duration || 0, lastEnd + 3.0);
+    renderRows();
+  });
+  document.getElementById("exportBtn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(plan, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "edl.json";
+    a.click();
+  });
+  renderRows();
+</script>
+</body>
+</html>

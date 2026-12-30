@@ -10,6 +10,7 @@ TARGETS = [
     ROOT / "templates/hyperframes_launch/config.json",
     ROOT / "templates/stickman_explainer/config.json",
     ROOT / "templates/stickman_explainer/script_explainer_18s.json",
+    ROOT / "templates/talking_head/sample_plan.json",
     ROOT / "voiceover/script_demo_24s.json",
     ROOT / "voiceover/voice_catalog.json",
     ROOT / "voiceover/VOICE_CASTING_MEMO.md",

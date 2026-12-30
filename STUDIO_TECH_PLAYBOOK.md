@@ -114,7 +114,7 @@ Live interactive catalogue with category filters (`All (14)`, `Videos & Hooks (7
 | **Web & Interactive 3D** | **Website + Video** | `$95` / `10,500 BDT` | 4 to 5 days | Free 1-screen mockup first |
 | **Web & Interactive 3D** | **Interactive 3D Banner** (`Three.js`) | `$80` / `9,000 BDT` | 5 to 7 days | Custom preview on request |
 | **Web & Interactive 3D** | **360 Showroom Tour + Admin** | `$220` / `25,000 BDT` | 7 to 14 days | Custom preview on request |
-| **Systems & 3D Studio** | **Talking-Head Cutout Reels** | `$35` / `3,500 BDT` | 48 hours | Custom preview on request |
+| **Systems & 3D Studio** | **Talking-Head Cutout Reels** | `$35` / `3,500 BDT` | 48 hours | `demo_talking_head.mp4` (new) |
 | **Systems & 3D Studio** | **Business System (Mini-ERP)** | `$190` / `22,000 BDT` | 7 to 14 days | Free 1-screen mockup first |
 | **Systems & 3D Studio** | **3D Brand Film or Character** (7-gate QA) | From `$90` / `10,000 BDT` | 5 to 10 days | Custom quote & preview |
 
@@ -279,4 +279,29 @@ Interactive property/showroom apps (`3D UI`, `360° Tour`, `Backend`, `Admin pan
 4. **Backend & Admin panel:** Wire room/inventory/booking state in a separate backend and client-owned admin view (`$0`/seat).
 - **Retainer/upsell fit:** Strong Phase 2 offer for real estate, interior designers, cafes, and showrooms (list on `docs/index.html` only after rendering 1 real sample).
 - **Immediate `$0` marketing win (use now on `@IKARUSmotion`):** Borrow the **split-screen transformation hook** (`Basic Wireframe / Static Post` on top or left vs. `Polished Studio Render / Live Interactive Site` on bottom or right) as an organic X/Reels format — high watch-through, mute-friendly, and directly proves craft without hype claims.
+
+---
+
+## 14. Automated Talking-Head Engine (`templates/talking_head/` — Motion Pilot Audit & Build)
+
+### A. Reality Check: Motion Pilot Desktop (`Anisur Rahman Pro`)
+- **What it actually is:** Commercial closed-source BD editor (Windows app, Android app, Premiere/AE plugins). `"Free Claude AI"` refers to sending a merged clip's `.srt` transcript to Claude to produce a structured JSON beat sheet (`timestamp -> layout -> card`), which the desktop preset engine then renders.
+- **Commercial positioning:** Most coaches, doctors, agencies, and founders do **not** want to buy and learn DIY editing software. We offer **done-for-you finished Reels** (`$35 / 3,500 BDT` single, `$120/mo / 12,000 BDT/mo` 4-Reel pack, free 8s preview from their raw phone clip first) at `$0` software cost.
+
+### B. 2026 Open-Source Reference Audit
+| Repo | License & Stars | Keep vs. Skip |
+|---|---|---|
+| `heygen-com/hyperframes` *(active)* | **Apache-2.0** (`116k`) | Core overlay doctrine (`rail-first, embed-scarce`) & Chromium/HarfBuzz Bangla shaping. |
+| `ArtCog/chatmonteur` | **MIT** (`11`) | Adopt **Plan Gate** (anti-strobing, drought, repeat-layout checks) & **File Gate** (`.qc.json`, A/V parity, audio levels, contact sheet). |
+| `wrg32786/aigent-talking-head` | **Apache-2.0** (`12`) | Reference for local Whisper + FFmpeg + Chrome phone-clip Reel presets. |
+| `Forward-Future/scarlet` | **MIT** (`2,252`) | Watch/optional GUI for long `10-30 min` Windows podcasts; skip for fast `30-90s` Reels. |
+| `CEOmarabha/talking-head-autoeditor` | **MIT** (`1`) | Reference for source-referenced artifact/lip-sync QA checks. |
+
+### C. Production Architecture (`templates/talking_head/`)
+1. **Ingest (`ingest.py`):** Merge-first FFmpeg normalization onto one CFR `30 fps` / `48 kHz` clock (`enhance=off|low|medium`), UTF-8 Bangla/English `.srt` parser, optional local `faster-whisper` (`<3 GB` VRAM int8 on RTX 3050 4GB), optional `OpenCV` face tracker (studio portrait fallback on CPU), and mastered audio (`voiceover.mixer` vocal chain + `-8.5 dB` sidechain ducking + 120 BPM groove + filtered air swooshes).
+2. **Schema & Plan Gate (`schema.py`):** Constrained Pydantic v2 EDL (`6` layouts: `full_speaker`, `side_left_card`, `side_right_card`, `punch_zoom_keyword`, `broll_cutaway`, `split_compare`; `7` card types: `title_lower_third`, `hero_icon`, `icon_list`, `stat_counter`, `quote_callout`, `big_keyword`, `before_after`).
+3. **Hybrid Compositor (`overlay.html` + `render.py`):** Smooth cubic-eased speaker side-framing / face-centered punch-in zoom / split-compare grade under transparent Chromium/HarfBuzz RGBA overlays (`Mukti` + `Lohit Bengali` for exact Bangla conjuncts; zero broken `drawtext` glyphs).
+4. **File Gate & Preview UI (`render.py` + `preview_ui.html`):** Exact A/V parity (`|v - a| <= 0.05s`), `volumedetect` checks, 6-panel QC contact sheet, `.qc.json`, and zero-dependency browser EDL editor mirroring Motion Pilot's modal UX.
+5. **Hardware allocation:** Runs fast on CPU/RTX 3050 4GB (`faster-whisper` int8, `RVM` HD real-time, `SAM 2.1 base-plus` 323 MB). Reserve RTX 3060 12GB only for `SAM 2.1 large` (898 MB) hair cutouts and `Real-ESRGAN` `High` upscaling.
+
 
