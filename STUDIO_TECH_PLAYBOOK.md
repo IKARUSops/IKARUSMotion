@@ -304,4 +304,28 @@ Interactive property/showroom apps (`3D UI`, `360° Tour`, `Backend`, `Admin pan
 4. **File Gate & Preview UI (`render.py` + `preview_ui.html`):** Exact A/V parity (`|v - a| <= 0.05s`), `volumedetect` checks, 6-panel QC contact sheet, `.qc.json`, and zero-dependency browser EDL editor mirroring Motion Pilot's modal UX.
 5. **Hardware allocation:** Runs fast on CPU/RTX 3050 4GB (`faster-whisper` int8, `RVM` HD real-time, `SAM 2.1 base-plus` 323 MB). Reserve RTX 3060 12GB only for `SAM 2.1 large` (898 MB) hair cutouts and `Real-ESRGAN` `High` upscaling.
 
+---
+
+## 15. Harness Engineering v2.0, Resolve/Premiere NLE Handoff & 2026 Market Benchmarks (Dec 2026)
+
+### A. DaVinci Resolve (21.1+) & Premiere Pro + Claude Integration Rules
+- **DaVinci Resolve Free (21.1+, Sept 2026):** Blackmagic moved **Python scripting AND native built-in MCP server to Studio-only (`$295`)**. Do **not** build `$0` pipelines on Resolve Python API or fragile Lua bridges (`flamexnreal/davinci-resolve-ai-bridge-mcp`, `emircbngl/davinci-resolve-mcp-free` exist if ever needed manually).
+- **Adobe Premiere Pro (2025-2026+):** No official Adobe MCP server yet; UXP is GA (25.6+) and CEP stops accepting new submissions Dec 2027 (removed Dec 2029). Community leader: `hetpatel-11/Adobe_Premiere_Pro_MCP` (MIT, 1,193 stars). *(Skip archived `leancoderkavy/premiere-pro-mcp`.)*
+- **Winning `$0` universal NLE handoff (`templates/talking_head/nle_export.py`):**
+  - Export **FCP7 XML (`xmeml` v5)** (native in **BOTH Resolve Free AND Premiere Pro 2020-2026+**; Premiere rejects modern FCPXML v1.10/1.11!) + **OpenTimelineIO (`Timeline.1` JSON)** + **ProRes 4444 straight alpha (`overlay_alpha.mov`, `yuva444p10le`)** + UTF-8 **`captions.srt`** + 48 kHz WAV + `README_IMPORT.txt`. Zero paid plugins, pixel-perfect baked HarfBuzz Bangla overlays on `V2`.
+
+### B. Harness Engineering Upgrades Applied (`templates/talking_head/` v2.0)
+Grounded in Anthropic (*Effective harnesses for long-running agents*, *Demystifying evals*, *Harness design*), OpenAI (*Harness engineering*), Martin Fowler's 2x2 Control Matrix, Philo Labs (*AgenticVBench* `arXiv:2605.27705`), and OpenMontage:
+1. **Shift-left validation:** `--validate-only` runs structural `probe_media` + `run_plan_gate_structured()` (structured `{code, severity, segment_id, message, fix_hint}`) + deterministic 0-100 `evaluate_plan()` rubric **before** FFmpeg/Playwright.
+2. **SHA-256 cached stages & `manifest.json` lineage:** `--work-dir` persists `01_normalized.mp4`, `02_face_track.json` (honest `source: opencv|fallback` provenance), `04_master_audio.wav`, and `manifest.json` (input/overlay/plan hashes, tool versions). Editing captions never re-encodes raw video.
+3. **Pre-render `--storyboard` gate & atomic writes:** Renders Frame-0 + every segment midpoint + outro in seconds before full encoding; writes canonical MP4/JSON/JPG via `.tmp.<pid>` + `os.replace()`.
+4. **Hardened File Gate:** Verifies `width`/`height`/`fps`/`codec=h264`/`pix_fmt=yuv420p`, exact A/V parity, **EBU R128 `-14 LUFS`** integrated loudness & true peak (`ebur128`), `blackdetect`, and full-coverage QC contact sheet.
+5. **20-case regression suite:** `tests/test_talking_head_harness.py` (5 golden + 15 adversarial cases, runs in `0.02s` on CPU).
+
+### C. 2026 Talking-Head Editing Market Anchors
+- **Global short-form (`<=60s`):** AI SaaS (`$15-$29/mo`), Fiverr/Upwork budget (`$5-$65/clip`, Fiverr adds `5.5% + $3.50` buyer fee under `$200`), mid-tier studios (`$50-$150/clip`, `$295-$1,500/mo`), boutique retainers (`$849-$3,000+/mo`). Direct reel URLs lift Upwork reply rates to **`15.25%`** (vs `6.95%` baseline).
+- **Local Bangladesh:** Belancer commodity (`300-1,500 BDT`), Dhaka public Reels (`from 1,500 BDT`), polished studio Reels (`2,500-8,000 BDT`), FB Growth retainers (`15,000-40,000 BDT/mo`).
+- **Our winning wedge:** **`$35 / 3,500 BDT`** (`2,500 BDT` promo floor) done-for-you talking-head Reels + **`$120/mo / 12,000 BDT/mo`** 4-Reel pack + optional editable Resolve Free / Premiere Pro NLE bundle, backed by **HarfBuzz Bangla captions**, **proof-first `broll_cutaway` spotlights**, **human-safe silence trimming**, **`9:16` platform safe zones**, and **`-14 LUFS` audio**.
+
+
 

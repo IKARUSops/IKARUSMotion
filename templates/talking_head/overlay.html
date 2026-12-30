@@ -285,6 +285,14 @@
     width: 0%;
     background: #E61E32;
   }
+
+  /* Platform safe-zone exclusions for 9:16 mobile UI chrome */
+  #stage.platform-reels #captionRail { bottom: 168px; padding: 0 92px 0 36px; }
+  #stage.platform-tiktok #captionRail { bottom: 190px; padding: 0 98px 0 36px; }
+  #stage.platform-shorts #captionRail { bottom: 175px; padding: 0 90px 0 36px; }
+  #stage.platform-reels #keywordLayer,
+  #stage.platform-tiktok #keywordLayer,
+  #stage.platform-shorts #keywordLayer { bottom: 268px; }
 </style>
 </head>
 <body>
@@ -380,6 +388,7 @@
     const stage = document.getElementById("stage");
     stage.style.width = (width || 1280) + "px";
     stage.style.height = (height || 720) + "px";
+    stage.className = plan.platform ? `platform-${plan.platform}` : "";
     if (plan.brand && plan.brand.accent) {
       document.getElementById("progressBar").style.background = plan.brand.accent;
     }
