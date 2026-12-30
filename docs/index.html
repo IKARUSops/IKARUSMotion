@@ -649,6 +649,7 @@
       <div class="nav-links">
         <a href="#top">Watch Demo</a>
         <a href="#services">Services &amp; Prices</a>
+        <a href="catalogue.html">Catalogue</a>
         <a href="#results">Why Us</a>
         <a href="#faq">FAQ</a>
       </div>
@@ -668,6 +669,7 @@
   <div class="mobile-menu" id="mobileMenu">
     <a class="mob-link" href="#top">Watch Demo</a>
     <a class="mob-link" href="#services">Services &amp; Prices</a>
+    <a class="mob-link" href="catalogue.html">Catalogue</a>
     <a class="mob-link" href="#results">Why Us</a>
     <a class="mob-link" href="#faq">FAQ</a>
     <div class="mobile-curr-row">
@@ -854,6 +856,18 @@
             </div>
           </div>
         </details>
+
+        <div class="upgrade-strip reveal" style="grid-template-columns:1fr; margin-top:16px;">
+          <div class="upgrade-card" style="background:#FFFFFF; border:1px solid rgba(20,20,24,0.12);">
+            <div>
+              <h3>Want to compare every format side by side?</h3>
+              <p>Filter all 14 video, web, 3D, and business system offers by goal, watch live proof clips, and switch USD or BDT pricing.</p>
+            </div>
+            <div class="upgrade-action">
+              <a class="btn btn-ink" href="catalogue.html" style="white-space:normal; text-align:center;">Browse 14-format catalogue</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1039,6 +1053,7 @@
         <div class="brief-row">
           <input class="brief-input" id="bizInput" type="text" placeholder="Your website, Facebook page, or business name (optional)" aria-label="Your website, Facebook page, or business name" />
         </div>
+        <p class="scope-hint" id="customScopeNote" hidden style="color:#FFFFFF; margin-top:10px; margin-bottom:2px;"></p>
         <p class="scope-hint" id="scopeHint">Share your product link or offer, plus whether you want English or Bangla voiceover.</p>
 
         <div class="end-actions">
@@ -1299,14 +1314,25 @@
       // 4. Inline Brief Builder (#order)
       const SCOPE_HINTS = {
         "Promo Video": "Share your product link or offer, plus whether you want English or Bangla voiceover.",
+        "3-Hook Ad Makeover": "Paste your current ad or offer link and tell us where you post (Reels, Shorts, or X).",
+        "Photo to 2.5D Moving Film": "Send 3 to 5 clear product or shop photos and your preferred call to action.",
         "Whiteboard Explainer": "Tell us the one problem your business solves. We will sketch the free preview first.",
+        "Faceless Shorts Pack": "Pick Whiteboard (B9), Pixel Theater (B7), or Retro TV (B3) and share your topic.",
+        "Story-Driven Ad": "Share your offer, 1 to 2 key numbers or points, and whether you need English or Bangla voiceover.",
         "Full Launch Film": "Paste your website, app, or product page link so we can capture real screens.",
+        "Custom Drawing Pack": "Describe the 5 illustrations or topics you want drawn and where you will post them.",
         "Website + Video": "Share your business name, Facebook page or current link, and your contact number.",
+        "Interactive 3D Banner": "Send product photos or a quick sketch of the hero object you want rotating on your site.",
+        "360 Showroom Tour + Admin": "Share how many rooms or zones you want shown and whether you need booking or inquiry leads.",
+        "Talking-Head Cutout Reels": "Share a link to 1 raw phone clip and let us know where you will post it.",
         "Business System": "Tell us what you track today (orders, stock, dues) and how many staff will use it.",
+        "3D Brand Film or Character": "Share reference images, style direction, and whether you need a video film or browser-ready 3D model.",
         "Monthly 4-Video Pack": "Tell us what you sell and where you post (X, Reels, YouTube, or Facebook).",
+        "Complete Digital Upgrade": "Share your current site or Facebook page and the 2 main tasks you want automated.",
       };
       const scopeChips = [...document.querySelectorAll(".scope-chip")];
       const scopeHint = document.getElementById("scopeHint");
+      const customScopeNote = document.getElementById("customScopeNote");
       const bizInput = document.getElementById("bizInput");
       const emailCta = document.getElementById("emailCta");
       const copyMsgBtn = document.getElementById("copyMsgBtn");
@@ -1316,7 +1342,17 @@
         return `Hi IKARUS Motion,\n\nI would like a free 8-second preview for: ${activeScope} (${activeCurr.toUpperCase()} pricing).\nBusiness / link: ${biz}\nNotes: `;
       }
       function syncOrder() {
+        const matchedChip = scopeChips.some((c) => c.dataset.scope === activeScope);
         scopeChips.forEach((c) => c.classList.toggle("active", c.dataset.scope === activeScope));
+        if (customScopeNote) {
+          if (matchedChip) {
+            customScopeNote.hidden = true;
+            customScopeNote.textContent = "";
+          } else {
+            customScopeNote.hidden = false;
+            customScopeNote.textContent = `Selected from catalogue: ${activeScope}`;
+          }
+        }
         scopeHint.textContent = SCOPE_HINTS[activeScope] || SCOPE_HINTS["Promo Video"];
         const subj = encodeURIComponent(`Free preview request - ${activeScope}`);
         const body = encodeURIComponent(buildMessage());
@@ -1346,12 +1382,13 @@
         setTimeout(() => { copyMsgBtn.textContent = "Copy Message"; }, 2400);
       });
 
-      // 5. Global Currency Switch (syncs every single toggle + price on page)
+      // 5. Global Currency Switch (syncs every toggle + price + localStorage)
       const currButtons = [...document.querySelectorAll(".curr-btn")];
       const priceEls = [...document.querySelectorAll("[data-usd][data-bdt]")];
 
       function setCurrency(curr) {
         activeCurr = curr === "bdt" ? "bdt" : "usd";
+        try { localStorage.setItem("ikarus_curr", activeCurr); } catch {}
         currButtons.forEach((b) => {
           const on = b.dataset.curr === activeCurr;
           b.classList.toggle("active", on);
@@ -1367,8 +1404,18 @@
       }
       currButtons.forEach((b) => b.addEventListener("click", () => setCurrency(b.dataset.curr)));
 
-      // Initial render sync
-      setCurrency("usd");
+      // Read ?scope= from catalogue deep links before initial sync
+      const urlScope = (new URLSearchParams(window.location.search).get("scope") || "").trim();
+      if (urlScope) {
+        activeScope = urlScope;
+      }
+
+      // Initial render sync (respect persisted currency from catalogue)
+      let savedCurr = "usd";
+      try {
+        if (localStorage.getItem("ikarus_curr") === "bdt") savedCurr = "bdt";
+      } catch {}
+      setCurrency(savedCurr);
     })();
   </script>
 </body>

@@ -97,20 +97,28 @@ Synthesized from the **10-step Three.js Lighthouse upgrade** (`PBR`, `stone`, `f
 
 ---
 
-## 5. Updated Studio Offerings (Designed for Repeat Clients)
+## 5. Updated 14-Offer Studio Catalogue (`docs/catalogue.html`)
 
-| Offer | Rate (USD / BDT) | Turnaround | Repeat / Retainer Hook |
-|---|---|---|---|
-| **Launch Video Teaser** | `$25` / `2,500 BDT` | 48 hours | First win; upgrades into Website + Video Pack or Content Retainer |
-| **Whiteboard / Stickman Explainer** | `$35` / `3,500 BDT` | 48 hours | Monthly YouTube / Reels explainer series (`4x/mo` retainer!) |
-| **VO-First Editorial Explainer** (Vox-style pacing) | `$45` / `4,800 BDT` | 72 hours | Style-locked collage/chart storytelling + CC0 SFX + Bangla/English VO |
-| **Custom Code-Drawn Art Pack** (`claude-drawing`) | `$30` / `3,200 BDT` | 48 hours | 5 bespoke illustrations + draw-on animation for sites, ads & posts |
-| **Full Launch Film (5-Act)** | `$50` / `5,000 BDT` | 48 hours | Real UI capture, cursor choreography, voiceover ducking |
-| **Interactive 3D Web Hero Add-On** (`Three.js`) | `$80` / `9,000 BDT` | 5 to 7 days | 12-pass WebGL hero + mobile fallback poster; drives Care Retainer |
-| **Website + Video Launch Pack** | `$95` / `10,500 BDT` | 4 to 5 days | Core SMB conversion pack + WhatsApp leads |
-| **Mini-ERP / Business Ops Tool** | `$190` / `22,000 BDT` | 7 to 14 days | `$0/seat` ownership -> System Care Retainer (`$30/mo`) |
-| **Complete Digital Upgrade** | `$290` / `32,000 BDT` | 14 to 21 days | Site + 30s film + 2-module ERP + 30-day launch care |
-| **Monthly Content & Explainer Retainer** | `$120/mo` / `12,000 BDT/mo` | Weekly | 4 short videos (launch, whiteboard, or Vox-style) + site updates |
+Live interactive catalogue with category filters (`All (14)`, `Videos & Hooks (7)`, `Web & Interactive 3D (4)`, `Systems & 3D Studio (3)`), search, `localStorage`-synced `USD | BDT` pricing toggle, playable `<dialog>` video modal, and `?scope=...#order` deep links back to `docs/index.html`.
+
+| Category | Offer | Rate (USD / BDT) | Turnaround | Proof Status |
+|---|---|---|---|---|
+| **Videos & Hooks** | **Promo Video** | From `$25` / `2,500 BDT` | 48 hours | `demo_hyperframes_launch.mp4` |
+| **Videos & Hooks** | **3-Hook Ad Makeover** | `$25` / `2,500 BDT` | 24 to 48 hours | `demo_3hook_makeover.mp4` (new) |
+| **Videos & Hooks** | **Photo to 2.5D Moving Film** | `$35` / `3,500 BDT` | 48 hours | `demo_photo_to_25d.mp4` (new) |
+| **Videos & Hooks** | **Whiteboard Explainer** | `$35` / `3,500 BDT` | 48 hours | `demo_stickman_explainer.mp4` |
+| **Videos & Hooks** | **Faceless Shorts Pack** (`B9`/`B7`/`B3`) | `$35` / `3,500 BDT` | 48 hours | `demo_shorts_styles.mp4` (new) |
+| **Videos & Hooks** | **Story-Driven Ad** (VO-first pacing) | `$45` / `4,800 BDT` | 72 hours | Custom preview on request |
+| **Videos & Hooks** | **Full Launch Film** | `$50` / `5,000 BDT` | 48 hours | `demo_launch_16x9.mp4` |
+| **Web & Interactive 3D** | **Custom Drawing Pack** (`claude-drawing`) | `$30` / `3,200 BDT` | 48 hours | Custom preview on request |
+| **Web & Interactive 3D** | **Website + Video** | `$95` / `10,500 BDT` | 4 to 5 days | Free 1-screen mockup first |
+| **Web & Interactive 3D** | **Interactive 3D Banner** (`Three.js`) | `$80` / `9,000 BDT` | 5 to 7 days | Custom preview on request |
+| **Web & Interactive 3D** | **360 Showroom Tour + Admin** | `$220` / `25,000 BDT` | 7 to 14 days | Custom preview on request |
+| **Systems & 3D Studio** | **Talking-Head Cutout Reels** | `$35` / `3,500 BDT` | 48 hours | Custom preview on request |
+| **Systems & 3D Studio** | **Business System (Mini-ERP)** | `$190` / `22,000 BDT` | 7 to 14 days | Free 1-screen mockup first |
+| **Systems & 3D Studio** | **3D Brand Film or Character** (7-gate QA) | From `$90` / `10,000 BDT` | 5 to 10 days | Custom quote & preview |
+
+*(Bundles shown inside `docs/catalogue.html`: **Monthly 4-Video Pack** at `$120 / mo` / `12,000 BDT / mo`, and **Complete Digital Upgrade** at `$290` / `32,000 BDT`.)*
 
 ---
 
