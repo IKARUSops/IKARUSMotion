@@ -1,0 +1,170 @@
+<template id="s2">
+  <style>
+    #root {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background-color: #F7F5F0;
+      background-image: radial-gradient(rgba(20, 20, 24, 0.1) 1.4px, transparent 1.4px);
+      background-size: 26px 26px;
+      color: #141418;
+      padding: 62px 84px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: "Liberation Sans", "DejaVu Sans", sans-serif;
+    }
+    .s2-kicker {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #C41628;
+      margin-bottom: 14px;
+    }
+    .s2-head {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .s2-sans {
+      font-size: 56px;
+      font-weight: 700;
+      color: #141418;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+    }
+    .s2-serif {
+      font-family: "Liberation Serif", "DejaVu Serif", Georgia, serif;
+      font-style: italic;
+      font-size: 68px;
+      font-weight: 400;
+      color: #C41628;
+      line-height: 1.0;
+    }
+    .s2-chart {
+      margin: 18px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+    .s2-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .s2-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .s2-lbl {
+      font-size: 28px;
+      font-weight: 700;
+      color: #141418;
+    }
+    .s2-val {
+      font-size: 46px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .s2-val.muted { color: #4C4C56; }
+    .s2-val.red { color: #C41628; }
+    .s2-track {
+      width: 100%;
+      height: 54px;
+      border-radius: 10px;
+      background: rgba(20, 20, 24, 0.08);
+      overflow: hidden;
+    }
+    .s2-fill {
+      height: 100%;
+      border-radius: 10px;
+      transform-origin: left center;
+    }
+    .s2-fill.jargon {
+      width: 16%;
+      background: #6A6A76;
+    }
+    .s2-fill.plain {
+      width: 92%;
+      background: #C41628;
+    }
+    .s2-foot-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 18px;
+      border-top: 2px solid rgba(20, 20, 24, 0.14);
+    }
+    .s2-foot {
+      font-size: 21px;
+      color: #4C4C56;
+      font-weight: 600;
+    }
+    .s2-pill {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: #141418;
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: 700;
+    }
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1280" data-height="720" data-duration="4">
+    <div id="s2-top">
+      <div class="s2-kicker">The Numbers</div>
+      <div class="s2-head">
+        <div class="s2-sans">Plain stories convert</div>
+        <div class="s2-serif">6x better.</div>
+      </div>
+    </div>
+
+    <div class="s2-chart">
+      <div class="s2-row" id="s2-r1">
+        <div class="s2-label-row">
+          <div class="s2-lbl">Dense jargon copy</div>
+          <div class="s2-val muted" id="s2-v1">2.1%</div>
+        </div>
+        <div class="s2-track">
+          <div class="s2-fill jargon" id="s2-b1"></div>
+        </div>
+      </div>
+
+      <div class="s2-row" id="s2-r2">
+        <div class="s2-label-row">
+          <div class="s2-lbl">Plain visual story</div>
+          <div class="s2-val red" id="s2-v2">12.9%</div>
+        </div>
+        <div class="s2-track">
+          <div class="s2-fill plain" id="s2-b2"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s2-foot-wrap" id="s2-foot">
+      <div class="s2-foot">2026 landing-page conversion benchmark &middot; Plain vs. jargon copy</div>
+      <div class="s2-pill">5th to 7th grade reading level</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s2-top", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.04);
+      tl.fromTo("#s2-r1", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: "power2.out" }, 0.16);
+      tl.fromTo("#s2-b1", { scaleX: 0 }, { scaleX: 1, duration: 0.65, ease: "power3.out" }, 0.24);
+      tl.fromTo("#s2-r2", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: "power2.out" }, 0.42);
+      tl.fromTo("#s2-b2", { scaleX: 0 }, { scaleX: 1, duration: 1.05, ease: "power3.out" }, 0.52);
+      tl.fromTo("#s2-v2", { scale: 0.9 }, { scale: 1.05, duration: 0.22, yoyo: true, repeat: 1, ease: "power2.out" }, 1.48);
+      tl.fromTo("#s2-foot", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.38, ease: "power2.out" }, 0.55);
+      tl.to("#s2-top, #s2-r1, #s2-r2, #s2-foot", { opacity: 0, y: -16, duration: 0.28, ease: "power2.in" }, 3.68);
+      const SLOT_DURATION = 4;
+      tl.to({}, { duration: SLOT_DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s2"] = tl;
+    })();
+  </script>
+</template>

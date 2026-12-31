@@ -1,0 +1,145 @@
+<template id="s1">
+  <style>
+    #root {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #070709;
+      padding: 58px 72px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 44px;
+      align-items: center;
+      font-family: "Liberation Sans", "DejaVu Sans", sans-serif;
+    }
+    .s1-left {
+      position: relative;
+      z-index: 2;
+    }
+    .s1-kicker {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #FF5B6B;
+      margin-bottom: 22px;
+    }
+    .s1-sans {
+      font-size: 56px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+    }
+    .s1-serif {
+      font-family: "Liberation Serif", "DejaVu Serif", Georgia, serif;
+      font-style: italic;
+      font-size: 72px;
+      font-weight: 400;
+      color: #E61E32;
+      line-height: 1.02;
+      margin-top: 4px;
+    }
+    .s1-rule {
+      width: 112px;
+      height: 5px;
+      border-radius: 3px;
+      background: #E61E32;
+      margin: 26px 0 22px;
+      transform-origin: left center;
+    }
+    .s1-sub {
+      font-size: 24px;
+      color: #D4D4DE;
+      line-height: 1.42;
+      max-width: 520px;
+    }
+    .s1-right {
+      position: relative;
+      height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .s1-disk {
+      position: absolute;
+      width: 436px;
+      height: 436px;
+      border-radius: 50%;
+      background: #E61E32;
+      top: 50%;
+      left: 50%;
+      margin-top: -218px;
+      margin-left: -218px;
+    }
+    .s1-photo-wrap {
+      position: relative;
+      z-index: 2;
+      width: 486px;
+      height: 312px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 3px solid #F7F5F0;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
+      background: #111114;
+    }
+    .s1-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(1) contrast(1.22);
+    }
+    .s1-timeline {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      bottom: 44px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .s1-prog {
+      width: 100%;
+      height: 100%;
+      background: #E61E32;
+      transform-origin: left center;
+    }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1280" data-height="720" data-duration="4">
+    <div class="s1-left" id="s1-left">
+      <div class="s1-kicker">Story-Driven Ad &middot; 01</div>
+      <div class="s1-sans" id="s1-sans">Why good products</div>
+      <div class="s1-serif" id="s1-serif">stay invisible.</div>
+      <div class="s1-rule" id="s1-rule"></div>
+      <div class="s1-sub" id="s1-sub">Most ads list features. Buyers remember a clear story.</div>
+    </div>
+    <div class="s1-right">
+      <div class="s1-disk" id="s1-disk"></div>
+      <div class="s1-photo-wrap" id="s1-photo-wrap">
+        <img class="s1-photo" id="s1-photo" src="assets/studio_desk.jpg" alt="" />
+      </div>
+    </div>
+    <div class="s1-timeline"><div class="s1-prog" id="s1-prog"></div></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      // Frame-0 visible hook headline for crisp autoplay thumbnails
+      tl.fromTo("#s1-sans", { y: 0 }, { y: -4, duration: 0.55, ease: "power2.out" }, 0.05);
+      tl.fromTo("#s1-serif", { opacity: 0.92, y: 12 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.08);
+      tl.fromTo("#s1-rule", { scaleX: 0.25 }, { scaleX: 1, duration: 0.55, ease: "power3.out" }, 0.14);
+      tl.fromTo("#s1-sub", { opacity: 0.78, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.22);
+      tl.fromTo("#s1-disk", { scale: 0.88, opacity: 0.9 }, { scale: 1.04, opacity: 1, duration: 3.4, ease: "power1.out" }, 0.0);
+      tl.fromTo("#s1-photo-wrap", { scale: 0.96, y: 12 }, { scale: 1.0, y: -6, duration: 3.4, ease: "power1.out" }, 0.0);
+      tl.fromTo("#s1-photo", { scale: 1.02 }, { scale: 1.08, duration: 4.0, ease: "none" }, 0.0);
+      tl.fromTo("#s1-prog", { scaleX: 0.04 }, { scaleX: 1.0, duration: 3.9, ease: "none" }, 0.0);
+      tl.to("#s1-left, #s1-photo-wrap, #s1-disk", { opacity: 0, y: -18, duration: 0.3, ease: "power2.in" }, 3.66);
+      const SLOT_DURATION = 4;
+      tl.to({}, { duration: SLOT_DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s1"] = tl;
+    })();
+  </script>
+</template>

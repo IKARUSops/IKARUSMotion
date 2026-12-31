@@ -1,0 +1,156 @@
+<template id="s3">
+  <style>
+    #root {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #0C0C10;
+      padding: 60px 72px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 48px;
+      align-items: center;
+      font-family: "Liberation Sans", "DejaVu Sans", sans-serif;
+    }
+    .s3-collage {
+      position: relative;
+      height: 500px;
+    }
+    .s3-card {
+      position: absolute;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #14141A;
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.62);
+    }
+    .s3-card.back {
+      top: 28px;
+      left: 0;
+      width: 430px;
+      height: 274px;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      transform: rotate(-2deg);
+    }
+    .s3-card.front {
+      bottom: 24px;
+      right: 6px;
+      width: 452px;
+      height: 288px;
+      border: 2px solid rgba(255, 255, 255, 0.24);
+      border-top: 5px solid #E61E32;
+      transform: rotate(1.5deg);
+    }
+    .s3-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .s3-card-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      background: rgba(7, 7, 9, 0.88);
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .s3-kicker {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #FF5B6B;
+      margin-bottom: 16px;
+    }
+    .s3-sans {
+      font-size: 54px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+    }
+    .s3-serif {
+      font-family: "Liberation Serif", "DejaVu Serif", Georgia, serif;
+      font-style: italic;
+      font-size: 68px;
+      font-weight: 400;
+      color: #E61E32;
+      line-height: 1.02;
+      margin-bottom: 30px;
+    }
+    .s3-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .s3-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: #14141A;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 23px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+    .s3-check {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #117A38;
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1280" data-height="720" data-duration="4">
+    <div class="s3-collage">
+      <div class="s3-card back" id="s3-back">
+        <img src="assets/web_showcase.jpg" alt="" />
+        <div class="s3-card-tag">Website</div>
+      </div>
+      <div class="s3-card front" id="s3-front">
+        <img src="assets/erp_dashboard.jpg" alt="" />
+        <div class="s3-card-tag">Dashboard</div>
+      </div>
+    </div>
+    <div id="s3-right">
+      <div class="s3-kicker">Built to Convert</div>
+      <div class="s3-sans">Real screens,</div>
+      <div class="s3-serif">zero filler.</div>
+      <div class="s3-list">
+        <div class="s3-item" id="s3-i1"><span class="s3-check">&#10003;</span><span>Animated data &amp; charts</span></div>
+        <div class="s3-item" id="s3-i2"><span class="s3-check">&#10003;</span><span>English or Bangla voiceover</span></div>
+        <div class="s3-item" id="s3-i3"><span class="s3-check">&#10003;</span><span>Balanced music &amp; clean captions</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s3-back", { x: -34, y: 12, opacity: 0 }, { x: 0, y: -12, opacity: 1, duration: 0.65, ease: "power3.out" }, 0.08);
+      tl.to("#s3-back", { x: -10, y: -22, duration: 2.88, ease: "none" }, 0.74);
+      tl.fromTo("#s3-front", { x: 36, y: 28, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.2);
+      tl.to("#s3-front", { x: 8, y: 12, duration: 2.8, ease: "none" }, 0.9);
+      tl.fromTo("#s3-right", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.06);
+      tl.fromTo("#s3-i1", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.36, ease: "power2.out" }, 0.32);
+      tl.fromTo("#s3-i2", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.36, ease: "power2.out" }, 0.56);
+      tl.fromTo("#s3-i3", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.36, ease: "power2.out" }, 0.8);
+      tl.to("#s3-back, #s3-front, #s3-right", { opacity: 0, y: -18, duration: 0.28, ease: "power2.in" }, 3.68);
+      const SLOT_DURATION = 4;
+      tl.to({}, { duration: SLOT_DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s3"] = tl;
+    })();
+  </script>
+</template>

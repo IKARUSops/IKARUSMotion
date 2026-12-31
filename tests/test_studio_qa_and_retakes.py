@@ -121,6 +121,7 @@ class VideoQATests(unittest.TestCase):
             ("templates/hyperframes_launch", 4),
             ("templates/stickman_explainer", 4),
             ("templates/variety_showreel", 8),
+            ("templates/story_driven_ad", 4),
         ):
             res = video_qa.preflight_hyperframes_dir(REPO_ROOT / rel)
             self.assertTrue(res["passed"], msg=f"{rel} failed preflight: {res['findings']}")

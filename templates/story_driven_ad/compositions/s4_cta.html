@@ -1,0 +1,114 @@
+<template id="s4">
+  <style>
+    #root {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #070709;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 64px 80px;
+      font-family: "Liberation Sans", "DejaVu Sans", sans-serif;
+    }
+    .s4-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.24;
+    }
+    .s4-scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(7, 7, 9, 0.56) 0%, rgba(7, 7, 9, 0.92) 82%);
+    }
+    .s4-content {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+    }
+    .s4-brand {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-bottom: 26px;
+    }
+    .s4-brand span { color: #E61E32; }
+    .s4-sans {
+      font-size: 56px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+    .s4-serif {
+      font-family: "Liberation Serif", "DejaVu Serif", Georgia, serif;
+      font-style: italic;
+      font-size: 76px;
+      font-weight: 400;
+      color: #E61E32;
+      line-height: 1.04;
+      margin-top: 2px;
+    }
+    .s4-price {
+      margin: 34px auto 26px;
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background: #14141A;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 24px;
+      font-weight: 700;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+    }
+    .s4-bar {
+      font-size: 22px;
+      font-weight: 600;
+      color: #D4D4DE;
+      letter-spacing: 0.01em;
+    }
+    .s4-rule {
+      width: 140px;
+      height: 5px;
+      border-radius: 3px;
+      background: #E61E32;
+      margin: 0 auto 24px;
+    }
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1280" data-height="720" data-duration="4">
+    <img class="s4-bg" id="s4-bg" src="assets/cta_backdrop.jpg" alt="" />
+    <div class="s4-scrim"></div>
+    <div class="s4-content">
+      <div class="s4-brand" id="s4-brand">IKARUS <span>MOTION</span></div>
+      <div class="s4-sans" id="s4-l1">Turn your offer into a</div>
+      <div class="s4-serif" id="s4-l2">story people buy.</div>
+      <div class="s4-price" id="s4-price">Story-Driven Ad &middot; $45 USD / 4,800 BDT &middot; 72h delivery</div>
+      <div class="s4-rule" id="s4-rule"></div>
+      <div class="s4-bar" id="s4-bar">ikarusops.github.io/IKARUSMotion &middot; Free 8s preview first</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s4-bg", { scale: 1.0 }, { scale: 1.08, duration: 4.0, ease: "none" }, 0.0);
+      tl.fromTo("#s4-brand", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 0.06);
+      tl.fromTo("#s4-l1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.14);
+      tl.fromTo("#s4-l2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.42, ease: "power3.out" }, 0.24);
+      tl.fromTo("#s4-price", { opacity: 0, scale: 0.94, y: 12 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.42);
+      tl.fromTo("#s4-rule", { scaleX: 0.15, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.52);
+      tl.fromTo("#s4-bar", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.38, ease: "power2.out" }, 0.58);
+      const SLOT_DURATION = 4;
+      tl.to({}, { duration: SLOT_DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s4"] = tl;
+    })();
+  </script>
+</template>
