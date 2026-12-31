@@ -23,9 +23,9 @@
 
 ## 3. Media & Compute Routing
 - **Images / Cutouts / SVGs:** Nano Banana 3 (`0` Flow credits) / Paid API if Strict NDA
-- **Video Plates (if needed):** Google Flow Veo 3.1 Lite / Omni Flash 1.2 (`1080p` upscale, watermark OFF in BD)
-- **Music / SFX:** Flow Music (Lyria 4 stem-edited bed) / `openverse_sfx.py` / `b-audio-library` (zero synthetic pop/chime/typing SFX)
-- **Heavy Compute:** Colab L4 (`24 GB`, Drive mounted) / RTX 3060 12GB (`Qwen3-TTS`, `WhisperX`, `MODNet`/`BiRefNet`, `Blender OPTIX`)
+- **Video Plates (if needed):** Google Flow Veo 3.1 Lite / Omni Flash 1.2 (`10` cr/clip on Pro; draft carefully; `1080p` upscale `<=10s` = `0` cr; no `4K` upscale; watermark OFF in BD)
+- **Music / SFX:** Flow Music `Plus` (Lyria 4 stem-edited bed) / `openverse_sfx.py` / `b-audio-library` (zero synthetic pop/chime/typing SFX)
+- **Heavy Compute:** Colab L4/T4 (`200` CCUs/mo on Pro, Drive mounted; disconnect after batch) / RTX 3060 12GB (`Qwen3-TTS`, `WhisperX`, `MODNet`/`BiRefNet`, `Blender OPTIX`)
 
 ## 4. QA Sign-Off Gate (Fresh-Context Critic Required)
 - [ ] **Web (`/jury`):** `1280x900`, `1280x720`, `390x844`, `320px` overflow = 0, LCP/CLS OK, focus-visible, `prefers-reduced-motion`, `deslop` diff clean.

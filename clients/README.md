@@ -14,7 +14,7 @@ clients/
 ```
 
 ## Storage Rule (Keep Git Light)
-Never commit large raw footage, WAV masters, `.blend` files, or multi-GB `.mp4` deliverables into git. Store heavy files inside the **20 TB Google Drive** vault:
+Never commit large raw footage, WAV masters, `.blend` files, or multi-GB `.mp4` deliverables into git. Store heavy files inside the **5 TB Google Drive** vault:
 
 ```text
 Google Drive / IKARUS_Clients / <client-slug> /

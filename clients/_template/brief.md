@@ -6,7 +6,7 @@
 - **Payment Rail:** `Payoneer` | `Fiverr` | `bKash` | `Nagad`
 - **Deadline:** `YYYY-MM-DD`
 - **NDA / Privacy Tier:** `Standard` | `Strict NDA` *(if Strict NDA: do NOT upload client files to consumer Flow web UI or Free API; use Paid API tier + local/Colab)*
-- **20 TB Google Drive Folder:** `<paste link>`
+- **5 TB Google Drive Folder:** `<paste link>`
 
 ---
 

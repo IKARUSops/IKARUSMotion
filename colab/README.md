@@ -1,18 +1,23 @@
-# Google Colab L4 GPU Studio Guide (1,000 CCUs/mo)
+# Google Colab L4/T4 GPU Studio Guide (200 CCUs/mo on Google AI Pro)
 
-> Your **Google AI Ultra (5x)** subscription includes **1,000 Colab compute units/month** (confirmed available in Bangladesh) with **up to 24h continuous background execution**, Ubuntu 24.04, Python 3.13, built-in Antigravity CLI, and `google-colab-cli`. Use **L4 (`24 GB` VRAM, Ada Lovelace RT cores)** as the studio default so you never have to wait for the RTX 3060 12GB PC.
+> Your **Google AI Pro (`$19.99/mo`)** subscription includes **200 Colab compute units/month** (confirmed available in Bangladesh; locked to the **primary subscriber `@gmail.com`**, not family members). Check live units under `Runtime -> View resources` or via `colab usage`. Use **T4 (`16 GB`)** for Whisper/Depth to stretch credits and **L4 (`24 GB`, Ada Lovelace RT cores)** for TTS, matting, and Blender OPTIX renders.
 
 ## 1. Monthly Compute Budget (Watch `Runtime -> View resources`)
 *Unused CCUs expire after **90 days**. Burn rates fluctuate dynamically; check live usage inside Colab.*
-- **L4 (`24 GB` VRAM, ~53 GiB RAM) [RECOMMENDED]:** `~1.5-2.0 CU/hr` -> **`~500-660 hrs/mo`**
-- **T4 (`16 GB` VRAM):** `~1.1-1.8 CU/hr` -> `~550-900 hrs/mo`
-- **A100 (`40/80 GB` VRAM):** `~5.3-8.9 CU/hr` -> `~110-185 hrs/mo` *(no RT cores; use `CUDA`, not `OPTIX`, for Blender)*
+- **L4 (`24 GB` VRAM, ~53 GiB RAM) [DEFAULT FOR TTS / MATTING / BLENDER]:** `~1.5-2.0 CU/hr` -> **`~100-130 hrs/mo`**
+- **T4 (`16 GB` VRAM) [BUDGET SAVER FOR WHISPER / DEPTH]:** `~1.1-1.8 CU/hr` -> **`~110-186 hrs/mo`**
+- **A100 (`40/80 GB` VRAM):** `~5.3-8.9 CU/hr` -> **`~22-38 hrs/mo`** *(no RT cores; use `CUDA`, not `OPTIX`, for Blender)*
+
+### Pro Credit Conservation & Access Rule
+- Always run **`Runtime -> Disconnect and delete runtime`** the moment a batch job finishes writing to Google Drive (leaving an idle L4 open burns credits fast).
+- Route lightweight jobs (`WhisperX`, `faster-whisper`, `Depth Anything V2 Small`) to **T4**; keep **L4** for emotional TTS, `BiRefNet`/`MODNet` matting, and single-scene Blender checks.
+- Offload multi-hour Blender animations to the local **RTX 3060 12GB** PC once set up.
 
 ## 2. Strict ToS Rules (Keep Your Account Safe)
 - **ALLOWED:** Commercial batch inference, TTS voice generation, WhisperX transcription, matting, depth maps, and headless Blender frame renders saved straight to Google Drive.
 - **BANNED:** 24/7 live web servers, customer-facing APIs/webhooks, persistent tunnels (`ngrok`, Cloudflare Tunnel), and crypto mining. Always disconnect when a batch finishes.
 
-## 3. Mount 20 TB Google Drive First (Zero Lost Renders)
+## 3. Mount 5 TB Google Drive First (Zero Lost Renders)
 ```python
 from google.colab import drive
 drive.mount('/content/drive')

@@ -47,7 +47,7 @@ Always clone and audit third-party skills in `/tmp/skill_audit/` (verify `LICENS
 | [`agentnativeinc/v2`](https://github.com/agentnativeinc/v2) | MIT | Local Git-like video version control and timed browser diffs |
 | [`ManimCommunity/manim`](https://github.com/ManimCommunity/manim) & [`librosa/librosa`](https://github.com/librosa/librosa) | MIT / ISC | Technical/math diagram explainers + audio beat/onset detection |
 
-*(Paid **Google AI Ultra 5x** tools (Flow Veo/Omni, Flow Music Lyria 4 stems, Nano Banana 3 RGBA/SVG/depth, Colab L4 1,000 CCUs/mo, 20 TB Drive, Gemini Notebook, Android Studio) are routed inside [`STUDIO_OS_PLAN.md`](../STUDIO_OS_PLAN.md).)*
+*(Included **Google AI Pro** tools (Flow `1,000/mo + 50/day`, Flow Music `Plus` `10,000/mo` Lyria 4 stems, Nano Banana 3 RGBA/SVG/depth, Colab L4/T4 `200` CCUs/mo, `5 TB` Drive, Gemini Notebook `300` sources, Android Studio) are routed inside [`STUDIO_OS_PLAN.md`](../STUDIO_OS_PLAN.md).)*
 
 ---
 
