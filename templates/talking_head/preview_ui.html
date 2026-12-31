@@ -103,14 +103,41 @@
     padding: 6px 8px;
     font-size: 13px;
   }
+  textarea {
+    width: 100%;
+    min-height: 92px;
+    background: #141419;
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    resize: vertical;
+  }
+  .planner {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .planner h2 { font-size: 14px; margin-bottom: 8px; }
+  .planner-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+  .status { font-size: 12px; color: #FF5B6B; margin-top: 6px; }
+  .status.ok { color: #4ADE80; }
   .full { grid-column: 1 / -1; }
   .hint { color: var(--muted); font-size: 12px; margin-top: 8px; }
+  label.chk { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); cursor: pointer; }
 </style>
 </head>
 <body>
   <div class="top">
     <div class="brand">IKARUS <span>Talking-Head</span> EDL Preview</div>
     <div class="controls">
+      <select id="themeSel" title="Theme preset" style="width:auto;">
+        <option value="obsidian_red">obsidian_red (Dark)</option>
+        <option value="paper_clean">paper_clean (Warm Paper)</option>
+      </select>
+      <label class="chk"><input id="frameChk" type="checkbox" /> Framed speaker</label>
       <label class="file-btn">Load Video<input id="vidFile" type="file" accept="video/*" hidden /></label>
       <label class="file-btn">Load edl.json<input id="jsonFile" type="file" accept=".json" hidden /></label>
       <button id="addSegBtn" type="button">+ New part at end</button>
@@ -122,6 +149,20 @@
     <div class="panel">
       <video id="player" controls playsinline></video>
       <p class="hint">The active segment under the playhead shows a red left edge. Tap any time badge to jump directly there.</p>
+
+      <div class="planner">
+        <h2>Zero-API AI Planner (Copy Prompt / Paste JSON)</h2>
+        <textarea id="srtInput" placeholder="Paste English or Bangla SRT / timed transcript lines here..."></textarea>
+        <div class="planner-row">
+          <button id="copyPromptBtn" type="button">Copy Prompt for Claude / ChatGPT</button>
+          <span class="hint" style="margin-top:0;">Works on any free chat tier. Zero API keys needed.</span>
+        </div>
+        <textarea id="jsonPasteInput" placeholder="Paste the JSON plan returned by the chat model here..."></textarea>
+        <div class="planner-row">
+          <button id="applyJsonBtn" class="primary" type="button">Load Pasted Plan</button>
+        </div>
+        <div id="plannerStatus" class="status"></div>
+      </div>
     </div>
     <div class="panel">
       <div id="segList"></div>
@@ -129,14 +170,24 @@
   </div>
 
 <script>
-  const LAYOUTS = ["full_speaker", "side_left_card", "side_right_card", "punch_zoom_keyword", "broll_cutaway", "split_compare"];
-  const CARDS = ["none", "title_lower_third", "hero_icon", "icon_list", "stat_counter", "quote_callout", "big_keyword", "before_after"];
+  const LAYOUTS = ["full_speaker", "side_left_card", "side_right_card", "punch_zoom_keyword", "broll_cutaway", "split_compare", "corner_image"];
+  const CARDS = ["none", "title_lower_third", "hero_icon", "icon_list", "checklist", "stat_counter", "quote_callout", "big_keyword", "before_after", "image_slot"];
+  const THEME_PALETTES = {
+    obsidian_red: { bg: "#070709", surface: "#0E0E13", white: "#FFFFFF", muted: "#A8A8B3", accent: "#E61E32", accent_text: "#FF5B6B" },
+    paper_clean: { bg: "#F7F5F0", surface: "#FFFFFF", white: "#141418", muted: "#4B4B57", accent: "#E61E32", accent_text: "#C41628" }
+  };
+
   let plan = {
+    schema_version: "2.1",
     project: "custom_talking_head",
     aspect: "16:9",
+    platform: "youtube",
+    theme: "obsidian_red",
+    framed_speaker: false,
     fps: 30,
     duration: 16.0,
     enhance: "low",
+    brand: { ...THEME_PALETTES.obsidian_red },
     segments: [
       { id: "hook_split", start: 0, end: 2.6, layout: "split_compare", card_type: "before_after", title: "Raw clip to finished Reel.", subtitle: "", sfx: "none" },
       { id: "part_2", start: 2.6, end: 6.0, layout: "side_left_card", card_type: "title_lower_third", title: "Your Headline", subtitle: "Bangla or English subtitle", sfx: "swoosh" }
@@ -146,8 +197,22 @@
 
   const player = document.getElementById("player");
   const segList = document.getElementById("segList");
+  const themeSel = document.getElementById("themeSel");
+  const frameChk = document.getElementById("frameChk");
+  const plannerStatus = document.getElementById("plannerStatus");
+
+  function setStatus(msg, ok) {
+    plannerStatus.textContent = msg;
+    plannerStatus.className = ok ? "status ok" : "status";
+  }
+
+  function syncTopControls() {
+    themeSel.value = plan.theme || "obsidian_red";
+    frameChk.checked = Boolean(plan.framed_speaker);
+  }
 
   function renderRows() {
+    syncTopControls();
     segList.innerHTML = "";
     plan.segments.forEach((seg, idx) => {
       const div = document.createElement("div");
@@ -155,9 +220,12 @@
       div.dataset.idx = String(idx);
       const lOpts = LAYOUTS.map((l) => `<option value="${l}" ${seg.layout === l ? "selected" : ""}>${l}</option>`).join("");
       const cOpts = CARDS.map((c) => `<option value="${c}" ${seg.card_type === c ? "selected" : ""}>${c}</option>`).join("");
+      const extraField = (seg.card_type === "image_slot" || seg.layout === "corner_image")
+        ? `<input type="text" class="full" data-k="image_need" placeholder="Photo slot description (e.g. Dhaka storefront wide shot)" value="${(seg.image_need || "").replace(/"/g, "&quot;")}" />`
+        : "";
       div.innerHTML = `
         <div class="row-head">
-          <button type="button" class="time-btn" data-jump="${seg.start}">${seg.start.toFixed(1)}s - ${seg.end.toFixed(1)}s</button>
+          <button type="button" class="time-btn" data-jump="${seg.start}">${Number(seg.start).toFixed(1)}s - ${Number(seg.end).toFixed(1)}s</button>
           <span style="font-size:12px;color:#A0A0AA;">${seg.id}</span>
         </div>
         <div class="fields">
@@ -165,6 +233,7 @@
           <select data-k="card_type">${cOpts}</select>
           <input type="text" class="full" data-k="title" placeholder="Title or keyword" value="${(seg.title || seg.keyword || "").replace(/"/g, "&quot;")}" />
           <input type="text" class="full" data-k="subtitle" placeholder="Subtitle (English or Bangla)" value="${(seg.subtitle || "").replace(/"/g, "&quot;")}" />
+          ${extraField}
         </div>`;
       div.querySelector("[data-jump]").addEventListener("click", () => {
         player.currentTime = Number(seg.start) || 0;
@@ -174,6 +243,7 @@
           const k = el.dataset.k;
           seg[k] = el.value;
           if (k === "title" && seg.card_type === "big_keyword") seg.keyword = el.value;
+          if (k === "layout" || k === "card_type") renderRows();
         });
       });
       segList.appendChild(div);
@@ -189,6 +259,33 @@
     });
   }
 
+  function buildPlannerPrompt() {
+    const srt = document.getElementById("srtInput").value.trim() || "(paste SRT lines here)";
+    return [
+      "Create a valid IKARUS Talking-Head v2.1 JSON plan from the transcript below.",
+      "Return ONLY raw JSON (no markdown explanation).",
+      "",
+      `Rules:`,
+      `- schema_version: "2.1", aspect: "${plan.aspect || "16:9"}", theme: "${plan.theme || "obsidian_red"}", framed_speaker: ${Boolean(plan.framed_speaker)}, fps: 30.`,
+      `- Allowed layouts: ${LAYOUTS.join(", ")}.`,
+      `- Allowed card_type values: ${CARDS.join(", ")}.`,
+      `- Allowed icons: none, spark, clock, chart, mic, check, layers, caption, calendar, pin, users.`,
+      `- Never repeat the same layout 3 times in a row. Keep every segment >= 1.6s (final >= 1.4s).`,
+      `- For checklist or icon_list, supply 2 to 4 short bullets. For corner_image/image_slot, fill image_need with the photo to add.`,
+      `- Keep captions short (<= 44 chars for 9:16, <= 56 chars for 16:9) with exact highlight substring.`,
+      "",
+      "Transcript / SRT:",
+      srt
+    ].join("\n");
+  }
+
+  themeSel.addEventListener("change", () => {
+    plan.theme = themeSel.value;
+    plan.brand = { ...(THEME_PALETTES[plan.theme] || THEME_PALETTES.obsidian_red) };
+  });
+  frameChk.addEventListener("change", () => {
+    plan.framed_speaker = frameChk.checked;
+  });
   player.addEventListener("timeupdate", highlightActive);
   document.getElementById("vidFile").addEventListener("change", (e) => {
     const f = e.target.files[0];
@@ -199,9 +296,36 @@
     if (!f) return;
     plan = JSON.parse(await f.text());
     renderRows();
+    setStatus(`Loaded ${plan.segments.length} segments from ${f.name}.`, true);
+  });
+  document.getElementById("copyPromptBtn").addEventListener("click", async () => {
+    const text = buildPlannerPrompt();
+    try {
+      await navigator.clipboard.writeText(text);
+      setStatus("Prompt copied. Paste into Claude/ChatGPT, then paste the JSON reply below.", true);
+    } catch {
+      document.getElementById("jsonPasteInput").value = text;
+      setStatus("Clipboard blocked; prompt placed in box below so you can copy manually.", false);
+    }
+  });
+  document.getElementById("applyJsonBtn").addEventListener("click", () => {
+    let raw = document.getElementById("jsonPasteInput").value.trim();
+    raw = raw.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+    try {
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed.segments) || parsed.segments.length === 0) {
+        setStatus("JSON must include a non-empty 'segments' array.", false);
+        return;
+      }
+      plan = parsed;
+      renderRows();
+      setStatus(`Loaded ${plan.segments.length} segments into editor. Click Download edl.json when ready.`, true);
+    } catch (err) {
+      setStatus(`Invalid JSON: ${err.message}`, false);
+    }
   });
   document.getElementById("addSegBtn").addEventListener("click", () => {
-    const lastEnd = plan.segments.length ? plan.segments[plan.segments.length - 1].end : 0;
+    const lastEnd = plan.segments.length ? Number(plan.segments[plan.segments.length - 1].end) : 0;
     plan.segments.push({
       id: `part_${plan.segments.length + 1}`,
       start: Number(lastEnd.toFixed(1)),

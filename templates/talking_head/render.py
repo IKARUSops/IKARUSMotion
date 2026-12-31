@@ -44,6 +44,7 @@ from templates.talking_head.ingest import (
 )
 from templates.talking_head.nle_export import export_nle_bundle
 from templates.talking_head.schema import (
+    THEME_PALETTES,
     FaceTrack,
     TalkingHeadPlan,
     aspect_resolution,
@@ -125,6 +126,13 @@ def _load_broll_image(raw_path: str, width: int, height: int, cache: dict[str, I
     return cropped
 
 
+def _hex_to_rgb(hex_color: str) -> tuple[int, int, int]:
+    h = hex_color.lstrip("#")
+    if len(h) != 6:
+        return (7, 7, 9)
+    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
+
+
 def transform_base_frame(
     arr: np.ndarray,
     t: float,
@@ -134,7 +142,7 @@ def transform_base_frame(
     height: int,
     broll_cache: dict[str, Image.Image] | None = None,
 ) -> np.ndarray:
-    """Apply smooth eased side-framing, zoom variety ladder, split-compare grade, or broll spotlight."""
+    """Apply smooth eased side-framing, zoom variety ladder, split-compare grade, framed speaker, or corner/broll proof."""
     segs = plan.segments
     seg_idx = len(segs) - 1
     for i, s in enumerate(segs):
@@ -188,18 +196,78 @@ def transform_base_frame(
     shift_x = sx0 + (sx1 - sx0) * u
     shift_y = sy0 + (sy1 - sy0) * u
 
+    pal = THEME_PALETTES.get(plan.theme, THEME_PALETTES["obsidian_red"])
+    bg_rgb = _hex_to_rgb(plan.brand.get("bg", pal["bg"]))
+
     img = Image.fromarray(arr, mode="RGB")
     if abs(zoom - 1.0) > 1e-3:
         nw = int(round(width * zoom))
         nh = int(round(height * zoom))
         scaled = img.resize((nw, nh), Image.Resampling.BILINEAR)
-        canvas = Image.new("RGB", (width, height), (7, 7, 9))
+        canvas = Image.new("RGB", (width, height), bg_rgb)
         px = int(round((width - nw) * 0.5 + shift_x))
         py = int(round((height - nh) * 0.5 + shift_y))
         canvas.paste(scaled, (px, py))
         out_arr = np.asarray(canvas, dtype=np.float32)
     else:
         out_arr = arr.astype(np.float32)
+
+    # Rounded framed speaker viewport matching overlay.html #speakerFrame border
+    if plan.framed_speaker and seg.layout in ("side_left_card", "side_right_card"):
+        pad_x = int(round(width * 0.025))
+        pad_y = int(round(height * 0.06))
+        panel_w = int(round(width * 0.50))
+        x0 = pad_x if seg.layout == "side_left_card" else int(round(width * 0.50)) + pad_x
+        y0 = pad_y
+        fw = panel_w - pad_x * 2
+        fh = height - pad_y * 2
+        # Center crop around tracked speaker face for crisp portrait framing inside card
+        bg_canvas = Image.new("RGB", (width, height), bg_rgb)
+        box = face_track.at(t)
+        crop_aspect = fw / max(1, fh)
+        src_aspect = width / max(1, height)
+        if src_aspect > crop_aspect:
+            cw = int(round(height * crop_aspect))
+            ch = height
+            cx = max(0, min(width - cw, int(round(box.cx * width - cw * 0.5))))
+            cy = 0
+        else:
+            cw = width
+            ch = int(round(width / crop_aspect))
+            cx = 0
+            cy = max(0, min(height - ch, int(round(box.cy * height - ch * 0.42))))
+        speaker_crop = Image.fromarray(arr, mode="RGB").crop((cx, cy, cx + cw, cy + ch)).resize((fw, fh), Image.Resampling.BILINEAR)
+        mask = Image.new("L", (fw, fh), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, fw - 1, fh - 1], radius=22, fill=255)
+        bg_canvas.paste(speaker_crop, (x0, y0), mask)
+        out_arr = np.asarray(bg_canvas, dtype=np.float32)
+
+    # Floating rounded corner photo card (pairs with overlay.html #cornerCard.has-photo label)
+    if seg.layout == "corner_image" and seg.broll_path and broll_cache is not None:
+        cw_card, ch_card = 390, 224
+        bimg = _load_broll_image(seg.broll_path, cw_card, ch_card, broll_cache)
+        if bimg is not None:
+            card_img = bimg.crop((0, 0, cw_card, ch_card)) if (bimg.width >= cw_card and bimg.height >= ch_card) else bimg.resize((cw_card, ch_card), Image.Resampling.BILINEAR)
+            if card_img.size != (cw_card, ch_card):
+                card_img = card_img.resize((cw_card, ch_card), Image.Resampling.BILINEAR)
+            base_im = Image.fromarray(np.clip(out_arr, 0, 255).astype(np.uint8), mode="RGB")
+            cmask = Image.new("L", (cw_card, ch_card), 0)
+            ImageDraw.Draw(cmask).rounded_rectangle([0, 0, cw_card - 1, ch_card - 1], radius=16, fill=255)
+            ox = max(16, width - cw_card - 36)
+            oy = 112 if height == 720 else max(16, height - ch_card - 396)
+            base_im.paste(card_img, (ox, oy), cmask)
+            ImageDraw.Draw(base_im).rounded_rectangle(
+                [ox, oy, ox + cw_card - 1, oy + ch_card - 1],
+                radius=16,
+                outline=(230, 30, 50),
+                width=2,
+            )
+            out_arr = np.asarray(base_im, dtype=np.float32)
+        else:
+            warn_key = f"__warned_missing_{seg.id}"
+            if warn_key not in broll_cache:
+                print(f"[warn] corner_image '{seg.id}' could not load broll_path: {seg.broll_path}", file=sys.stderr)
+                broll_cache[warn_key] = Image.new("RGB", (1, 1))
 
     if seg.layout == "split_compare":
         mid = width // 2

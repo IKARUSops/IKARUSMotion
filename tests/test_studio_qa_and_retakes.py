@@ -192,5 +192,87 @@ class MotionRecipesTests(unittest.TestCase):
             self.assertNotIn(word, low, msg=f"Banned buzzword found in motion_recipes.json: {word}")
 
 
+class TalkingHeadRef2UpgradesTests(unittest.TestCase):
+    def test_paper_clean_theme_and_new_cards_pass_plan_gate(self) -> None:
+        from templates.talking_head.schema import (
+            THEME_PALETTES,
+            EdlSegment,
+            TalkingHeadPlan,
+            run_plan_gate_structured,
+        )
+
+        plan = TalkingHeadPlan(
+            project="paper_clean_test",
+            aspect="16:9",
+            theme="paper_clean",
+            framed_speaker=True,
+            duration=12.0,
+            brand=dict(THEME_PALETTES["paper_clean"]),
+            segments=[
+                EdlSegment(
+                    id="s1",
+                    start=0.0,
+                    end=4.0,
+                    layout="side_left_card",
+                    card_type="checklist",
+                    tag="Steps",
+                    title="তিনটি ধাপে ভিডিও",
+                    bullets=["ফুটেজ দিন", "বাংলা ক্যাপশন", "২ দিনে ডেলিভারি"],
+                ),
+                EdlSegment(
+                    id="s2",
+                    start=4.0,
+                    end=8.0,
+                    layout="side_right_card",
+                    card_type="image_slot",
+                    tag="Photo",
+                    title="শপের ছবি",
+                    image_need="Wide shot of shop front in Dhaka",
+                ),
+                EdlSegment(
+                    id="s3",
+                    start=8.0,
+                    end=12.0,
+                    layout="corner_image",
+                    card_type="image_slot",
+                    tag="Event",
+                    title="২২ ডিসেম্বর",
+                    image_need="Opening ceremony banner photo",
+                ),
+            ],
+        )
+        ok, findings, _ = run_plan_gate_structured(plan, media_dur=12.0)
+        self.assertTrue(ok, msg=f"Expected pass, got: {findings}")
+        codes = [f.code for f in findings]
+        self.assertNotIn("BRAND_LOW_CONTRAST", codes)
+        self.assertNotIn("IMAGE_SLOT_EMPTY", codes)
+
+    def test_checklist_empty_and_image_slot_empty_caught(self) -> None:
+        from templates.talking_head.schema import (
+            EdlSegment,
+            TalkingHeadPlan,
+            run_plan_gate_structured,
+        )
+
+        plan = TalkingHeadPlan(
+            project="bad_cards",
+            duration=8.0,
+            segments=[
+                EdlSegment(id="c1", start=0.0, end=4.0, layout="side_left_card", card_type="checklist", title="Empty"),
+                EdlSegment(id="c2", start=4.0, end=8.0, layout="corner_image", card_type="image_slot", title="No hint"),
+            ],
+        )
+        ok, findings, _ = run_plan_gate_structured(plan, media_dur=8.0)
+        self.assertFalse(ok)
+        codes = {f.code for f in findings}
+        self.assertIn("CARD_MISSING_BULLETS", codes)
+        self.assertIn("IMAGE_SLOT_EMPTY", codes)
+
+    def test_preview_ui_has_zero_api_planner(self) -> None:
+        html = (REPO_ROOT / "templates/talking_head/preview_ui.html").read_text(encoding="utf-8")
+        for needle in ("copyPromptBtn", "applyJsonBtn", "paper_clean", "framed_speaker", "corner_image", "checklist", "image_slot"):
+            self.assertIn(needle, html)
+
+
 if __name__ == "__main__":
     unittest.main()

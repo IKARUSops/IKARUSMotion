@@ -358,6 +358,13 @@ python3 scripts/video_qa.py --bpm 120 --cuts 0.5,1.0,2.0
 python3 -m unittest discover -s tests -v
 ```
 
+### Talking-Head v2.1 Upgrades (from Motion Pilot `ref-2` Teardown)
+- **Warm Studio Paper theme (`paper_clean`):** `#F7F5F0` background, `#141418` ink, `#C41628` WCAG AA small red, plus `framed_speaker: true` rounded speaker viewport with single Signal Vermilion rim (no double `#sideScrim` divider).
+- **New editorial cards & layout:** `checklist` (staggered white/obsidian cards with check badges), `image_slot` (dashed `ADD PHOTO HERE` drop-zone with `image_need` prompt), `corner_image` (floating rounded photo card with `2px #E61E32` rim when `broll_path` is provided, or pending drop-zone when empty), and `calendar`/`pin`/`users` icons.
+- **Zero-API AI Planner (`preview_ui.html`):** Built-in `Copy Prompt for Claude / ChatGPT` + `Load Pasted Plan` (strips markdown code fences and validates segments immediately) alongside theme and `framed_speaker` toggles.
+- **QA & tests:** `33/33` unit tests green (`tests/test_studio_qa_and_retakes.py` + `tests/test_talking_head_harness.py`), storyboard verified visually at `score=98/100`.
+
+
 
 
 

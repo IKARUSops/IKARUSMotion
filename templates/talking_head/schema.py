@@ -14,6 +14,7 @@ LayoutMode = Literal[
     "punch_zoom_keyword",
     "broll_cutaway",
     "split_compare",
+    "corner_image",
 ]
 
 CardType = Literal[
@@ -21,18 +22,40 @@ CardType = Literal[
     "title_lower_third",
     "hero_icon",
     "icon_list",
+    "checklist",
     "stat_counter",
     "quote_callout",
     "big_keyword",
     "before_after",
+    "image_slot",
 ]
 
-IconName = Literal["none", "spark", "clock", "chart", "mic", "check", "layers", "caption"]
+ThemePreset = Literal["obsidian_red", "paper_clean"]
+IconName = Literal["none", "spark", "clock", "chart", "mic", "check", "layers", "caption", "calendar", "pin", "users"]
 SfxName = Literal["none", "swoosh"]
 PlatformMode = Literal["youtube", "reels", "shorts", "tiktok"]
 MusicStyle = Literal["subtle_pulse", "warm_pad", "none"]
 ColorPreset = Literal["none", "clean_studio"]
 Severity = Literal["error", "warning"]
+
+THEME_PALETTES: dict[str, dict[str, str]] = {
+    "obsidian_red": {
+        "bg": "#070709",
+        "surface": "#0E0E13",
+        "white": "#FFFFFF",
+        "muted": "#A8A8B3",
+        "accent": "#E61E32",
+        "accent_text": "#FF5B6B",
+    },
+    "paper_clean": {
+        "bg": "#F7F5F0",
+        "surface": "#FFFFFF",
+        "white": "#141418",
+        "muted": "#4B4B57",
+        "accent": "#E61E32",
+        "accent_text": "#C41628",
+    },
+}
 
 _HEX_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 
@@ -117,32 +140,26 @@ class EdlSegment(BaseModel):
     zoom_level: Optional[float] = Field(default=None, ge=1.0, le=1.5)
     broll_path: str = ""
     broll_focus: Optional[list[float]] = None  # [x0, y0, x1, y1] normalized 0..1
+    image_need: str = ""  # Editorial drop-zone description when photo is pending
     sfx: SfxName = "swoosh"
 
 
 class TalkingHeadPlan(BaseModel):
     """Complete Edit Decision List compiled to FFmpeg transforms + Chromium overlays."""
 
-    schema_version: str = "2.0"
+    schema_version: str = "2.1"
     project: str
     aspect: Literal["16:9", "9:16", "1:1"] = "16:9"
     platform: PlatformMode = "youtube"
+    theme: ThemePreset = "obsidian_red"
+    framed_speaker: bool = False
     fps: int = Field(default=30, ge=24, le=60)
     duration: float = Field(gt=0.0)
     enhance: Literal["off", "low", "medium"] = "low"
     color_preset: ColorPreset = "none"
     music_style: MusicStyle = "subtle_pulse"
     trim_silences: bool = False
-    brand: dict[str, str] = Field(
-        default_factory=lambda: {
-            "bg": "#070709",
-            "surface": "#0E0E13",
-            "white": "#FFFFFF",
-            "muted": "#A8A8B3",
-            "accent": "#E61E32",
-            "accent_text": "#FF5B6B",
-        }
-    )
+    brand: dict[str, str] = Field(default_factory=lambda: dict(THEME_PALETTES["obsidian_red"]))
     segments: list[EdlSegment]
     captions: list[CaptionChunk] = Field(default_factory=list)
 
@@ -373,14 +390,24 @@ def run_plan_gate_structured(
                     fix_hint="Set keyword to a 1-3 word emphasis phrase.",
                 )
             )
-        if seg.card_type == "icon_list" and not seg.bullets:
+        if seg.card_type in ("icon_list", "checklist") and not seg.bullets:
             findings.append(
                 Finding(
                     code="CARD_MISSING_BULLETS",
                     severity="error",
                     segment_id=seg.id,
-                    message=f"icon_list segment '{seg.id}' has empty bullets list.",
+                    message=f"{seg.card_type} segment '{seg.id}' has empty bullets list.",
                     fix_hint="Provide 2 to 4 short bullet strings.",
+                )
+            )
+        if seg.card_type == "image_slot" and not (seg.image_need.strip() or seg.broll_path.strip()):
+            findings.append(
+                Finding(
+                    code="IMAGE_SLOT_EMPTY",
+                    severity="warning",
+                    segment_id=seg.id,
+                    message=f"image_slot segment '{seg.id}' has neither image_need nor broll_path.",
+                    fix_hint="Set image_need to describe the needed photo or attach broll_path.",
                 )
             )
         if seg.card_type in ("title_lower_third", "quote_callout") and not seg.title.strip():
