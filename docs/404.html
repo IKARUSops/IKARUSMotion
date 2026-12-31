@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page Not Found | IKARUS Motion</title>
+  <meta name="description" content="This page is not part of the cut. Return to IKARUS Motion to watch live video demos or browse the 14-format studio catalogue." />
+  <link rel="canonical" href="https://ikarusops.github.io/IKARUSMotion/404.html" />
+  <meta property="og:title" content="Page Not Found | IKARUS Motion" />
+  <meta property="og:description" content="Return to IKARUS Motion to watch live product video demos or browse all 14 studio formats." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://ikarusops.github.io/IKARUSMotion/assets/poster_launch_hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#070709" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" href="assets/favicon-32x32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180" />
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      src: url('assets/fonts/inter-latin-var.woff2') format('woff2');
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jetbrains-mono-latin-var.woff2') format('woff2');
+      font-weight: 400 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @view-transition {
+      navigation: auto;
+    }
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 220ms;
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    :root {
+      --bg: #070709;
+      --surface: #18181F;
+      --surface-hover: #21212A;
+      --white: #FFFFFF;
+      --muted: #A8A8B3;
+      --quiet: #9494A3;
+      --line: rgba(255, 255, 255, 0.12);
+      --line-strong: rgba(255, 255, 255, 0.24);
+      --accent: #E61E32;
+      --accent-hover: #C8182A;
+      --accent-text: #FF5B6B;
+      --radius: 14px;
+      --max: 1180px;
+      --nav-h: 64px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    svg { display: block; max-width: 100%; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-text);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -120px;
+      left: 16px;
+      z-index: 999;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 600;
+      transition: top 0.16s var(--ease);
+    }
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      top: 12px;
+    }
+
+    /* Sticky Navbar */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      height: var(--nav-h);
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-in {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      white-space: nowrap;
+      transition: transform 180ms var(--ease);
+    }
+    .brand:hover { transform: translateY(-1px); }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 180ms var(--ease);
+    }
+    .brand:hover .brand-mark { transform: scale(1.06); }
+    .brand .m { color: var(--muted); font-weight: 600; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: transform 180ms var(--ease), background-color 180ms ease, color 180ms ease;
+    }
+    .nav-link:hover {
+      color: var(--white);
+      background: var(--surface);
+      transform: translateY(-2px);
+    }
+
+    /* Main 404 stage */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 64px 0 84px;
+    }
+    .stage {
+      width: 100%;
+      max-width: 720px;
+      padding: 40px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .code-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+    }
+    .code-bar {
+      width: 24px;
+      height: 2px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2rem, 4.4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--white);
+    }
+    .lead {
+      margin: 0 0 16px;
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 60ch;
+    }
+    .sub-note {
+      margin: 0 0 30px;
+      font-size: 15px;
+      color: var(--quiet);
+      max-width: 60ch;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 11px 22px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: transform 180ms var(--ease), background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: var(--white);
+    }
+    .btn-accent:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(230, 30, 50, 0.32);
+    }
+    .btn-outline {
+      border: 1px solid var(--line-strong);
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: var(--white);
+    }
+
+    .help-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+    .help-item {
+      padding: 16px;
+      border-radius: 10px;
+      background: #101016;
+    }
+    .help-item strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+    }
+    .help-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--quiet);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0;
+      color: var(--quiet);
+      font-size: 13px;
+    }
+
+    @media (max-width: 640px) {
+      .wrap { width: min(var(--max), calc(100% - 28px)); }
+      .stage { padding: 26px 20px; }
+      .help-grid { grid-template-columns: 1fr; }
+      .nav-link { padding: 0 10px; font-size: 13px; }
+      .actions .btn { width: 100%; }
+    }
+    @media (max-width: 520px) {
+      .nav-link:not(:nth-child(2)) { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation-duration: 0.01ms !important;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .btn:hover, .nav-link:hover, .brand:hover, .brand:hover .brand-mark { transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="wrap nav-in">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 32 32" fill="none">
+            <path d="M16 3.5L26.8 9.75V22.25L16 28.5L5.2 22.25V9.75Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+            <path d="M16 10.2L21.1 13.1V18.9L16 21.8L10.9 18.9V13.1Z" fill="#070709" />
+          </svg>
+        </span>
+        <span>IKARUS <span class="m">MOTION</span></span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="catalogue.html">Catalogue</a>
+        <a class="nav-link" href="index.html#order">Free Preview</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <div class="wrap">
+      <section class="stage" aria-labelledby="err-heading">
+        <p class="code-line mono"><span class="code-bar" aria-hidden="true"></span>Error 404 / Missing URL</p>
+        <h1 id="err-heading">This frame is missing from the cut.</h1>
+        <p class="lead">The link you opened does not match a live page on IKARUS Motion. It may have moved, been renamed, or been typed with an extra character.</p>
+        <p class="sub-note">Every live product film, whiteboard explainer, website showcase, and fixed-price package is still available from our home page and full 14-format studio catalogue. Pick where you want to go next.</p>
+
+        <div class="actions">
+          <a class="btn btn-accent" href="index.html">Watch live demos</a>
+          <a class="btn btn-outline" href="catalogue.html">Browse 14-format catalogue</a>
+        </div>
+
+        <div class="help-grid">
+          <div class="help-item">
+            <strong>Need a 48-hour promo video?</strong>
+            <p>Start with a free 8-second preview built from your real product, link, or offer before you pay.</p>
+          </div>
+          <div class="help-item">
+            <strong>Looking for a specific format?</strong>
+            <p>Compare all 14 video, website, and business system options side by side in USD or BDT.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">IKARUS Motion · Dhaka, Bangladesh · Launch Videos, Websites &amp; Business Tools</div>
+  </footer>
+</body>
+</html>

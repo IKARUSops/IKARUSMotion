@@ -11,14 +11,53 @@
   <meta property="og:image" content="assets/poster_launch_hero.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#070709" />
+  <link rel="canonical" href="https://ikarusops.github.io/IKARUSMotion/" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" href="assets/favicon-32x32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" href="assets/hero_backdrop.webp" imagesrcset="assets/hero_backdrop_mobile.webp 672w, assets/hero_backdrop.webp 1344w" imagesizes="100vw" fetchpriority="high" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "IKARUS Motion",
+    "url": "https://ikarusops.github.io/IKARUSMotion/",
+    "image": "https://ikarusops.github.io/IKARUSMotion/assets/poster_launch_hero.jpg",
+    "email": "sharif.md.omar.faruq1@gmail.com",
+    "sameAs": ["https://x.com/IKARUSmotion"],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Dhaka",
+      "addressCountry": "BD"
+    },
+    "priceRange": "$25 - $290",
+    "description": "Short promo and explainer videos delivered in 48 hours from $25, plus matching websites and owned business dashboards. Free 8-second preview first."
+  }
+  </script>
   <style>
+    @font-face {
+      font-family: 'Inter';
+      src: url('assets/fonts/inter-latin-var.woff2') format('woff2');
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jetbrains-mono-latin-var.woff2') format('woff2');
+      font-weight: 400 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 200ms;
+      animation-timing-function: var(--ease);
+    }
+
     :root {
       --bg: #070709;
       --bg-graphite: #111116;
@@ -32,7 +71,7 @@
       --paper-accent: #C41628;
       --white: #FFFFFF;
       --muted: #A8A8B3;
-      --quiet: #82828F;
+      --quiet: #9494A3;
       --line: rgba(255, 255, 255, 0.12);
       --line-strong: rgba(255, 255, 255, 0.24);
       --accent: #E61E32;
@@ -46,7 +85,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); }
+    html { scroll-padding-top: calc(var(--nav-h) + 16px); }
     body {
       margin: 0;
       background: var(--bg);
@@ -78,6 +117,21 @@
     }
     .band-paper :focus-visible { outline-color: var(--paper-accent); }
 
+    .skip-link {
+      position: fixed;
+      top: -120px;
+      left: 16px;
+      z-index: 999;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 600;
+      transition: top 0.16s var(--ease);
+    }
+    .skip-link:focus, .skip-link:focus-visible { top: 12px; }
+
     /* Scroll progress */
     #scrollProgress {
       position: fixed; top: 0; left: 0; right: 0; height: 2px;
@@ -103,20 +157,20 @@
       display: inline-flex; align-items: center; justify-content: center;
       min-height: 46px; padding: 11px 22px; border-radius: 9px;
       font-size: 14px; font-weight: 600; white-space: nowrap;
-      transition: transform 0.16s var(--ease), background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      transition: transform 0.18s var(--ease), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     }
     .btn-accent { background: var(--accent); color: var(--white); }
-    .btn-accent:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-accent:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 8px 22px rgba(230, 30, 50, 0.32); }
     .btn-outline {
       border: 1px solid var(--line-strong); color: var(--white); background: rgba(255, 255, 255, 0.04);
     }
-    .btn-outline:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--white); }
+    .btn-outline:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.12); border-color: var(--white); }
     .btn-ink { background: var(--paper-ink); color: var(--white); }
-    .btn-ink:hover { background: #26262E; transform: translateY(-1px); }
+    .btn-ink:hover { transform: translateY(-2px); background: #26262E; box-shadow: 0 8px 20px rgba(20, 20, 24, 0.18); }
     .btn-paper-outline {
       border: 1px solid var(--paper-ink); color: var(--paper-ink); background: transparent;
     }
-    .btn-paper-outline:hover { background: var(--paper-ink); color: var(--white); }
+    .btn-paper-outline:hover { transform: translateY(-2px); background: var(--paper-ink); color: var(--white); }
 
     /* Global currency toggles */
     .curr-switch {
@@ -130,16 +184,21 @@
       padding: 4px;
       border-radius: 10px;
     }
+    .sec-head .curr-switch.paper { display: none; }
     .curr-btn {
       min-width: 50px; min-height: 30px; padding: 4px 10px; border-radius: 6px;
       font-size: 12px; font-weight: 600; color: var(--muted);
-      transition: background-color 0.15s ease, color 0.15s ease;
+      transition: transform 0.18s var(--ease), background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     }
+    .curr-btn:hover { color: var(--white); background: rgba(255, 255, 255, 0.14); transform: translateY(-1px); }
     .curr-btn.active { background: var(--white); color: var(--bg); }
+    .curr-btn.active:hover { background: #ECECF2; color: var(--bg); transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25); }
     .curr-switch.paper .curr-btn {
       min-width: 68px; min-height: 36px; padding: 6px 14px; font-size: 13px; color: var(--paper-muted);
     }
+    .curr-switch.paper .curr-btn:hover { color: var(--paper-ink); background: rgba(20, 20, 24, 0.12); transform: translateY(-1px); }
     .curr-switch.paper .curr-btn.active { background: var(--paper-ink); color: var(--white); }
+    .curr-switch.paper .curr-btn.active:hover { background: #26262E; color: var(--white); transform: translateY(-1px); }
 
     /* Navbar */
     .site-nav {
@@ -160,20 +219,25 @@
     }
     .brand .m { color: var(--muted); font-weight: 600; }
     .nav-links {
-      display: flex; align-items: center; gap: 26px;
+      display: flex; align-items: center; gap: 8px;
       font-size: 14px; font-weight: 500; color: var(--muted);
     }
-    .nav-links a:hover { color: var(--white); }
+    .nav-links a {
+      display: inline-flex; align-items: center; min-height: 36px;
+      padding: 6px 11px; border-radius: 8px;
+      transition: transform 0.18s var(--ease), background-color 0.18s ease, color 0.18s ease;
+    }
+    .nav-links a:hover { color: var(--white); background: rgba(255, 255, 255, 0.08); transform: translateY(-1px); }
     .nav-right {
       display: flex; align-items: center; gap: 10px;
     }
     .nav-cta {
       min-height: 38px; padding: 8px 16px; border-radius: 8px;
       background: var(--accent); color: var(--white); font-size: 13px; font-weight: 600;
-      white-space: nowrap; transition: background-color 0.16s ease;
+      white-space: nowrap; transition: transform 0.18s var(--ease), background-color 0.18s ease, box-shadow 0.18s ease;
       display: inline-flex; align-items: center;
     }
-    .nav-cta:hover { background: var(--accent-hover); }
+    .nav-cta:hover { transform: translateY(-2px); background: var(--accent-hover); box-shadow: 0 6px 18px rgba(230, 30, 50, 0.3); }
     .nav-toggle {
       display: none; width: 42px; height: 42px; border-radius: 8px;
       border: 1px solid var(--line-strong); place-items: center; color: var(--white);
@@ -271,6 +335,19 @@
       position: relative; aspect-ratio: 16 / 9; border-radius: 10px;
       overflow: hidden; background: #050507;
     }
+    @keyframes stageSweep {
+      0%, 100% { transform: translateX(-28%); }
+      50% { transform: translateX(28%); }
+    }
+    .player-stage:not(.is-playing)::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent 42%, rgba(255, 255, 255, 0.06) 49.6%, rgba(230, 30, 50, 0.55) 50%, rgba(255, 255, 255, 0.08) 50.4%, transparent 58%);
+      animation: stageSweep 5.4s ease-in-out infinite;
+      will-change: transform;
+    }
     .player-stage.light-ground { background: var(--paper); }
     .player-stage video {
       width: 100%; height: 100%; object-fit: cover; display: block;
@@ -305,10 +382,11 @@
       color: var(--muted); background: rgba(255, 255, 255, 0.04);
       border: 1px solid transparent; text-align: center;
       white-space: nowrap;
-      transition: background-color 0.16s ease, color 0.16s ease;
+      transition: transform 0.18s var(--ease), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .hero-tab:hover { color: var(--white); background: rgba(255, 255, 255, 0.1); }
+    .hero-tab:hover { color: var(--white); background: rgba(255, 255, 255, 0.12); border-color: var(--line-strong); transform: translateY(-2px); }
     .hero-tab.active { background: var(--white); color: var(--bg); }
+    .hero-tab.active:hover { background: #EFEFF4; color: var(--bg); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3); }
     .player-caption {
       margin: 10px 2px 2px; font-size: 13px; color: #C6C6D0;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -379,10 +457,14 @@
     .upgrade-action { text-align: right; white-space: nowrap; }
     .upgrade-price { font-size: 20px; font-weight: 700; color: var(--paper-ink); margin-bottom: 6px; }
     .text-link {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 36px; padding: 7px 14px; border-radius: 8px;
+      border: 1px solid rgba(196, 22, 40, 0.34);
       font-size: 13px; font-weight: 600; color: var(--paper-accent);
-      text-decoration: underline; text-underline-offset: 3px;
+      text-decoration: none;
+      transition: transform 0.18s var(--ease), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
     }
-    .text-link:hover { color: var(--paper-ink); }
+    .text-link:hover { background: var(--paper-accent); color: var(--white); border-color: var(--paper-accent); transform: translateY(-2px); }
 
     .more-formats {
       margin-top: 18px; background: var(--paper-card);
@@ -477,8 +559,9 @@
     .modal-close {
       min-height: 34px; padding: 6px 12px; border-radius: 7px;
       border: 1px solid var(--line-strong); font-size: 12.5px; font-weight: 600;
+      transition: transform 0.18s var(--ease), background-color 0.18s ease, color 0.18s ease;
     }
-    .modal-close:hover { background: var(--white); color: var(--bg); }
+    .modal-close:hover { background: var(--white); color: var(--bg); transform: translateY(-1px); }
     .modal-body {
       background: #050507; aspect-ratio: 9 / 16; max-height: 70vh; margin-inline: auto;
     }
@@ -495,10 +578,11 @@
       min-height: 40px; padding: 8px 16px; border-radius: 8px;
       font-size: 13px; font-weight: 600; color: var(--muted);
       border: 1px solid var(--line);
-      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      transition: transform 0.18s var(--ease), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
-    .aud-btn:hover { color: var(--white); border-color: var(--line-strong); }
+    .aud-btn:hover { color: var(--white); border-color: var(--line-strong); background: rgba(255, 255, 255, 0.08); transform: translateY(-2px); }
     .aud-btn.active { background: var(--white); color: var(--bg); border-color: var(--white); }
+    .aud-btn.active:hover { background: #EFEFF4; color: var(--bg); transform: translateY(-2px); }
 
     .ba-grid {
       display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -645,10 +729,11 @@
       min-height: 38px; padding: 7px 14px; border-radius: 999px;
       font-size: 13px; font-weight: 500; color: #E2E2E8;
       border: 1px solid var(--line-strong); background: rgba(7, 7, 9, 0.65);
-      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      transition: transform 0.18s var(--ease), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
-    .scope-chip:hover { color: var(--white); border-color: var(--white); }
+    .scope-chip:hover { color: var(--white); border-color: var(--white); background: rgba(255, 255, 255, 0.12); transform: translateY(-2px); }
     .scope-chip.active { background: var(--white); color: var(--bg); border-color: var(--white); font-weight: 600; }
+    .scope-chip.active:hover { background: #EFEFF4; color: var(--bg); transform: translateY(-2px); }
     .brief-row {
       max-width: 560px; margin: 0 auto 18px;
     }
@@ -688,14 +773,16 @@
     @media (max-width: 860px) {
       .nav-links, .nav-right .curr-switch, .nav-cta { display: none; }
       .nav-toggle { display: grid; }
+      .sec-head .curr-switch.paper { display: inline-flex; }
     }
     @media (max-width: 760px) {
       .band { padding: 54px 0; }
       .ba-row { grid-template-columns: 1fr; gap: 10px; }
       .upgrade-card { grid-template-columns: 1fr; gap: 12px; }
       .upgrade-action { text-align: left; }
+      .upgrade-action .text-link { width: 100%; }
       .reel-feature { grid-template-columns: 1fr; padding: 22px; gap: 18px; }
-      .reel-thumb { max-width: 170px; width: 100%; }
+      .reel-thumb { max-width: 200px; width: 100%; margin-inline: auto; }
     }
     @media (max-width: 480px) {
       .wrap { width: calc(100% - 28px); }
@@ -713,13 +800,16 @@
       .play-pill { padding: 9px 14px; font-size: 12px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
+      ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.01ms !important; }
       .js-anim .reveal { opacity: 1; transform: none; transition: none; }
-      * { transition-duration: 0.01ms !important; }
+      .player-stage::after { animation: none !important; opacity: 0 !important; }
+      a:hover, button:hover { transform: none !important; }
+      * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
-<body>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
   <div id="scrollProgress" aria-hidden="true"></div>
 
   <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
@@ -769,10 +859,10 @@
     <a class="btn btn-accent" href="#order">Get a free preview</a>
   </div>
 
-  <main id="top">
+  <main id="main">
     <!-- 1. VIDEO-FIRST SPLIT HERO -->
     <header class="hero">
-      <img class="hero-bg" src="assets/hero_backdrop.jpg" alt="" fetchpriority="high" />
+      <img class="hero-bg" src="assets/hero_backdrop.jpg" srcset="assets/hero_backdrop_mobile.webp 672w, assets/hero_backdrop.webp 1344w" sizes="100vw" width="1344" height="756" alt="" fetchpriority="high" decoding="async" />
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
@@ -791,10 +881,10 @@
 
         <div class="hero-player-box" aria-label="Playable video demos">
           <div class="player-stage" id="playerStage">
-            <video id="heroVideo" playsinline preload="metadata" poster="assets/poster_launch_hero.jpg">
+            <video id="heroVideo" playsinline preload="none" poster="assets/poster_launch_hero.jpg">
               <source src="assets/demo_launch_16x9.mp4" type="video/mp4" />
             </video>
-            <button class="play-overlay" id="playOverlay" type="button" aria-label="Play 24s launch film demo">
+            <button class="play-overlay" id="playOverlay" type="button" aria-label="Play 24s demo">
               <span class="play-pill">
                 <svg width="12" height="14" viewBox="0 0 13 15" fill="currentColor" aria-hidden="true"><path d="M1 1L12 7.5L1 14V1Z"/></svg>
                 <span class="play-text" id="playPillLabel">Play 24s demo</span>
@@ -832,7 +922,7 @@
         <div class="services-grid">
           <article class="svc-card reveal">
             <div class="svc-media contain">
-              <img src="assets/poster_promo_card.jpg" alt="IKARUS Motion kinetic promo video title frame" />
+              <img src="assets/poster_promo_card.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="IKARUS Motion kinetic promo video title frame" />
             </div>
             <div class="svc-body">
               <div class="svc-time">Ready in 48 hours</div>
@@ -852,7 +942,7 @@
 
           <article class="svc-card reveal" style="--delay: 60ms;">
             <div class="svc-media light contain">
-              <img src="assets/poster_stickman_explainer.jpg" alt="Whiteboard hand-drawn explainer frame on warm paper" />
+              <img src="assets/poster_stickman_explainer.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Whiteboard hand-drawn explainer frame on warm paper" />
             </div>
             <div class="svc-body">
               <div class="svc-time">Ready in 48 hours</div>
@@ -872,7 +962,7 @@
 
           <article class="svc-card featured reveal" style="--delay: 120ms;">
             <div class="svc-media">
-              <img src="assets/web_showcase.jpg" alt="Clean mobile-friendly website displayed on a laptop" />
+              <img src="assets/web_showcase.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Clean mobile-friendly website displayed on a laptop" />
             </div>
             <div class="svc-body">
               <div class="svc-time">Ready in 4 to 5 days</div>
@@ -947,7 +1037,7 @@
 
         <div class="reel-feature reveal" aria-label="Featured 8-style vertical showreel">
           <button class="reel-thumb" type="button" data-open-reel aria-label="Play 25-second 8-style showreel">
-            <img src="assets/poster_variety_showreel.jpg" alt="IKARUS Motion 8 video styles in 25 seconds vertical showreel cover" loading="lazy" />
+            <img src="assets/poster_variety_showreel.jpg" width="720" height="1280" alt="IKARUS Motion 8 video styles in 25 seconds vertical showreel cover" loading="lazy" decoding="async" />
             <span class="reel-thumb-play" aria-hidden="true">
               <svg width="11" height="13" viewBox="0 0 13 15" fill="currentColor"><path d="M1 1L12 7.5L1 14V1Z"/></svg>
             </span>
@@ -1000,8 +1090,8 @@
             </div>
           </div>
           <div class="ba-visual">
-            <img id="baImgVideo" src="assets/voice_studio.jpg" alt="Studio microphone for clean English and Bangla voiceover recording" />
-            <img id="baImgSystem" src="assets/erp_dashboard.jpg" alt="Owned order and stock dashboard running on laptop and phone" hidden />
+            <img id="baImgVideo" src="assets/voice_studio.jpg" width="1344" height="756" loading="lazy" decoding="async" alt="Studio microphone for clean English and Bangla voiceover recording" />
+            <img id="baImgSystem" src="assets/erp_dashboard.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Owned order and stock dashboard running on laptop and phone" hidden />
           </div>
         </div>
 
@@ -1125,7 +1215,7 @@
 
     <!-- 6. FINAL CTA + INLINE BRIEF BUILDER (#order) -->
     <section class="end-lockup" id="order">
-      <img class="end-bg" src="assets/cta_backdrop.jpg" alt="" loading="lazy" />
+      <img class="end-bg" src="assets/cta_backdrop.jpg" width="1344" height="756" alt="" loading="lazy" decoding="async" />
       <div class="end-scrim" aria-hidden="true"></div>
       <div class="wrap end-in reveal">
         <div class="end-brand">
@@ -1150,7 +1240,7 @@
         </div>
 
         <div class="brief-row">
-          <input class="brief-input" id="bizInput" type="text" placeholder="Your website, Facebook page, or business name (optional)" aria-label="Your website, Facebook page, or business name" />
+          <input class="brief-input" id="bizInput" type="text" placeholder="Website, page, or brand name (optional)" aria-label="Website, page, or brand name" />
         </div>
         <p class="scope-hint" id="customScopeNote" hidden style="color:#FFFFFF; margin-top:10px; margin-bottom:2px;"></p>
         <p class="scope-hint" id="scopeHint">Share your product link or offer, plus whether you want English or Bangla voiceover.</p>
@@ -1175,7 +1265,7 @@
       <button class="modal-close" id="reelModalClose" type="button">Close</button>
     </div>
     <div class="modal-body">
-      <video id="reelModalVideo" controls playsinline poster="assets/poster_variety_showreel.jpg"></video>
+      <video id="reelModalVideo" controls playsinline preload="none" poster="assets/poster_variety_showreel.jpg"></video>
     </div>
     <div class="modal-foot">
       <span class="tabular" data-usd="From $25" data-bdt="From 2,500 BDT">From $25</span>
@@ -1248,6 +1338,20 @@
       } else {
         reveals.forEach((el) => el.classList.add("is-visible"));
       }
+
+      // Smooth anchor navigation on user click (keeps programmatic scrollIntoView instant)
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (e) => {
+          if (link.classList.contains("skip-link")) return;
+          const href = link.getAttribute("href");
+          if (!href || href === "#") return;
+          const target = document.querySelector(href);
+          if (!target) return;
+          e.preventDefault();
+          target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+          history.replaceState(null, "", href);
+        });
+      });
 
       // 1. Hero playable video switcher
       const SAMPLES = {
@@ -1334,10 +1438,12 @@
 
       function hideOverlay() {
         playOverlay.classList.add("hidden");
+        playerStage.classList.add("is-playing");
         heroVideo.controls = true;
       }
       function showOverlay() {
         playOverlay.classList.remove("hidden");
+        playerStage.classList.remove("is-playing");
         heroVideo.controls = false;
       }
       function updatePlayerMeta() {

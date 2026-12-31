@@ -94,7 +94,7 @@ Every client project follows one repeatable loop inside `clients/<slug>/` so we 
 
 ## 4. Audited Repo & Tool License Matrix (~45 Repos, Verified Dec 31, 2026)
 
-> **Installed live in `.agents/skills/` and registered in `~/.gemini/skills/` (11 skills, 97 files, ~725 KB, MIT / Apache-2.0):** `deslop`, `frontend-design`, `design-taste-frontend`, `taste-copywriting`, `impeccable`, `emil-design-eng`, `interface-review`, `jury`, `cook`, `grilling`, and `shot-director`. Each folder preserves its upstream `LICENSE` file.
+> **Installed live in `.agents/skills/` and registered in `~/.gemini/skills/` (12 skills, 130 files, ~952 KB, MIT / Apache-2.0):** `deslop`, `frontend-design`, `design-taste-frontend`, `taste-copywriting`, `impeccable`, `emil-design-eng`, `interface-review`, `jury`, `cook`, `grilling`, `shot-director`, and `cinematic-film`. Each folder preserves its upstream `LICENSE` file.
 
 ### A. `ADOPT`: Commercial-Safe, `$0`, High Leverage
 | Repo / Tool | License | Role in Studio OS |
@@ -117,6 +117,7 @@ Every client project follows one repeatable loop inside `clients/<slug>/` so we 
 | `agentnativeinc/v2` | `MIT` | Local Git-like video version control & timed browser diffs |
 | `yt-dlp/yt-dlp` | `Unlicense` | Downloading client-owned footage & reference study clips |
 | `obsproject/obs-studio` | `GPL-2.0` *(desktop app)* | Clean 60fps local screen & talking-head capture |
+| `Moh4696/cinematic-skill` | `MIT` | Skia archival/documentary film engine (`sfx=False` for synthetic pop, English Skia text + Chromium HarfBuzz Bangla overlay, `studio_vo.py` + Lyria 4 `Plus` beds) |
 
 ### B. `CHERRY-PICK` / `COLAB-L4` / `RTX 3060`
 | Repo / Tool | License | Role & Caveat |

@@ -15,10 +15,52 @@
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" href="assets/favicon-32x32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="canonical" href="https://ikarusops.github.io/IKARUSMotion/catalogue.html" />
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "IKARUS Motion Studio Catalogue",
+    "url": "https://ikarusops.github.io/IKARUSMotion/catalogue.html",
+    "numberOfItems": 14,
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Promo Video", "url": "https://ikarusops.github.io/IKARUSMotion/index.html?scope=Promo%20Video#order" },
+      { "@type": "ListItem", "position": 2, "name": "3-Hook Ad Makeover", "url": "https://ikarusops.github.io/IKARUSMotion/index.html?scope=3-Hook%20Ad%20Makeover#order" },
+      { "@type": "ListItem", "position": 3, "name": "Photo to 2.5D Moving Film", "url": "https://ikarusops.github.io/IKARUSMotion/index.html?scope=Photo%20to%202.5D%20Moving%20Film#order" },
+      { "@type": "ListItem", "position": 4, "name": "Whiteboard Explainer", "url": "https://ikarusops.github.io/IKARUSMotion/index.html?scope=Whiteboard%20Explainer#order" },
+      { "@type": "ListItem", "position": 5, "name": "Faceless Shorts Pack", "url": "https://ikarusops.github.io/IKARUSMotion/index.html?scope=Faceless%20Shorts%20Pack#order" },
+      { "@type": "ListItem", "position": 6, "name": "Story-Driven Ad", "url": "https://ikarusops.github.io/IKARUSMotion/index.html?scope=Story-Driven%20Ad#order" },
+      { "@type": "ListItem", "position": 7, "name": "Full Launch Film", "url": "https://ikarusops.github.io/IKARUSMotion/index.html?scope=Full%20Launch%20Film#order" },
+      { "@type": "ListItem", "position": 8, "name": "Talking-Head Cutout Reels", "url": "https://ikarusops.github.io/IKARUSMotion/index.html?scope=Talking-Head%20Cutout%20Reels#order" },
+      { "@type": "ListItem", "position": 9, "name": "Custom Drawing Pack", "url": "https://ikarusops.github.io/IKARUSMotion/index.html?scope=Custom%20Drawing%20Pack#order" },
+      { "@type": "ListItem", "position": 10, "name": "Website + Video", "url": "https://ikarusops.github.io/IKARUSMotion/index.html?scope=Website%20%2B%20Video#order" },
+      { "@type": "ListItem", "position": 11, "name": "Interactive 3D Banner", "url": "https://ikarusops.github.io/IKARUSMotion/index.html?scope=Interactive%203D%20Banner#order" },
+      { "@type": "ListItem", "position": 12, "name": "360 Showroom Tour + Admin", "url": "https://ikarusops.github.io/IKARUSMotion/index.html?scope=360%20Showroom%20Tour%20%2B%20Admin#order" },
+      { "@type": "ListItem", "position": 13, "name": "Business System (Mini-ERP)", "url": "https://ikarusops.github.io/IKARUSMotion/index.html?scope=Business%20System#order" },
+      { "@type": "ListItem", "position": 14, "name": "3D Brand Film or Character", "url": "https://ikarusops.github.io/IKARUSMotion/index.html?scope=3D%20Brand%20Film%20or%20Character#order" }
+    ]
+  }
+  </script>
   <style>
+    @font-face {
+      font-family: 'Inter';
+      src: url('assets/fonts/inter-latin-var.woff2') format('woff2');
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jetbrains-mono-latin-var.woff2') format('woff2');
+      font-weight: 400 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 200ms; }
+
     :root {
       --bg: #070709;
       --bg-graphite: #111116;
@@ -31,7 +73,7 @@
       --paper-accent: #C41628;
       --white: #FFFFFF;
       --muted: #A8A8B3;
-      --quiet: #82828F;
+      --quiet: #9494A3;
       --line: rgba(255, 255, 255, 0.12);
       --line-strong: rgba(255, 255, 255, 0.24);
       --accent: #E61E32;
@@ -45,7 +87,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); }
+    html { scroll-padding-top: calc(var(--nav-h) + 16px); }
     body {
       margin: 0;
       background: var(--bg);
@@ -73,6 +115,15 @@
     }
     .band-paper :focus-visible { outline-color: var(--paper-accent); }
 
+    .skip-link {
+      position: fixed; top: -120px; left: 16px; z-index: 999;
+      padding: 10px 16px; border-radius: 8px;
+      background: var(--accent); color: var(--white);
+      font-size: 14px; font-weight: 600;
+      transition: top 0.16s var(--ease);
+    }
+    .skip-link:focus, .skip-link:focus-visible { top: 12px; }
+
     /* Reveal */
     .reveal { opacity: 1; transform: none; }
     .js-anim .reveal {
@@ -87,20 +138,33 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
       min-height: 42px; padding: 9px 16px; border-radius: 9px;
       font-size: 13px; font-weight: 600; white-space: nowrap;
-      transition: transform 0.16s var(--ease), background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      transition: transform 0.18s var(--ease), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s var(--ease);
     }
     .btn-accent { background: var(--accent); color: var(--white); }
-    .btn-accent:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-accent:hover {
+      transform: translateY(-2px); background: var(--accent-hover);
+      box-shadow: 0 8px 22px rgba(230, 30, 50, 0.32);
+    }
     .btn-ink { background: var(--paper-ink); color: var(--white); }
-    .btn-ink:hover { background: #26262E; transform: translateY(-1px); }
+    .btn-ink:hover {
+      transform: translateY(-2px); background: #26262E;
+      box-shadow: 0 8px 20px rgba(20, 20, 24, 0.18);
+    }
     .btn-paper-outline {
       border: 1px solid var(--paper-ink); color: var(--paper-ink); background: transparent;
     }
-    .btn-paper-outline:hover { background: var(--paper-ink); color: var(--white); }
+    .btn-paper-outline:hover {
+      transform: translateY(-2px); background: var(--paper-ink); color: var(--white);
+    }
     .btn-outline {
       border: 1px solid var(--line-strong); color: var(--white); background: rgba(255, 255, 255, 0.04);
     }
-    .btn-outline:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--white); }
+    .btn-outline:hover {
+      transform: translateY(-2px); background: rgba(255, 255, 255, 0.12); border-color: var(--white);
+    }
+    .demo-btn:hover {
+      background: var(--accent); border-color: var(--accent); color: var(--white); transform: translateY(-2px);
+    }
 
     /* Currency toggle */
     .curr-switch {
@@ -111,9 +175,16 @@
     .curr-btn {
       min-width: 50px; min-height: 30px; padding: 4px 10px; border-radius: 6px;
       font-size: 12px; font-weight: 600; color: var(--muted);
-      transition: background-color 0.15s ease, color 0.15s ease;
+      transition: transform 0.18s var(--ease), background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s var(--ease);
+    }
+    .curr-btn:hover {
+      color: var(--white); background: rgba(255, 255, 255, 0.14); transform: translateY(-1px);
     }
     .curr-btn.active { background: var(--white); color: var(--bg); }
+    .curr-btn.active:hover {
+      background: #ECECF2; color: var(--bg); transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
 
     /* Navbar */
     .site-nav {
@@ -134,18 +205,28 @@
     }
     .brand .m { color: var(--muted); font-weight: 600; }
     .nav-links {
-      display: flex; align-items: center; gap: 26px;
+      display: flex; align-items: center; gap: 8px;
       font-size: 14px; font-weight: 500; color: var(--muted);
     }
-    .nav-links a:hover, .nav-links a.active { color: var(--white); }
+    .nav-links a {
+      display: inline-flex; align-items: center; min-height: 36px; padding: 6px 11px; border-radius: 8px;
+      transition: transform 0.18s var(--ease), background-color 0.18s ease, color 0.18s ease;
+    }
+    .nav-links a.active { color: var(--white); }
+    .nav-links a:hover {
+      color: var(--white); background: rgba(255, 255, 255, 0.08); transform: translateY(-1px);
+    }
     .nav-right { display: flex; align-items: center; gap: 10px; }
     .nav-cta {
       min-height: 38px; padding: 8px 16px; border-radius: 8px;
       background: var(--accent); color: var(--white); font-size: 13px; font-weight: 600;
       white-space: nowrap; display: inline-flex; align-items: center;
-      transition: background-color 0.16s ease;
+      transition: transform 0.18s var(--ease), background-color 0.18s ease, box-shadow 0.18s var(--ease);
     }
-    .nav-cta:hover { background: var(--accent-hover); }
+    .nav-cta:hover {
+      transform: translateY(-2px); background: var(--accent-hover);
+      box-shadow: 0 6px 18px rgba(230, 30, 50, 0.3);
+    }
     .nav-toggle {
       display: none; width: 42px; height: 42px; border-radius: 8px;
       border: 1px solid var(--line-strong); place-items: center; color: var(--white);
@@ -189,10 +270,17 @@
       min-height: 38px; padding: 7px 14px; border-radius: 8px;
       font-size: 13px; font-weight: 600; color: var(--muted);
       border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03);
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.18s var(--ease), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s var(--ease);
     }
-    .filter-btn:hover { color: var(--white); border-color: var(--line-strong); }
+    .filter-btn:hover {
+      color: var(--white); border-color: var(--line-strong);
+      background: rgba(255, 255, 255, 0.1); transform: translateY(-2px);
+    }
     .filter-btn.active { background: var(--white); color: var(--bg); border-color: var(--white); }
+    .filter-btn.active:hover {
+      background: #EFEFF4; color: var(--bg); transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+    }
     .search-wrap {
       display: flex; align-items: center; gap: 12px; min-width: 240px; flex: 0 1 320px;
     }
@@ -227,6 +315,10 @@
       align-items: center;
       box-shadow: 0 18px 40px rgba(10, 10, 16, 0.16);
     }
+    @keyframes reelSheen {
+      0%, 100% { transform: translateX(-130%) skewX(-16deg); }
+      50% { transform: translateX(130%) skewX(-16deg); }
+    }
     .reel-thumb {
       position: relative;
       aspect-ratio: 9 / 16;
@@ -235,6 +327,15 @@
       background: #050507;
       border: 1px solid rgba(255, 255, 255, 0.18);
       cursor: pointer;
+    }
+    .reel-thumb::after {
+      content: "";
+      position: absolute;
+      inset: -10% -30%;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent 35%, rgba(255, 255, 255, 0.14) 50%, transparent 65%);
+      animation: reelSheen 5.2s ease-in-out infinite;
+      will-change: transform;
     }
     .reel-thumb img {
       width: 100%; height: 100%; object-fit: cover;
@@ -247,7 +348,7 @@
       background: var(--accent); color: var(--white);
       display: grid; place-items: center;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
-      transition: transform 0.15s var(--ease), background-color 0.15s ease;
+      transition: transform 0.18s var(--ease), background-color 0.18s ease;
     }
     .reel-thumb:hover .reel-thumb-play { transform: scale(1.08); background: var(--accent-hover); }
     .reel-eyebrow {
@@ -269,14 +370,19 @@
     .reel-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .cat-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px;
     }
     .offer-card {
+      grid-column: span 4;
       background: var(--paper-card); border: 1px solid var(--paper-line);
       border-radius: var(--radius); overflow: hidden;
       display: flex; flex-direction: column;
       transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
     }
+    .offer-card.span-half { grid-column: span 6; }
+    .offer-card.span-half .offer-media { aspect-ratio: 20 / 9; }
+    .offer-card.span-full { grid-column: span 12; }
+    .offer-card.span-full .offer-media { aspect-ratio: 24 / 9; max-height: 340px; }
     .offer-card:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(20, 20, 24, 0.09); }
     .offer-card[hidden] { display: none; }
     .offer-media {
@@ -285,16 +391,6 @@
     .offer-media.light { background: var(--paper); border-bottom: 1px solid var(--paper-line); }
     .offer-media img { width: 100%; height: 100%; object-fit: cover; }
     .offer-media.contain img { object-fit: contain; padding: 6px; }
-    .media-play-btn {
-      position: absolute; bottom: 10px; right: 10px;
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 7px 12px; border-radius: 999px;
-      background: var(--accent); color: var(--white);
-      font-size: 12px; font-weight: 600;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-      transition: background-color 0.15s ease, transform 0.15s ease;
-    }
-    .media-play-btn:hover { background: var(--accent-hover); transform: scale(1.04); }
     .offer-body {
       padding: 20px; display: flex; flex-direction: column; flex: 1;
     }
@@ -314,13 +410,14 @@
     }
     .offer-foot {
       margin-top: auto; padding-top: 14px; border-top: 1px solid var(--paper-line);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      display: flex; flex-direction: column; gap: 12px;
     }
     .offer-price {
       font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--paper-ink);
       white-space: nowrap;
     }
-    .offer-actions { display: flex; align-items: center; gap: 8px; }
+    .offer-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .offer-actions > * { flex: 1 1 auto; min-height: 40px; padding: 8px 12px; }
     .empty-state {
       grid-column: 1 / -1; padding: 48px 20px; text-align: center;
       color: var(--paper-muted); font-size: 15px;
@@ -384,8 +481,9 @@
     .modal-close {
       min-height: 36px; padding: 6px 14px; border-radius: 7px;
       border: 1px solid var(--line-strong); font-size: 13px; font-weight: 600;
+      transition: transform 0.18s var(--ease), background-color 0.18s ease, color 0.18s ease;
     }
-    .modal-close:hover { background: var(--white); color: var(--bg); }
+    .modal-close:hover { background: var(--white); color: var(--bg); transform: translateY(-1px); }
     .modal-body { background: #050507; aspect-ratio: 16 / 9; }
     dialog#demoModal.is-portrait .modal-body {
       aspect-ratio: 9 / 16; max-height: 70vh; margin-inline: auto;
@@ -399,6 +497,8 @@
 
     @media (max-width: 1020px) {
       .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .offer-card, .offer-card.span-half, .offer-card.span-full { grid-column: span 1; }
+      .offer-card.span-half .offer-media { aspect-ratio: 16 / 10; }
       .bundle-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 860px) {
@@ -407,11 +507,19 @@
     }
     @media (max-width: 680px) {
       .cat-grid { grid-template-columns: 1fr; }
+      .controls-bar > * { min-width: 0; }
+      .filter-tabs {
+        flex-wrap: nowrap; overflow-x: auto; max-width: 100%;
+        -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px;
+      }
+      .filter-tabs::-webkit-scrollbar { display: none; }
+      .filter-btn { flex-shrink: 0; white-space: nowrap; }
       .search-wrap { flex: 1 1 100%; }
       .bundle-card { grid-template-columns: 1fr; }
       .bundle-side { text-align: left; }
+      .bundle-side .btn { width: 100%; }
       .reel-banner { grid-template-columns: 1fr; padding: 20px; gap: 16px; }
-      .reel-thumb { max-width: 156px; width: 100%; }
+      .reel-thumb { max-width: 190px; width: 100%; margin-inline: auto; }
     }
     @media (max-width: 480px) {
       .wrap { width: calc(100% - 28px); }
@@ -421,13 +529,16 @@
       .reel-actions .btn { width: 100%; }
     }
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
+      ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.01ms !important; }
       .js-anim .reveal { opacity: 1; transform: none; transition: none; }
-      * { transition-duration: 0.01ms !important; }
+      .reel-thumb::after { animation: none !important; opacity: 0 !important; }
+      a:hover, button:hover { transform: none !important; }
+      * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
     <div class="wrap nav-in">
       <a class="brand" href="index.html" aria-label="IKARUS Motion home">
@@ -473,7 +584,7 @@
     <a class="btn btn-accent" href="index.html#order">Get a free preview</a>
   </div>
 
-  <main>
+  <main id="main">
     <header class="cat-head">
       <div class="wrap">
         <h1>Studio <span>Catalogue</span></h1>
@@ -482,9 +593,9 @@
         <div class="controls-bar">
           <div class="filter-tabs" role="tablist" aria-label="Filter catalogue by category">
             <button class="filter-btn active" type="button" role="tab" aria-selected="true" data-cat="all">All (14)</button>
-            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-cat="video">Videos &amp; Hooks (7)</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-cat="video">Videos &amp; Hooks (8)</button>
             <button class="filter-btn" type="button" role="tab" aria-selected="false" data-cat="web">Web &amp; Interactive 3D (4)</button>
-            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-cat="systems">Systems &amp; 3D Studio (3)</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-cat="systems">Systems &amp; 3D Studio (2)</button>
           </div>
           <div class="search-wrap">
             <input class="search-input" id="catSearch" type="search" placeholder="Search formats (e.g. 2.5D, hook, pixel, ERP)" aria-label="Search studio catalogue" />
@@ -498,7 +609,7 @@
       <div class="wrap">
         <div class="reel-banner reveal" aria-label="Featured 8-style vertical showreel">
           <button class="reel-thumb" type="button" data-demo="assets/demo_variety_showreel.mp4" data-title="8-Style Variety Showreel (25s)" data-scope="Promo Video" data-usd="From $25" data-bdt="From 2,500 BDT" data-aspect="9:16" aria-label="Play 25-second 8-style vertical showreel">
-            <img src="assets/poster_variety_showreel.jpg" alt="8 video styles in 25 seconds vertical showreel cover" />
+            <img src="assets/poster_variety_showreel.jpg" alt="8 video styles in 25 seconds vertical showreel cover" width="720" height="1280" fetchpriority="high" decoding="async" />
             <span class="reel-thumb-play" aria-hidden="true">
               <svg width="10" height="12" viewBox="0 0 13 15" fill="currentColor"><path d="M1 1L12 7.5L1 14V1Z"/></svg>
             </span>
@@ -520,14 +631,10 @@
         </div>
 
         <div class="cat-grid" id="catGrid">
-          <!-- VIDEOS & HOOKS (7) -->
+          <!-- VIDEOS & HOOKS (8) -->
           <article class="offer-card reveal" data-cat="video" data-keywords="promo video launch kinetic reels ad x facebook youtube">
             <div class="offer-media contain">
-              <img src="assets/poster_promo_card.jpg" alt="Promo video title frame" />
-              <button class="media-play-btn" type="button" data-demo="assets/demo_hyperframes_launch.mp4" data-title="Promo Video Demo" data-scope="Promo Video" data-usd="From $25" data-bdt="From 2,500 BDT">
-                <svg width="9" height="11" viewBox="0 0 13 15" fill="currentColor" aria-hidden="true"><path d="M1 1L12 7.5L1 14V1Z"/></svg>
-                <span>Watch demo</span>
-              </button>
+              <img src="assets/poster_promo_card.jpg" alt="Promo video title frame" width="1280" height="720" decoding="async" />
             </div>
             <div class="offer-body">
               <div class="offer-top-meta"><span>Videos &amp; Hooks</span><span>48 hours</span></div>
@@ -537,6 +644,7 @@
               <div class="offer-foot">
                 <div class="offer-price tabular" data-usd="From $25" data-bdt="From 2,500 BDT">From $25</div>
                 <div class="offer-actions">
+                  <button class="btn btn-paper-outline demo-btn" type="button" data-demo="assets/demo_hyperframes_launch.mp4" data-title="Promo Video Demo" data-scope="Promo Video" data-usd="From $25" data-bdt="From 2,500 BDT"><svg width="9" height="11" viewBox="0 0 13 15" fill="currentColor" aria-hidden="true"><path d="M1 1L12 7.5L1 14V1Z"/></svg><span>Watch demo</span></button>
                   <a class="btn btn-ink" href="index.html?scope=Promo%20Video#order">Free preview</a>
                 </div>
               </div>
@@ -545,11 +653,7 @@
 
           <article class="offer-card reveal" data-cat="video" data-keywords="3 hook ad makeover scroll stop reels shorts x opener split screen">
             <div class="offer-media contain">
-              <img src="assets/poster_3hook.jpg" alt="3-Hook Ad Makeover split-screen demo frame" />
-              <button class="media-play-btn" type="button" data-demo="assets/demo_3hook_makeover.mp4" data-title="3-Hook Ad Makeover Demo" data-scope="3-Hook Ad Makeover" data-usd="$25" data-bdt="2,500 BDT">
-                <svg width="9" height="11" viewBox="0 0 13 15" fill="currentColor" aria-hidden="true"><path d="M1 1L12 7.5L1 14V1Z"/></svg>
-                <span>Watch demo</span>
-              </button>
+              <img src="assets/poster_3hook.jpg" alt="3-Hook Ad Makeover split-screen demo frame" width="1280" height="720" decoding="async" />
             </div>
             <div class="offer-body">
               <div class="offer-top-meta"><span>Videos &amp; Hooks</span><span>24 to 48 hours</span></div>
@@ -559,6 +663,7 @@
               <div class="offer-foot">
                 <div class="offer-price tabular" data-usd="$25" data-bdt="2,500 BDT">$25</div>
                 <div class="offer-actions">
+                  <button class="btn btn-paper-outline demo-btn" type="button" data-demo="assets/demo_3hook_makeover.mp4" data-title="3-Hook Ad Makeover Demo" data-scope="3-Hook Ad Makeover" data-usd="$25" data-bdt="2,500 BDT"><svg width="9" height="11" viewBox="0 0 13 15" fill="currentColor" aria-hidden="true"><path d="M1 1L12 7.5L1 14V1Z"/></svg><span>Watch demo</span></button>
                   <a class="btn btn-ink" href="index.html?scope=3-Hook%20Ad%20Makeover#order">Free preview</a>
                 </div>
               </div>
@@ -567,11 +672,7 @@
 
           <article class="offer-card reveal" data-cat="video" data-keywords="photo to 2.5d moving film parallax depth still product camera">
             <div class="offer-media contain">
-              <img src="assets/poster_photo_25d.jpg" alt="Photo to 2.5D Moving Film split comparison frame" />
-              <button class="media-play-btn" type="button" data-demo="assets/demo_photo_to_25d.mp4" data-title="Photo to 2.5D Moving Film Demo" data-scope="Photo to 2.5D Moving Film" data-usd="$35" data-bdt="3,500 BDT">
-                <svg width="9" height="11" viewBox="0 0 13 15" fill="currentColor" aria-hidden="true"><path d="M1 1L12 7.5L1 14V1Z"/></svg>
-                <span>Watch demo</span>
-              </button>
+              <img src="assets/poster_photo_25d.jpg" alt="Photo to 2.5D Moving Film split comparison frame" width="1280" height="720" decoding="async" />
             </div>
             <div class="offer-body">
               <div class="offer-top-meta"><span>Videos &amp; Hooks</span><span>48 hours</span></div>
@@ -581,6 +682,7 @@
               <div class="offer-foot">
                 <div class="offer-price tabular" data-usd="$35" data-bdt="3,500 BDT">$35</div>
                 <div class="offer-actions">
+                  <button class="btn btn-paper-outline demo-btn" type="button" data-demo="assets/demo_photo_to_25d.mp4" data-title="Photo to 2.5D Moving Film Demo" data-scope="Photo to 2.5D Moving Film" data-usd="$35" data-bdt="3,500 BDT"><svg width="9" height="11" viewBox="0 0 13 15" fill="currentColor" aria-hidden="true"><path d="M1 1L12 7.5L1 14V1Z"/></svg><span>Watch demo</span></button>
                   <a class="btn btn-ink" href="index.html?scope=Photo%20to%202.5D%20Moving%20Film#order">Free preview</a>
                 </div>
               </div>
@@ -589,11 +691,7 @@
 
           <article class="offer-card reveal" data-cat="video" data-keywords="whiteboard stickman explainer sketch bangla english clinic coaching">
             <div class="offer-media light contain">
-              <img src="assets/poster_stickman_explainer.jpg" alt="Whiteboard explainer stickman frame on warm paper" />
-              <button class="media-play-btn" type="button" data-demo="assets/demo_stickman_explainer.mp4" data-title="Whiteboard Explainer Demo" data-scope="Whiteboard Explainer" data-usd="$35" data-bdt="3,500 BDT">
-                <svg width="9" height="11" viewBox="0 0 13 15" fill="currentColor" aria-hidden="true"><path d="M1 1L12 7.5L1 14V1Z"/></svg>
-                <span>Watch demo</span>
-              </button>
+              <img src="assets/poster_stickman_explainer.jpg" alt="Whiteboard explainer stickman frame on warm paper" width="1280" height="720" loading="lazy" decoding="async" />
             </div>
             <div class="offer-body">
               <div class="offer-top-meta"><span>Videos &amp; Hooks</span><span>48 hours</span></div>
@@ -603,6 +701,7 @@
               <div class="offer-foot">
                 <div class="offer-price tabular" data-usd="$35" data-bdt="3,500 BDT">$35</div>
                 <div class="offer-actions">
+                  <button class="btn btn-paper-outline demo-btn" type="button" data-demo="assets/demo_stickman_explainer.mp4" data-title="Whiteboard Explainer Demo" data-scope="Whiteboard Explainer" data-usd="$35" data-bdt="3,500 BDT"><svg width="9" height="11" viewBox="0 0 13 15" fill="currentColor" aria-hidden="true"><path d="M1 1L12 7.5L1 14V1Z"/></svg><span>Watch demo</span></button>
                   <a class="btn btn-ink" href="index.html?scope=Whiteboard%20Explainer#order">Free preview</a>
                 </div>
               </div>
@@ -611,11 +710,7 @@
 
           <article class="offer-card reveal" data-cat="video" data-keywords="faceless shorts pack b9 b7 b3 whiteboard pixel retro tv youtube tiktok">
             <div class="offer-media contain">
-              <img src="assets/poster_shorts_styles.jpg" alt="Three pure-code Shorts styles: Whiteboard, Pixel, and Retro TV" />
-              <button class="media-play-btn" type="button" data-demo="assets/demo_shorts_styles.mp4" data-title="Faceless Shorts Pack Demo (B9 / B7 / B3)" data-scope="Faceless Shorts Pack" data-usd="$35" data-bdt="3,500 BDT">
-                <svg width="9" height="11" viewBox="0 0 13 15" fill="currentColor" aria-hidden="true"><path d="M1 1L12 7.5L1 14V1Z"/></svg>
-                <span>Watch demo</span>
-              </button>
+              <img src="assets/poster_shorts_styles.jpg" alt="Three pure-code Shorts styles: Whiteboard, Pixel, and Retro TV" width="1280" height="720" loading="lazy" decoding="async" />
             </div>
             <div class="offer-body">
               <div class="offer-top-meta"><span>Videos &amp; Hooks</span><span>48 hours</span></div>
@@ -625,6 +720,7 @@
               <div class="offer-foot">
                 <div class="offer-price tabular" data-usd="$35" data-bdt="3,500 BDT">$35</div>
                 <div class="offer-actions">
+                  <button class="btn btn-paper-outline demo-btn" type="button" data-demo="assets/demo_shorts_styles.mp4" data-title="Faceless Shorts Pack Demo (B9 / B7 / B3)" data-scope="Faceless Shorts Pack" data-usd="$35" data-bdt="3,500 BDT"><svg width="9" height="11" viewBox="0 0 13 15" fill="currentColor" aria-hidden="true"><path d="M1 1L12 7.5L1 14V1Z"/></svg><span>Watch demo</span></button>
                   <a class="btn btn-ink" href="index.html?scope=Faceless%20Shorts%20Pack#order">Free preview</a>
                 </div>
               </div>
@@ -633,11 +729,7 @@
 
           <article class="offer-card reveal" data-cat="video" data-keywords="story driven ad editorial vox voiceover chart collage narration">
             <div class="offer-media contain">
-              <img src="assets/poster_story_ad.jpg" alt="Story-Driven Ad editorial documentary demo frame" />
-              <button class="media-play-btn" type="button" data-demo="assets/demo_story_ad.mp4" data-title="Story-Driven Ad Demo" data-scope="Story-Driven Ad" data-usd="$45" data-bdt="4,800 BDT">
-                <svg width="9" height="11" viewBox="0 0 13 15" fill="currentColor" aria-hidden="true"><path d="M1 1L12 7.5L1 14V1Z"/></svg>
-                <span>Watch demo</span>
-              </button>
+              <img src="assets/poster_story_ad.jpg" alt="Story-Driven Ad editorial documentary demo frame" width="1280" height="720" loading="lazy" decoding="async" />
             </div>
             <div class="offer-body">
               <div class="offer-top-meta"><span>Videos &amp; Hooks</span><span>72 hours</span></div>
@@ -647,6 +739,7 @@
               <div class="offer-foot">
                 <div class="offer-price tabular" data-usd="$45" data-bdt="4,800 BDT">$45</div>
                 <div class="offer-actions">
+                  <button class="btn btn-paper-outline demo-btn" type="button" data-demo="assets/demo_story_ad.mp4" data-title="Story-Driven Ad Demo" data-scope="Story-Driven Ad" data-usd="$45" data-bdt="4,800 BDT"><svg width="9" height="11" viewBox="0 0 13 15" fill="currentColor" aria-hidden="true"><path d="M1 1L12 7.5L1 14V1Z"/></svg><span>Watch demo</span></button>
                   <a class="btn btn-ink" href="index.html?scope=Story-Driven%20Ad#order">Free preview</a>
                 </div>
               </div>
@@ -655,11 +748,7 @@
 
           <article class="offer-card reveal" data-cat="video" data-keywords="full launch film 5 act product walkthrough software saas cursor">
             <div class="offer-media">
-              <img src="assets/poster_launch_hero.jpg" alt="Full launch film studio dial enhancement frame" />
-              <button class="media-play-btn" type="button" data-demo="assets/demo_launch_16x9.mp4" data-title="Full Launch Film Demo" data-scope="Full Launch Film" data-usd="$50" data-bdt="5,000 BDT">
-                <svg width="9" height="11" viewBox="0 0 13 15" fill="currentColor" aria-hidden="true"><path d="M1 1L12 7.5L1 14V1Z"/></svg>
-                <span>Watch demo</span>
-              </button>
+              <img src="assets/poster_launch_hero.jpg" alt="Full launch film studio dial enhancement frame" width="1280" height="720" loading="lazy" decoding="async" />
             </div>
             <div class="offer-body">
               <div class="offer-top-meta"><span>Videos &amp; Hooks</span><span>48 hours</span></div>
@@ -669,7 +758,27 @@
               <div class="offer-foot">
                 <div class="offer-price tabular" data-usd="$50" data-bdt="5,000 BDT">$50</div>
                 <div class="offer-actions">
+                  <button class="btn btn-paper-outline demo-btn" type="button" data-demo="assets/demo_launch_16x9.mp4" data-title="Full Launch Film Demo" data-scope="Full Launch Film" data-usd="$50" data-bdt="5,000 BDT"><svg width="9" height="11" viewBox="0 0 13 15" fill="currentColor" aria-hidden="true"><path d="M1 1L12 7.5L1 14V1Z"/></svg><span>Watch demo</span></button>
                   <a class="btn btn-ink" href="index.html?scope=Full%20Launch%20Film#order">Free preview</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="offer-card reveal" data-cat="video" data-keywords="talking head cutout reels b roll captions coach doctor founder bangla">
+            <div class="offer-media contain">
+              <img src="assets/poster_talking_head.jpg" alt="Talking-Head Cutout Reels split-screen raw vs edited demo frame" width="1280" height="720" loading="lazy" decoding="async" />
+            </div>
+            <div class="offer-body">
+              <div class="offer-top-meta"><span>Videos &amp; Hooks</span><span>48 hours</span></div>
+              <h2>Talking-Head Cutout Reels</h2>
+              <p class="offer-desc">Send a raw phone clip and get side-framing, info cards, clean audio, and Bangla or English captions.</p>
+              <div class="offer-proof">Playable sample included</div>
+              <div class="offer-foot">
+                <div class="offer-price tabular" data-usd="$35" data-bdt="3,500 BDT">$35</div>
+                <div class="offer-actions">
+                  <button class="btn btn-paper-outline demo-btn" type="button" data-demo="assets/demo_talking_head.mp4" data-title="Talking-Head Cutout Reels Demo" data-scope="Talking-Head Cutout Reels" data-usd="$35" data-bdt="3,500 BDT" data-aspect="9:16"><svg width="9" height="11" viewBox="0 0 13 15" fill="currentColor" aria-hidden="true"><path d="M1 1L12 7.5L1 14V1Z"/></svg><span>Watch demo</span></button>
+                  <a class="btn btn-ink" href="index.html?scope=Talking-Head%20Cutout%20Reels#order">Free preview</a>
                 </div>
               </div>
             </div>
@@ -678,7 +787,7 @@
           <!-- WEB & INTERACTIVE 3D (4) -->
           <article class="offer-card reveal" data-cat="web" data-keywords="custom drawing pack sketch illustration draw on social art">
             <div class="offer-media">
-              <img src="assets/studio_desk.jpg" alt="Creative studio desk setup" loading="lazy" />
+              <img src="assets/card_drawing_pack.jpg" alt="Custom hand-drawn illustration pack with draw-on strokes" width="1280" height="720" loading="lazy" decoding="async" />
             </div>
             <div class="offer-body">
               <div class="offer-top-meta"><span>Web &amp; Interactive 3D</span><span>48 hours</span></div>
@@ -696,7 +805,7 @@
 
           <article class="offer-card reveal" data-cat="web" data-keywords="website plus video landing page mobile whatsapp business site">
             <div class="offer-media">
-              <img src="assets/web_showcase.jpg" alt="Mobile-friendly business website displayed on laptop" loading="lazy" />
+              <img src="assets/web_showcase.jpg" alt="Mobile-friendly business website displayed on laptop" width="1280" height="720" loading="lazy" decoding="async" />
             </div>
             <div class="offer-body">
               <div class="offer-top-meta"><span>Web &amp; Interactive 3D</span><span>4 to 5 days</span></div>
@@ -714,7 +823,7 @@
 
           <article class="offer-card reveal" data-cat="web" data-keywords="interactive 3d banner webgl threejs hero rotating product">
             <div class="offer-media">
-              <img src="assets/studio_hardware.jpg" alt="Studio hardware object for 3D web banner" loading="lazy" />
+              <img src="assets/card_webgl_3d.jpg" alt="Interactive 3D WebGL hero object preview" width="1280" height="720" loading="lazy" decoding="async" />
             </div>
             <div class="offer-body">
               <div class="offer-top-meta"><span>Web &amp; Interactive 3D</span><span>5 to 7 days</span></div>
@@ -732,7 +841,7 @@
 
           <article class="offer-card reveal" data-cat="web" data-keywords="360 showroom tour admin real estate interior cafe property">
             <div class="offer-media">
-              <img src="assets/hero_backdrop.jpg" alt="Moody architectural lighting for 360 showroom tours" loading="lazy" />
+              <img src="assets/hero_backdrop.jpg" alt="Moody architectural lighting for 360 showroom tours" width="1344" height="756" loading="lazy" decoding="async" />
             </div>
             <div class="offer-body">
               <div class="offer-top-meta"><span>Web &amp; Interactive 3D</span><span>7 to 14 days</span></div>
@@ -748,32 +857,10 @@
             </div>
           </article>
 
-          <!-- SYSTEMS & 3D STUDIO (3) -->
-          <article class="offer-card reveal" data-cat="systems" data-keywords="talking head cutout reels b roll captions coach doctor founder bangla">
-            <div class="offer-media contain">
-              <img src="assets/poster_talking_head.jpg" alt="Talking-Head Cutout Reels split-screen raw vs edited demo frame" />
-              <button class="media-play-btn" type="button" data-demo="assets/demo_talking_head.mp4" data-title="Talking-Head Cutout Reels Demo" data-scope="Talking-Head Cutout Reels" data-usd="$35" data-bdt="3,500 BDT">
-                <svg width="9" height="11" viewBox="0 0 13 15" fill="currentColor" aria-hidden="true"><path d="M1 1L12 7.5L1 14V1Z"/></svg>
-                <span>Watch demo</span>
-              </button>
-            </div>
-            <div class="offer-body">
-              <div class="offer-top-meta"><span>Systems &amp; 3D Studio</span><span>48 hours</span></div>
-              <h2>Talking-Head Cutout Reels</h2>
-              <p class="offer-desc">Send a raw phone clip and get side-framing, info cards, clean audio, and Bangla or English captions.</p>
-              <div class="offer-proof">Playable sample included</div>
-              <div class="offer-foot">
-                <div class="offer-price tabular" data-usd="$35" data-bdt="3,500 BDT">$35</div>
-                <div class="offer-actions">
-                  <a class="btn btn-ink" href="index.html?scope=Talking-Head%20Cutout%20Reels#order">Free preview</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
+          <!-- SYSTEMS & 3D STUDIO (2) -->
           <article class="offer-card reveal" data-cat="systems" data-keywords="business system mini erp orders stock dues dashboard owned">
             <div class="offer-media">
-              <img src="assets/erp_dashboard.jpg" alt="Owned order and stock dashboard on laptop and phone" loading="lazy" />
+              <img src="assets/erp_dashboard.jpg" alt="Owned order and stock dashboard on laptop and phone" width="1280" height="720" loading="lazy" decoding="async" />
             </div>
             <div class="offer-body">
               <div class="offer-top-meta"><span>Systems &amp; 3D Studio</span><span>7 to 14 days</span></div>
@@ -791,7 +878,7 @@
 
           <article class="offer-card reveal" data-cat="systems" data-keywords="3d brand film character mascot blender glb rig custom">
             <div class="offer-media">
-              <img src="assets/cta_backdrop.jpg" alt="Cinema lens lighting representing custom 3D brand films" loading="lazy" />
+              <img src="assets/card_3d_character.jpg" alt="Custom 3D character and product render preview" width="1280" height="720" loading="lazy" decoding="async" />
             </div>
             <div class="offer-body">
               <div class="offer-top-meta"><span>Systems &amp; 3D Studio</span><span>5 to 10 days</span></div>
@@ -861,7 +948,7 @@
       <button class="modal-close" id="modalClose" type="button">Close</button>
     </div>
     <div class="modal-body">
-      <video id="modalVideo" controls playsinline></video>
+      <video id="modalVideo" controls playsinline preload="none"></video>
     </div>
     <div class="modal-foot">
       <span id="modalPrice" class="tabular">From $25</span>
@@ -947,18 +1034,29 @@
 
       function applyFilter() {
         const q = (searchInput.value || "").trim().toLowerCase();
-        let shown = 0;
+        const visibleCards = [];
         cards.forEach((card) => {
+          card.classList.remove("span-half", "span-full");
           const matchCat = activeCat === "all" || card.dataset.cat === activeCat;
           const hay = (card.innerText + " " + (card.dataset.keywords || "")).toLowerCase();
           const matchQ = !q || hay.includes(q);
           const vis = matchCat && matchQ;
           card.hidden = !vis;
           if (vis) {
-            shown++;
+            visibleCards.push(card);
             card.classList.add("is-visible");
           }
         });
+        const shown = visibleCards.length;
+        if (shown === 1) {
+          visibleCards[0].classList.add("span-full");
+        } else if (shown === 2 || shown === 4) {
+          visibleCards.forEach((c) => c.classList.add("span-half"));
+        } else if (shown % 3 === 2) {
+          visibleCards.slice(-2).forEach((c) => c.classList.add("span-half"));
+        } else if (shown > 4 && shown % 3 === 1) {
+          visibleCards.slice(-4).forEach((c) => c.classList.add("span-half"));
+        }
         resultMeta.textContent = `Showing ${shown} of ${cards.length} formats`;
         emptyState.hidden = shown > 0;
       }

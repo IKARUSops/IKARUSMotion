@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ikarusops.github.io/IKARUSMotion/sitemap.xml
