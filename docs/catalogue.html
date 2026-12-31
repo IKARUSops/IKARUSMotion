@@ -118,7 +118,7 @@
     /* Navbar */
     .site-nav {
       position: sticky; top: 0; z-index: 120; height: var(--nav-h);
-      background: rgba(7, 7, 9, 0.96);
+      background: var(--bg);
       border-bottom: 1px solid var(--line);
     }
     .nav-in {
@@ -211,8 +211,63 @@
       background-color: var(--paper); color: var(--paper-ink);
       background-image: radial-gradient(rgba(20, 20, 24, 0.08) 1px, transparent 1px);
       background-size: 22px 22px;
-      padding: 46px 0 72px;
+      padding: 36px 0 72px;
     }
+
+    /* Featured 9:16 Variety Showreel Banner */
+    .reel-banner {
+      margin-bottom: 28px;
+      background: #0B0B0F;
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      display: grid;
+      grid-template-columns: 126px minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+      box-shadow: 0 18px 40px rgba(10, 10, 16, 0.16);
+    }
+    .reel-thumb {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #050507;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+    }
+    .reel-thumb img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.24s var(--ease);
+    }
+    .reel-thumb:hover img { transform: scale(1.03); }
+    .reel-thumb-play {
+      position: absolute; bottom: 8px; right: 8px;
+      width: 34px; height: 34px; border-radius: 999px;
+      background: var(--accent); color: var(--white);
+      display: grid; place-items: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      transition: transform 0.15s var(--ease), background-color 0.15s ease;
+    }
+    .reel-thumb:hover .reel-thumb-play { transform: scale(1.08); background: var(--accent-hover); }
+    .reel-eyebrow {
+      font-size: 12px; font-weight: 600; color: var(--accent-text);
+      text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px;
+    }
+    .reel-info h2 {
+      margin: 0; font-size: clamp(21px, 2.5vw, 27px); font-weight: 700;
+      letter-spacing: -0.025em; line-height: 1.15; color: var(--white);
+    }
+    .reel-info p {
+      margin: 8px 0 14px; font-size: 14.5px; color: #CFCFD9; max-width: 600px; line-height: 1.48;
+    }
+    .reel-facts {
+      display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 16px;
+      font-size: 13px; color: #B8B8C5; font-weight: 500;
+    }
+    .reel-facts strong { color: var(--white); font-weight: 600; }
+    .reel-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
     .cat-grid {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
     }
@@ -317,6 +372,9 @@
       background: #0B0B0F; color: var(--white);
       box-shadow: 0 30px 90px rgba(0, 0, 0, 0.72);
     }
+    dialog#demoModal.is-portrait {
+      width: min(420px, calc(100% - 28px));
+    }
     dialog#demoModal::backdrop { background: rgba(4, 4, 6, 0.84); }
     .modal-head {
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -329,6 +387,9 @@
     }
     .modal-close:hover { background: var(--white); color: var(--bg); }
     .modal-body { background: #050507; aspect-ratio: 16 / 9; }
+    dialog#demoModal.is-portrait .modal-body {
+      aspect-ratio: 9 / 16; max-height: 70vh; margin-inline: auto;
+    }
     .modal-body video { width: 100%; height: 100%; display: block; object-fit: contain; }
     .modal-foot {
       display: flex; align-items: center; justify-content: space-between; gap: 14px;
@@ -349,12 +410,15 @@
       .search-wrap { flex: 1 1 100%; }
       .bundle-card { grid-template-columns: 1fr; }
       .bundle-side { text-align: left; }
+      .reel-banner { grid-template-columns: 1fr; padding: 20px; gap: 16px; }
+      .reel-thumb { max-width: 156px; width: 100%; }
     }
     @media (max-width: 480px) {
       .wrap { width: calc(100% - 28px); }
       .offer-foot { flex-direction: column; align-items: stretch; }
       .offer-actions .btn { width: 100%; }
       .cta-btns .btn { width: 100%; }
+      .reel-actions .btn { width: 100%; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -432,6 +496,29 @@
 
     <section class="band-paper" aria-label="All 14 studio formats">
       <div class="wrap">
+        <div class="reel-banner reveal" aria-label="Featured 8-style vertical showreel">
+          <button class="reel-thumb" type="button" data-demo="assets/demo_variety_showreel.mp4" data-title="8-Style Variety Showreel (25s)" data-scope="Promo Video" data-usd="From $25" data-bdt="From 2,500 BDT" data-aspect="9:16" aria-label="Play 25-second 8-style vertical showreel">
+            <img src="assets/poster_variety_showreel.jpg" alt="8 video styles in 25 seconds vertical showreel cover" />
+            <span class="reel-thumb-play" aria-hidden="true">
+              <svg width="10" height="12" viewBox="0 0 13 15" fill="currentColor"><path d="M1 1L12 7.5L1 14V1Z"/></svg>
+            </span>
+          </button>
+          <div class="reel-info">
+            <div class="reel-eyebrow">Featured Showreel · Vertical 9:16</div>
+            <h2>Watch 8 video styles in 25 seconds.</h2>
+            <p>Start here to see the range across our catalogue: bold launch ads, clean Bangla and English captions, split-screen explainers, and before-and-after cuts.</p>
+            <div class="reel-facts">
+              <span><strong class="tabular" data-usd="From $25" data-bdt="From 2,500 BDT">From $25</strong></span>
+              <span><strong>48-hour delivery</strong></span>
+              <span>Free 8s preview first</span>
+            </div>
+            <div class="reel-actions">
+              <button class="btn btn-accent" type="button" data-demo="assets/demo_variety_showreel.mp4" data-title="8-Style Variety Showreel (25s)" data-scope="Promo Video" data-usd="From $25" data-bdt="From 2,500 BDT" data-aspect="9:16">Watch 25s showreel</button>
+              <a class="btn btn-outline" href="index.html?scope=Promo%20Video#order">Request a free preview</a>
+            </div>
+          </div>
+        </div>
+
         <div class="cat-grid" id="catGrid">
           <!-- VIDEOS & HOOKS (7) -->
           <article class="offer-card reveal" data-cat="video" data-keywords="promo video launch kinetic reels ad x facebook youtube">
@@ -831,7 +918,7 @@
 
       // Global currency toggle synced via localStorage
       const currButtons = [...document.querySelectorAll(".curr-btn")];
-      const priceEls = [...document.querySelectorAll("[data-usd][data-bdt]:not(.media-play-btn)")];
+      const priceEls = [...document.querySelectorAll("[data-usd][data-bdt]:not([data-demo])")];
       function setCurrency(curr) {
         activeCurr = curr === "bdt" ? "bdt" : "usd";
         try { localStorage.setItem("ikarus_curr", activeCurr); } catch {}
@@ -898,14 +985,16 @@
         modalVideo.pause();
         modalVideo.removeAttribute("src");
         modalVideo.load();
+        modal.classList.remove("is-portrait");
         if (modal.open) modal.close();
       }
-      document.querySelectorAll(".media-play-btn").forEach((btn) => {
+      document.querySelectorAll("[data-demo]").forEach((btn) => {
         btn.addEventListener("click", () => {
           modalTitle.textContent = btn.dataset.title || "Demo Preview";
           modalPrice.textContent = btn.dataset[activeCurr] || btn.dataset.usd || "";
           const scope = btn.dataset.scope || "Promo Video";
           modalOrderLink.href = `index.html?scope=${encodeURIComponent(scope)}#order`;
+          modal.classList.toggle("is-portrait", btn.dataset.aspect === "9:16");
           modalVideo.src = btn.dataset.demo;
           modal.showModal();
           const pr = modalVideo.play();
