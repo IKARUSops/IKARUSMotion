@@ -94,6 +94,8 @@ Every client project follows one repeatable loop inside `clients/<slug>/` so we 
 
 ## 4. Audited Repo & Tool License Matrix (~45 Repos, Verified Dec 31, 2026)
 
+> **Installed live in `.agents/skills/` and registered in `~/.gemini/skills/` (11 skills, 97 files, ~725 KB, MIT / Apache-2.0):** `deslop`, `frontend-design`, `design-taste-frontend`, `taste-copywriting`, `impeccable`, `emil-design-eng`, `interface-review`, `jury`, `cook`, `grilling`, and `shot-director`. Each folder preserves its upstream `LICENSE` file.
+
 ### A. `ADOPT`: Commercial-Safe, `$0`, High Leverage
 | Repo / Tool | License | Role in Studio OS |
 | --- | --- | --- |
