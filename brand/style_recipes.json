@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "studio": "IKARUS Motion",
+  "description": "Level 3 reusable visual and motion style recipes with exact tokens and Nano Banana 3 prompt anchors.",
+  "recipes": [
+    {
+      "id": "signal_vermilion_dark_editorial",
+      "label": "Signal Vermilion Dark Editorial",
+      "best_for": ["launch_films", "promo_ads", "studio_sites", "saas_heroes"],
+      "tokens": {
+        "bg": "#070709",
+        "surface": "#111114",
+        "ink": "#FFFFFF",
+        "muted": "#A8A8B3",
+        "accent_display": "#E61E32",
+        "accent_text_small": "#FF5B6B",
+        "success_badge": "#117A38"
+      },
+      "typography": {
+        "display": "Inter / Liberation Sans 700, tight -0.03em tracking",
+        "mono": "JetBrains Mono / Liberation Mono with tabular-nums"
+      },
+      "motion": {
+        "ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "stagger_ms": 60,
+        "transition": "velocity whip or crisp scaleX underline, frame-0 visible hook"
+      },
+      "nano_banana_prompt_anchor": "Minimal obsidian #070709 studio tabletop photography, dramatic directional key light, subtle brushed anodized black metal with one precise #E61E32 vermilion hardware accent, sharp focus, zero text, zero neon purple glow, generous dark negative space for headline copy."
+    },
+    {
+      "id": "warm_dotted_studio_paper",
+      "label": "Warm Dotted Studio Paper",
+      "best_for": ["pricing_sections", "whiteboard_explainers", "data_charts", "talking_head_paper_clean"],
+      "tokens": {
+        "bg": "#F7F5F0",
+        "card": "#FFFFFF",
+        "ink": "#141418",
+        "muted": "#4C4C56",
+        "accent_wcag": "#C41628",
+        "line": "rgba(20, 20, 24, 0.14)",
+        "dot_pattern": "radial-gradient(rgba(20, 20, 24, 0.08) 1px, transparent 1px) / 22px 22px"
+      },
+      "typography": {
+        "display": "Liberation Sans / Inter 700 in #141418",
+        "accent_italic": "Liberation Serif Italic in #C41628"
+      },
+      "motion": {
+        "ease": "power3.out",
+        "stagger_ms": 80,
+        "transition": "clean ink reveal and left-origin scaleX bars"
+      },
+      "nano_banana_prompt_anchor": "Clean editorial flat-lay on warm off-white #F7F5F0 matte cotton paper, crisp natural softbox shadow, minimal charcoal ink objects with one muted crimson #C41628 accent, zero clutter, no garish colors."
+    },
+    {
+      "id": "documentary_monochrome_serif",
+      "label": "Documentary Monochrome Serif",
+      "best_for": ["story_driven_ads", "brand_films", "founder_stories"],
+      "tokens": {
+        "bg": "#070709",
+        "paper_alt": "#F7F5F0",
+        "ink": "#FFFFFF",
+        "muted": "#D4D4DE",
+        "accent_disk": "#E61E32",
+        "gold_alt": "#E3A938"
+      },
+      "typography": {
+        "lead_sans": "Liberation Sans 700",
+        "punchline_serif": "Liberation Serif Italic 400"
+      },
+      "motion": {
+        "ease": "power3.out",
+        "stagger_ms": 80,
+        "transition": "slow Ken Burns photo scale (1.02 to 1.08) + vermilion circle scale + crisp italic serif slide"
+      },
+      "nano_banana_prompt_anchor": "High-contrast black and white editorial documentary photograph, crisp silver-gelatin contrast, clean subject silhouette ready for RGBA cutout over a solid geometric accent disk, zero text, zero watermark."
+    },
+    {
+      "id": "bangla_5050_split_explainer",
+      "label": "Bangla & EN 50/50 Split Explainer",
+      "best_for": ["talking_head_reels", "clinic_coaching_ads", "smb_tutorials"],
+      "tokens": {
+        "bg": "#F7F5F0",
+        "board_bg": "#FFFFFF",
+        "ink": "#141418",
+        "caption_bg": "#070709",
+        "caption_ink": "#FFFFFF",
+        "accent": "#C41628",
+        "check_green": "#117A38"
+      },
+      "typography": {
+        "bangla": "MuktiLocal / Lohit Bengali bundled via @font-face (HarfBuzz shaping)",
+        "latin": "Liberation Sans 600-700"
+      },
+      "motion": {
+        "ease": "power2.out",
+        "stagger_ms": 120,
+        "transition": "top 50% diagram checklist sync + mid-seam captions + bottom 50% face-centered speaker crop"
+      },
+      "nano_banana_prompt_anchor": "Simple flat editorial diagram illustration on clean #FFFFFF background, thick crisp charcoal outlines, one #C41628 highlight accent, zero text inside image, generous padding for mid-seam subtitles."
+    },
+    {
+      "id": "threejs_12pass_hero",
+      "label": "Interactive 3D / WebGL Flagship Hero",
+      "best_for": ["3d_web_banners", "flagship_websites", "hardware_launches"],
+      "tokens": {
+        "bg": "#070709",
+        "surface": "#111114",
+        "ink": "#FFFFFF",
+        "accent_emissive": "#E61E32",
+        "tone_mapping": "ACESFilmicToneMapping / AgX"
+      },
+      "typography": {
+        "display": "Inter 700, tight headline beside interactive canvas",
+        "labels": "JetBrains Mono uppercase micro-labels"
+      },
+      "motion": {
+        "mobile_dpr_cap": 1.5,
+        "fallback": "Static high-res poster for prefers-reduced-motion and low-GPU phones"
+      },
+      "nano_banana_prompt_anchor": "Studio 3/4 product hero concept on dark #070709 plinth, calibrated key and rim lighting, brushed metallic PBR roughness variation, crisp silhouette for Blender 4.5 numeric-spec reconstruction and Three.js export."
+    }
+  ]
+}

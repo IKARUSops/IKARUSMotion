@@ -16,6 +16,7 @@ Before coding any new landing page, client mockup, Mini-ERP dashboard, or video 
 | **shadcn/ui MCP** | MIT | https://ui.shadcn.com/docs/mcp | Accessible React/Tailwind UI blocks, tables, dialogs, forms, dashboards, and custom registries |
 | **Magic UI MCP** | MIT | https://magicui.design/docs/mcp | Open-source animated landing-page components (marquees, bento grids, number tickers) |
 | **Motion Docs MCP** | MIT | https://mcp.motion.dev | Official `motiondivision/motion` MCP (free, no account) searching live Motion docs and example metadata |
+| **Inspo MCP (`Nutlope/inspo`)** | MIT | https://github.com/Nutlope/inspo | Free local Mobbin replacement indexing 2,320 pages across 832 production sites, 68 components, and `DESIGN.md` tokens (study only) |
 | **Penpot** | MPL-2.0 | https://penpot.app/ | Open-source Figma alternative when a client asks for editable design source files |
 
 *(Note: **Mobbin MCP** is paid-only on Pro/Team/Enterprise plans. Skip it under `$0`-upfront economics.)*
@@ -28,9 +29,25 @@ Always clone and audit third-party skills in `/tmp/skill_audit/` (verify `LICENS
 | Repo | License | What It Adds |
 | --- | --- | --- |
 | [`nextlevelbuilder/ui-ux-pro-max-skill`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | Local searchable design database (79 styles, 192 palettes, 74 font pairings, 119 UX guidelines, 17 GSAP presets, 25 chart types) |
-| [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable) | Apache-2.0 | Anti-AI-slop visual craft rules and UI critique workflow |
+| [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable) | Apache-2.0 | Anti-AI-slop visual craft rules (`polish`, `bolder`, `critique`, `audit`) |
+| [`Leonxlnx/taste-skill`](https://github.com/Leonxlnx/taste-skill) | MIT | Art-direction and anti-slop copywriting skills using visual references |
+| [`Leonxlnx/cook`](https://github.com/Leonxlnx/cook) | MIT | Fresh-context autonomous build-critic-fix loop for visual work |
+| [`juliobsz/skills`](https://github.com/juliobsz/skills) | MIT | `/awwwards` builder + `/jury` blind QA (desktop/mobile/reduced-motion, LCP/CLS, axe, hover/focus) |
+| [`jakubkrehel/skills`](https://github.com/jakubkrehel/skills) | MIT | 17 UI-craft skills (`interface-review`, `viewport-audit`, typography, color, accessibility) |
+| [`emilkowalski/skills`](https://github.com/emilkowalski/skills) | MIT | 17 design-engineering & motion skills (easing, choreography, CLS fixes) |
+| [`anthropics/skills`](https://github.com/anthropics/skills/tree/main/skills) | Apache-2.0 *(18/19)* | `frontend-design`, `webapp-testing`, `canvas-design`, `skill-creator` *(skip unlicensed `doc-coauthoring`)* |
+| [`mattpocock/skills`](https://github.com/mattpocock/skills) | MIT | `grill-me` client discovery & `improve-codebase-architecture` |
+| [`cursor/plugins`](https://github.com/cursor/plugins) (`cursor-team-kit/skills/deslop`) | MIT *(subdir)* | Git-diff cleanup removing redundant AI comments, bad `try/catch`, and `any` casts |
+| [`vercel-labs/agent-browser`](https://github.com/vercel-labs/agent-browser) | Apache-2.0 | Fast accessibility-tree headless browser CLI & skill |
 | [`greensock/gsap-skills`](https://github.com/greensock/gsap-skills) | MIT | Official 8-module GSAP timeline, ScrollTrigger, and performance skills |
 | [`AustinZ21/cinematic-skills`](https://github.com/AustinZ21/cinematic-skills) | MIT | `shot-director` (22 camera moves, 9 look-alike pairs) and `still-to-film` (use `Depth Anything V2 Small`, Apache-2.0) |
+| [`cth9191/blender-to-web`](https://github.com/cth9191/blender-to-web) | MIT | Numeric-spec Blender models exported to look-matched Three.js web heroes |
+| [`oil-oil/oil-motion`](https://github.com/oil-oil/oil-motion) | MIT | Scroll-, pointer-, drag-, and tilt-scrubbed frame sequences for flagship sites |
+| [`JuneYaooo/rea-video`](https://github.com/JuneYaooo/rea-video) | Apache-2.0 | Shot-by-shot video reverse engineering to `VIDEO.md` briefs |
+| [`agentnativeinc/v2`](https://github.com/agentnativeinc/v2) | MIT | Local Git-like video version control and timed browser diffs |
+| [`ManimCommunity/manim`](https://github.com/ManimCommunity/manim) & [`librosa/librosa`](https://github.com/librosa/librosa) | MIT / ISC | Technical/math diagram explainers + audio beat/onset detection |
+
+*(Paid **Google AI Ultra 5x** tools (Flow Veo/Omni, Flow Music Lyria 4 stems, Nano Banana 3 RGBA/SVG/depth, Colab L4 1,000 CCUs/mo, 20 TB Drive, Gemini Notebook, Android Studio) are routed inside [`STUDIO_OS_PLAN.md`](../STUDIO_OS_PLAN.md).)*
 
 ---
 
