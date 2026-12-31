@@ -2,6 +2,7 @@
 """Ingestion, normalization, silence compaction, SRT/ASR, face tracking, and LUFS audio mastering."""
 from __future__ import annotations
 
+from difflib import SequenceMatcher
 import hashlib
 import json
 import math
@@ -9,6 +10,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import unicodedata
 import wave
 
 import numpy as np
@@ -594,3 +596,106 @@ def build_master_audio(
         "target_lufs": target_lufs,
         "seed": seed,
     }
+
+
+def _tokenize_caption(text: str) -> list[str]:
+    """Unicode-safe word tokenizer supporting English and Bangla UTF-8 captions."""
+    normalized = unicodedata.normalize("NFC", text).lower()
+    out: list[str] = []
+    cur: list[str] = []
+    for ch in normalized:
+        cat = unicodedata.category(ch)
+        if cat[0] in ("L", "M", "N"):
+            cur.append(ch)
+        else:
+            if cur:
+                out.append("".join(cur))
+                cur = []
+    if cur:
+        out.append("".join(cur))
+    return out
+
+
+def _cue_fields(cue: dict | CaptionChunk) -> tuple[float, float, str]:
+    if isinstance(cue, CaptionChunk):
+        return float(cue.start), float(cue.end), str(cue.text)
+    return float(cue["start"]), float(cue["end"]), str(cue["text"])
+
+
+def detect_retakes(
+    captions: list[dict | CaptionChunk],
+    similarity_threshold: float = 0.62,
+    max_gap_s: float = 6.0,
+) -> list[dict]:
+    """Propose false-start prefix restarts and repeated-take redos (keep later clean take).
+
+    Supports both English and Bangla Unicode text. Candidates are review-gated
+    proposals so intentional emphasis is never silently deleted.
+    """
+    proposals: list[dict] = []
+    if len(captions) < 2:
+        return proposals
+
+    for i in range(len(captions) - 1):
+        s1, e1, t1 = _cue_fields(captions[i])
+        s2, _e2, t2 = _cue_fields(captions[i + 1])
+        gap = s2 - e1
+        if gap > max_gap_s:
+            continue
+        w1 = _tokenize_caption(t1)
+        w2 = _tokenize_caption(t2)
+        if len(w1) < 2 or len(w2) < 2:
+            continue
+
+        reason: str | None = None
+        overlap = 0.0
+
+        # Pattern 1: shorter aborted prefix restart followed by equal/longer completion
+        if len(w1) <= len(w2):
+            prefix_matches = sum(1 for a, b in zip(w1, w2[: len(w1)]) if a == b)
+            prefix_ratio = prefix_matches / len(w1)
+            if prefix_ratio >= similarity_threshold and prefix_matches >= 2:
+                reason = "prefix_restart"
+                overlap = prefix_ratio
+
+        # Pattern 2: full or near-full repeated-take redo
+        if reason is None:
+            set1, set2 = set(w1), set(w2)
+            jaccard = len(set1 & set2) / max(1, len(set1 | set2))
+            seq_ratio = SequenceMatcher(None, w1, w2).ratio()
+            best_sim = max(jaccard, seq_ratio)
+            if best_sim >= similarity_threshold:
+                reason = "repeated_take"
+                overlap = best_sim
+
+        if reason is not None:
+            proposals.append(
+                {
+                    "drop_index": i,
+                    "keep_index": i + 1,
+                    "drop_start": round(s1, 3),
+                    "drop_end": round(e1, 3),
+                    "overlap_ratio": round(overlap, 3),
+                    "reason": reason,
+                    "drop_text": t1,
+                    "keep_text": t2,
+                }
+            )
+    return proposals
+
+
+def filter_retakes(
+    captions: list[dict | CaptionChunk],
+    similarity_threshold: float = 0.62,
+    max_gap_s: float = 6.0,
+) -> tuple[list[dict | CaptionChunk], list[dict]]:
+    """Return (kept_captions, dropped_proposals) using detect_retakes()."""
+    proposals = detect_retakes(
+        captions,
+        similarity_threshold=similarity_threshold,
+        max_gap_s=max_gap_s,
+    )
+    drop_indices = {p["drop_index"] for p in proposals}
+    kept = [c for idx, c in enumerate(captions) if idx not in drop_indices]
+    return kept, proposals
+

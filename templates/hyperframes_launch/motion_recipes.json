@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "palette": {
+    "obsidian": "#070709",
+    "surface": "#111114",
+    "ink": "#FFFFFF",
+    "muted": "#A0A0AA",
+    "quiet": "#767680",
+    "accent": "#E61E32",
+    "accent_text_dark": "#FF5B6B"
+  },
+  "slot_hold_rule": "Every sub-composition timeline must end with `tl.to({}, { duration: SLOT_DURATION }, 0);` matching index.html data-duration to avoid early black flashes.",
+  "recipes": [
+    {
+      "id": "cut_the_curve_vertical_whip",
+      "category": "transition",
+      "use_case": "Velocity-matched whip cut between adjacent product or story beats without hard blink.",
+      "duration_s": 0.33,
+      "gsap_snippet": "tl.to(exitWrap, { y: -150, filter: 'blur(24px)', duration: 0.33, ease: 'power2.in' }); gsap.set(enterWrap, { y: 150, filter: 'blur(24px)' }); tl.to(enterWrap, { y: 0, filter: 'blur(0px)', duration: 0.72, ease: 'power2.out' }, 0);",
+      "css_notes": "Keep overflow: hidden on #root (#070709) and apply transform/filter only to scene wrapper divs.",
+      "slot_hold_required": true,
+      "inspired_by": "nateherkai/herk-edit-kit",
+      "license_note": "MIT (adapted with Signal Vermilion palette, zero AIS brand assets)"
+    },
+    {
+      "id": "word_reveal_carrier_decay",
+      "category": "typography",
+      "use_case": "High-impact headline entrance where the lead word carries momentum and tail words settle tightly.",
+      "duration_s": 0.9,
+      "gsap_snippet": "const offsets = [360, 120, 60, 25, 12]; words.forEach((w, i) => tl.fromTo(w, { x: offsets[Math.min(i, offsets.length - 1)], opacity: 0 }, { x: 0, opacity: 1, duration: i === 0 ? 0.33 : 0.2, ease: i === 0 ? 'expo.out' : 'power2.out' }, i * 0.08));",
+      "css_notes": "Use inline-block spans inside a nowrap flex row with tabular-nums on embedded figures.",
+      "slot_hold_required": true,
+      "inspired_by": "nateherkai/herk-edit-kit",
+      "license_note": "MIT (original IKARUS adaptation)"
+    },
+    {
+      "id": "perspective_grid_parallax",
+      "category": "background",
+      "use_case": "Subtle obsidian floor grid with slow forward drift behind software UI or hardware cutouts.",
+      "duration_s": 5.5,
+      "gsap_snippet": "tl.fromTo('.grid-floor', { backgroundPositionY: '0px' }, { backgroundPositionY: '160px', duration: SLOT_DURATION, ease: 'none' }, 0);",
+      "css_notes": "transform: perspective(900px) rotateX(60deg); repeating-linear-gradient lines at rgba(255,255,255,0.05); top vignette radial-gradient to #070709.",
+      "slot_hold_required": true,
+      "inspired_by": "nateherkai/herk-edit-kit",
+      "license_note": "MIT (original IKARUS adaptation)"
+    },
+    {
+      "id": "chrome_dark_bookend_sweep",
+      "category": "typography",
+      "use_case": "Controlled metallic light sweep across a short hero wordmark with obsidian bookends.",
+      "duration_s": 0.6,
+      "gsap_snippet": "tl.fromTo('.sweep-text', { backgroundPosition: '100% 0' }, { backgroundPosition: '0% 0', duration: 0.6, ease: 'power2.out', stagger: 0.04 }, 0.2);",
+      "css_notes": "Use 8-stop horizontal gradient anchored with #111114 at 0-15% and 85-100%, #FFFFFF/#E61E32 core, background-size: 300% 100%; restrict to short logo hits, never body copy.",
+      "slot_hold_required": true,
+      "inspired_by": "nateherkai/herk-edit-kit",
+      "license_note": "MIT (Signal Vermilion re-skin)"
+    },
+    {
+      "id": "camera_dolly_through_type",
+      "category": "hook",
+      "use_case": "Frame-0 visible hook headline that pushes forward past the camera to reveal the product UI.",
+      "duration_s": 1.1,
+      "gsap_snippet": "tl.fromTo('#hook-title', { scale: 1, opacity: 1 }, { scale: 6.5, opacity: 0, duration: 1.0, ease: 'power2.in' }, 0.8); tl.fromTo('#product-shot', { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: 'power3.out' }, 1.0);",
+      "css_notes": "Start #hook-title at opacity: 1 on frame 0 so social autoplay thumbnails show a sharp claim immediately.",
+      "slot_hold_required": true,
+      "inspired_by": "Vincentwei1021/video-shotcraft",
+      "license_note": "Apache-2.0 (original GSAP recipe port)"
+    },
+    {
+      "id": "svg_energy_path_pulse",
+      "category": "diagram",
+      "use_case": "Draws a connecting line between workflow stages (for example Attract, Convert, Operate) with an endpoint glow.",
+      "duration_s": 0.9,
+      "gsap_snippet": "tl.to('.flow-path', { strokeDashoffset: 0, autoRound: false, duration: 0.55, ease: 'power2.out', stagger: 0.18 }, 0.4); tl.to('.flow-node', { borderColor: '#E61E32', duration: 0.25, stagger: 0.18 }, 0.72);",
+      "css_notes": "Set stroke='#E61E32' and matching strokeDasharray/strokeDashoffset equal to getTotalLength().",
+      "slot_hold_required": true,
+      "inspired_by": "nateherkai/herk-edit-kit",
+      "license_note": "MIT (original IKARUS adaptation)"
+    },
+    {
+      "id": "card_tilt_3d_reveal",
+      "category": "product_showcase",
+      "use_case": "Clean 2.5D entrance for real captured 2x UI screenshots without clipping headlines.",
+      "duration_s": 0.8,
+      "gsap_snippet": "tl.fromTo('.ui-card', { rotateY: -18, rotateX: 6, opacity: 0, y: 24 }, { rotateY: 0, rotateX: 0, opacity: 1, y: 0, duration: 0.75, ease: 'power3.out', stagger: 0.12 }, 0.15);",
+      "css_notes": "Parent uses perspective: 1100px; card uses transform-style: preserve-3d, background: #111114, object-fit: contain for screenshots.",
+      "slot_hold_required": true,
+      "inspired_by": "Vincentwei1021/video-shotcraft",
+      "license_note": "Apache-2.0 (original GSAP recipe port)"
+    },
+    {
+      "id": "continuous_world_pan",
+      "category": "camera",
+      "use_case": "Single-canvas explainer pan between adjacent beat zones so the video reads like one living space instead of slides.",
+      "duration_s": 4.5,
+      "gsap_snippet": "tl.to('#world-stage', { x: -1280, duration: 0.85, ease: 'power3.inOut' }, 1.8).to('#world-stage', { x: -2560, duration: 0.85, ease: 'power3.inOut' }, 3.6);",
+      "css_notes": "Lay out beats horizontally inside a flex container wide enough for all panels; keep ambient drift running per panel.",
+      "slot_hold_required": true,
+      "inspired_by": "bangtutorial/bang-motion",
+      "license_note": "MIT (original IKARUS adaptation)"
+    },
+    {
+      "id": "split_before_after_wipe",
+      "category": "proof",
+      "use_case": "Compares raw wireframe or unedited footage on the left against finished Signal Vermilion output on the right.",
+      "duration_s": 2.4,
+      "gsap_snippet": "tl.fromTo('.after-clip', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1.4, ease: 'power2.inOut' }, 0.45); tl.fromTo('.wipe-bar', { left: '0%' }, { left: '100%', duration: 1.4, ease: 'power2.inOut' }, 0.45);",
+      "css_notes": "Use a 2px #E61E32 divider line with small high-contrast Before/After labels outside the wipe seam.",
+      "slot_hold_required": true,
+      "inspired_by": "Vincentwei1021/video-shotcraft",
+      "license_note": "Apache-2.0 (original GSAP recipe port)"
+    },
+    {
+      "id": "metric_counter_punch",
+      "category": "data",
+      "use_case": "Animates one verified business outcome number (savings, hours cut, revenue delta) with a clean hold.",
+      "duration_s": 2.1,
+      "gsap_snippet": "const state = { v: 0 }; tl.to(state, { v: targetVal, duration: 1.8, ease: 'power2.out', onUpdate: () => { numEl.textContent = prefix + Math.round(state.v).toLocaleString('en-US'); } }, 0.35); tl.to(numEl, { scale: 1.06, duration: 0.14, yoyo: true, repeat: 1, ease: 'power2.out' }, 2.15);",
+      "css_notes": "Set font-variant-numeric: tabular-nums so digits never jitter horizontally while counting.",
+      "slot_hold_required": true,
+      "inspired_by": "Vincentwei1021/video-shotcraft",
+      "license_note": "Apache-2.0 (original GSAP recipe port)"
+    },
+    {
+      "id": "lower_third_editorial_bar",
+      "category": "talking_head",
+      "use_case": "Clean speaker name/title bar for English or Bangla talking-head reels respecting 9:16 platform safe zones.",
+      "duration_s": 3.2,
+      "gsap_snippet": "tl.fromTo('#lt-accent', { scaleY: 0 }, { scaleY: 1, duration: 0.25, ease: 'power3.out' }, 0.1); tl.fromTo('#lt-body', { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 0.18); tl.to('#lt-wrap', { opacity: 0, y: 12, duration: 0.3, ease: 'power2.in' }, 2.85);",
+      "css_notes": "Solid #111114 backing (no backdrop-filter blur), 4px #E61E32 left bar, >= 19px text at 720p, clear of bottom 260px Reels UI.",
+      "slot_hold_required": true,
+      "inspired_by": "nateherkai/herk-edit-kit",
+      "license_note": "MIT (Signal Vermilion re-skin)"
+    },
+    {
+      "id": "cta_resolve_vignette",
+      "category": "outro",
+      "use_case": "Steady final lockup showing brand mark, short URL, and plain price/preview note with zero abrupt drop.",
+      "duration_s": 3.5,
+      "gsap_snippet": "tl.fromTo('#cta-brand', { opacity: 0, y: 18, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: 'power3.out' }, 0.1); tl.fromTo('#cta-url', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.38, ease: 'power3.out' }, 0.32); tl.to({}, { duration: SLOT_DURATION }, 0);",
+      "css_notes": "Use subtle #E61E32 hairline or single accent word; keep full frame steady for >= 1.8s reading time.",
+      "slot_hold_required": true,
+      "inspired_by": "IKARUS Motion",
+      "license_note": "Original studio recipe"
+    }
+  ]
+}

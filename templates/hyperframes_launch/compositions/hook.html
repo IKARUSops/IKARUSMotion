@@ -145,6 +145,8 @@
         { opacity: 0, y: -16, duration: 0.32, ease: "power2.in" },
         3.12
       );
+      const SLOT_DURATION = 3.5;
+      tl.to({}, { duration: SLOT_DURATION }, 0);
       window.__timelines = window.__timelines || {};
       window.__timelines["hook"] = tl;
     })();

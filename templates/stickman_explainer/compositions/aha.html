@@ -124,6 +124,8 @@
       tl.fromTo("#aha-arm-r", { rotation: -6, svgOrigin: "170 190" }, { rotation: 8, duration: 0.9, yoyo: true, repeat: 2, ease: "sine.inOut" }, 0.7);
       tl.fromTo("#aha-caption", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.48, ease: "power3.out" }, 0.45);
       tl.to("#aha-top, #aha-stage, #aha-caption", { opacity: 0, y: -12, duration: 0.32, ease: "power2.in" }, 4.14);
+      const SLOT_DURATION = 4.5;
+      tl.to({}, { duration: SLOT_DURATION }, 0);
       window.__timelines = window.__timelines || {};
       window.__timelines["aha"] = tl;
     })();

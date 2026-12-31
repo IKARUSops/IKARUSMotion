@@ -327,5 +327,37 @@ Grounded in Anthropic (*Effective harnesses for long-running agents*, *Demystify
 - **Local Bangladesh:** Belancer commodity (`300-1,500 BDT`), Dhaka public Reels (`from 1,500 BDT`), polished studio Reels (`2,500-8,000 BDT`), FB Growth retainers (`15,000-40,000 BDT/mo`).
 - **Our winning wedge:** **`$35 / 3,500 BDT`** (`2,500 BDT` promo floor) done-for-you talking-head Reels + **`$120/mo / 12,000 BDT/mo`** 4-Reel pack + optional editable Resolve Free / Premiere Pro NLE bundle, backed by **HarfBuzz Bangla captions**, **proof-first `broll_cutaway` spotlights**, **human-safe silence trimming**, **`9:16` platform safe zones**, and **`-14 LUFS` audio**.
 
+## 16. Top 10 Claude Video Skills Deep Audit (Dec 2026)
+
+Downloaded, license-checked, and security-scanned all 10 repositories from the Reel *"Top 10 skills de Claude para hacer videos"* (8 cloned in `/tmp/skill_audit/` and removed before commit; 2 blocked after `gh api` license checks). No shell-pipe installers (`curl | sh`) or telemetry endpoints were found in the downloaded scripts.
+
+| # | Repository | Live Stars | Exact License | Commercial Verdict | Key Findings & Integration |
+|---|---|---|---|---|---|
+| 1 | `heygen-com/hyperframes` | 117,186 | **Apache-2.0** | **Active Core (`v0.10.84`)** | Open CLI `check`/`render` passed with `0` errors / `0` warnings on both templates; bumped pin `0.10.80` -> `0.10.84`. Skipped Pro-only skills (`reverse-any-video`, `style-sampling`) and usage beacons. |
+| 2 | `OpenMontageInc/OpenMontage` | 92,119 | **AGPL-3.0** | **Reference Only** | Copyleft AGPL-3.0; studied `schemas/` layout (`artifacts`, `checkpoints`, `pipelines`, `styles`, `tools`) only. Zero code copied. |
+| 3 | `Vincentwei1021/video-shotcraft` | 30,037 | **Apache-2.0** | **Safe — Integrated** | Ported modular shot concepts (`camera_dolly_through_type`, `card_tilt_3d_reveal`, `split_before_after_wipe`, `metric_counter_punch`) into `templates/hyperframes_launch/motion_recipes.json`. Skipped Remotion & `HiAPI`. |
+| 4 | `kajisho5/ffmpeg-skill` | 19,383 | **MIT** (v5.6, includes Browser Use MIT notice) | **Safe — Integrated** | Zero-API local Rust CLI/MCP (`takes` workflow, `contract --json`, OTIO, single-encode checks). Adopted repeated-take/false-start comparison into `detect_retakes()` / `filter_retakes()` in `templates/talking_head/ingest.py`. Optional local `npx ffmpeg-skill`. |
+| 5 | `remotion-dev/skills` | 10,669 | **Remotion License** | **Skip Runtime** | Free only for individuals / `<= 3` employees; no derivative resale. Kept Apache-2.0 HyperFrames as primary engine. |
+| 6 | `mromidev/claude-animated-shorts` | 8,155 | **MIT** | **Safe — Integrated** | 2D characters in 3D Three.js world (`short_qa.py`). Adapted black/white/freeze/1-frame-pop luminance checks into `scripts/video_qa.py`. |
+| 7 | `Vincentwei1021/anything2explainer` | 4,382 | **PolyForm Noncommercial 1.0.0** | **BLOCKED** | Explicitly forbids commercial studio use without prior authorization. Not cloned, zero code/templates reused. |
+| 8 | `bangtutorial/bang-motion` | 4,100 | **MIT** (v1.53.1) | **Safe — Integrated** | Single-canvas camera pan concept (`continuous_world_pan`) added to `motion_recipes.json`. |
+| 9 | `nateherkai/herk-edit-kit` | 3,916 | **MIT** + `PIPELINE-USE-PERMISSION.txt` | **Safe — High ROI Integrated** | **Native HyperFrames + GSAP.** Adopted Rule #11 explicit `SLOT_DURATION` hold in **all 8** sub-compositions across `templates/hyperframes_launch` and `templates/stickman_explainer`, `preflight_hyperframes_dir()`, `check_beat_sync()`, `cut-mistakes` review-gated retake detection, and 6 Signal Vermilion recipes in `motion_recipes.json`. **Excluded** Nate/AIS brand assets and skipped paid `transcribe-elevenlabs.mjs` (`ELEVENLABS_API_KEY`). |
+| 10 | `Vincentwei1021/video-talkcraft` | 3,028 | **PolyForm Noncommercial 1.0.0** | **BLOCKED** | Explicitly forbids commercial studio use without prior authorization. Not cloned, zero code/templates reused. |
+
+### New Commercial-Safe Studio Utilities Added
+- **`scripts/video_qa.py`:** Universal delivery QA gate (`ffprobe` codec/pix_fmt/A-V parity, `ebur128` `-14 LUFS` / `-0.5 dBFS` TP, `blackdetect`, blank white-flash scan `mean > 250 && std < 4.0` so ink-on-paper whiteboard scenes pass cleanly, `freezedetect`, 1-frame pop detector), BPM `--bpm`/`--cuts` beat-sync validator, `--hyperframes-dir` slot-hold/asset/CDN preflight, optional `--contact-sheet` and `--report-json`.
+- **`templates/hyperframes_launch/motion_recipes.json`:** 12 reusable Signal Vermilion HyperFrames + GSAP recipes with explicit license provenance.
+- **`templates/talking_head/ingest.py`:** Added Unicode-safe English & Bangla `detect_retakes()` and `filter_retakes()` (prefix restarts + repeated takes, review-gated so intentional emphasis is preserved).
+- **`tests/test_studio_qa_and_retakes.py`:** 10 automated checks covering QA gates, beat-sync, template preflight, English/Bangla retakes, and `motion_recipes.json` hygiene (`30/30` total tests green).
+
+### Quick Usage
+```bash
+python3 scripts/video_qa.py docs/assets/demo_talking_head.mp4 --hyperframes-dir templates/hyperframes_launch
+python3 scripts/video_qa.py docs/assets/demo_shorts_styles.mp4 --hyperframes-dir templates/stickman_explainer
+python3 scripts/video_qa.py --bpm 120 --cuts 0.5,1.0,2.0
+python3 -m unittest discover -s tests -v
+```
+
+
 
 

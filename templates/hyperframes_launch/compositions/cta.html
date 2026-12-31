@@ -77,6 +77,8 @@
         { opacity: 1, y: 0, duration: 0.42, ease: "power3.out" },
         0.58
       );
+      const SLOT_DURATION = 3.5;
+      tl.to({}, { duration: SLOT_DURATION }, 0);
       window.__timelines = window.__timelines || {};
       window.__timelines["cta"] = tl;
     })();

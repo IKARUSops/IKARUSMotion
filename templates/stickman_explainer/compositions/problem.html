@@ -138,6 +138,8 @@
       tl.fromTo("#prob-arm-r", { rotation: 0, svgOrigin: "240 166" }, { rotation: 9, duration: 0.7, yoyo: true, repeat: 4, ease: "sine.inOut" }, 0.5);
       tl.fromTo("#prob-caption", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.48, ease: "power3.out" }, 0.42);
       tl.to("#prob-top, #prob-stage, #prob-caption", { opacity: 0, y: -12, duration: 0.32, ease: "power2.in" }, 4.14);
+      const SLOT_DURATION = 4.5;
+      tl.to({}, { duration: SLOT_DURATION }, 0);
       window.__timelines = window.__timelines || {};
       window.__timelines["problem"] = tl;
     })();

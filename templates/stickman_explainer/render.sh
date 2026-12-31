@@ -9,7 +9,7 @@ mkdir -p "$DIR/assets" "$(dirname "$OUT")"
 python3 "$DIR/audio.py" "$CFG" "$DIR/assets/soundtrack.wav"
 (
   cd "$DIR"
-  npx --yes hyperframes@0.10.80 check --json
-  npx --yes hyperframes@0.10.80 render -o "$OUT" --quiet
+  npx --yes hyperframes@0.10.84 check --json
+  npx --yes hyperframes@0.10.84 render -o "$OUT" --quiet
 )
 echo "video: $OUT"

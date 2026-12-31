@@ -90,6 +90,8 @@
       tl.fromTo("#out-brand", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.16);
       tl.fromTo("#out-url", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(1.4)" }, 0.42);
       tl.fromTo("#out-note", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.65);
+      const SLOT_DURATION = 4;
+      tl.to({}, { duration: SLOT_DURATION }, 0);
       window.__timelines = window.__timelines || {};
       window.__timelines["outro"] = tl;
     })();
