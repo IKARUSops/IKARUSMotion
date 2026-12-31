@@ -1,0 +1,134 @@
+<template id="b5">
+  <style>
+    #root {
+      position: relative;
+      width: 720px;
+      height: 1280px;
+      overflow: hidden;
+      background: #F7F5F0;
+      padding: 78px 44px 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: "Liberation Sans", "DejaVu Sans", sans-serif;
+    }
+    .b5-tag {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #C41628;
+    }
+    .b5-head {
+      font-size: 56px;
+      font-weight: 700;
+      color: #141418;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-top: 12px;
+    }
+    .b5-stage {
+      position: relative;
+      width: 100%;
+      height: 680px;
+    }
+    .b5-raw {
+      position: absolute;
+      left: 0;
+      top: 140px;
+      width: 280px;
+      height: 410px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #23232B;
+      border: 2px solid rgba(20, 20, 24, 0.25);
+      box-shadow: 0 18px 34px rgba(20, 20, 24, 0.16);
+    }
+    .b5-raw img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(0.75) brightness(0.78);
+    }
+    .b5-pill {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 20px;
+      font-weight: 700;
+      background: #141418;
+      color: #FFFFFF;
+    }
+    .b5-final {
+      position: absolute;
+      right: 0;
+      top: 20px;
+      width: 400px;
+      height: 620px;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #070709;
+      border: 3.5px solid #E61E32;
+      box-shadow: 0 28px 60px rgba(20, 20, 24, 0.28);
+    }
+    .b5-final img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .b5-pill.red {
+      background: #E61E32;
+      color: #FFFFFF;
+    }
+    .b5-chips {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+    .b5-chip {
+      background: #141418;
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 21px;
+      font-weight: 700;
+    }
+  </style>
+  <div id="root" data-composition-id="b5" data-width="720" data-height="1280" data-duration="2.8">
+    <div id="b5-top">
+      <div class="b5-tag">Local Service Reels</div>
+      <div class="b5-head">Raw phone clip to buyer-ready edit.</div>
+    </div>
+    <div class="b5-stage">
+      <div class="b5-raw" id="b5-raw">
+        <img src="assets/poster_talking_head.jpg" alt="" />
+        <div class="b5-pill">RAW CLIP</div>
+      </div>
+      <div class="b5-final" id="b5-fin">
+        <img src="assets/web_showcase.jpg" alt="" />
+        <div class="b5-pill red">FINAL EDIT</div>
+      </div>
+    </div>
+    <div class="b5-chips" id="b5-chips">
+      <div class="b5-chip">48h Delivery</div>
+      <div class="b5-chip">-14 LUFS</div>
+      <div class="b5-chip">Free Preview</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#b5-top", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.04);
+      tl.fromTo("#b5-raw", { x: -30, opacity: 0 }, { x: 0, opacity: 0.96, duration: 0.45, ease: "power3.out" }, 0.1);
+      tl.fromTo("#b5-fin", { y: 36, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.52, ease: "power3.out" }, 0.22);
+      tl.fromTo("#b5-chips", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: "power3.out" }, 0.5);
+      tl.to("#b5-top, .b5-stage, #b5-chips", { opacity: 0, y: -22, duration: 0.24, ease: "power2.in" }, 2.52);
+      const SLOT_DURATION = 2.8;
+      tl.to({}, { duration: SLOT_DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["b5"] = tl;
+    })();
+  </script>
+</template>

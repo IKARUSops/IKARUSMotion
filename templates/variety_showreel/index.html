@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IKARUS Motion — Variety & Flagship Showreel (9:16)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "MuktiLocal";
+        src: url("assets/mukti.ttf") format("truetype");
+        font-weight: 400 700;
+        font-display: block;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 720px;
+        height: 1280px;
+        overflow: hidden;
+        background: #070709;
+        color: #FFFFFF;
+        font-family: "Liberation Sans", "MuktiLocal", "DejaVu Sans", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 720px;
+        height: 1280px;
+        overflow: hidden;
+        background: #070709;
+        --accent: #E61E32;
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="25"
+      data-width="720"
+      data-height="1280"
+    >
+      <div id="b1" class="scene-host clip" data-composition-id="b1" data-composition-src="compositions/b1_hook.html" data-start="0" data-duration="2.8" data-width="720" data-height="1280"></div>
+      <div id="b2" class="scene-host clip" data-composition-id="b2" data-composition-src="compositions/b2_doc.html" data-start="2.8" data-duration="2.8" data-width="720" data-height="1280"></div>
+      <div id="b3" class="scene-host clip" data-composition-id="b3" data-composition-src="compositions/b3_5050.html" data-start="5.6" data-duration="2.8" data-width="720" data-height="1280"></div>
+      <div id="b4" class="scene-host clip" data-composition-id="b4" data-composition-src="compositions/b4_mask.html" data-start="8.4" data-duration="2.8" data-width="720" data-height="1280"></div>
+      <div id="b5" class="scene-host clip" data-composition-id="b5" data-composition-src="compositions/b5_layered.html" data-start="11.2" data-duration="2.8" data-width="720" data-height="1280"></div>
+      <div id="b6" class="scene-host clip" data-composition-id="b6" data-composition-src="compositions/b6_trio.html" data-start="14.0" data-duration="2.8" data-width="720" data-height="1280"></div>
+      <div id="b7" class="scene-host clip" data-composition-id="b7" data-composition-src="compositions/b7_cache.html" data-start="16.8" data-duration="3.6" data-width="720" data-height="1280"></div>
+      <div id="b8" class="scene-host clip" data-composition-id="b8" data-composition-src="compositions/b8_wall_cta.html" data-start="20.4" data-duration="4.6" data-width="720" data-height="1280"></div>
+
+      <audio id="bg-audio" class="clip" src="assets/soundtrack.wav" data-start="0" data-duration="25" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true }).to({}, { duration: 25 }, 0);
+    </script>
+  </body>
+</html>

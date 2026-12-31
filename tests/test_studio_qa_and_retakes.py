@@ -117,10 +117,14 @@ class VideoQATests(unittest.TestCase):
         self.assertIn("1.000s", bad_res["findings"][0]["fix_hint"])
 
     def test_preflight_real_templates_pass(self) -> None:
-        for rel in ("templates/hyperframes_launch", "templates/stickman_explainer"):
+        for rel, expected_n in (
+            ("templates/hyperframes_launch", 4),
+            ("templates/stickman_explainer", 4),
+            ("templates/variety_showreel", 8),
+        ):
             res = video_qa.preflight_hyperframes_dir(REPO_ROOT / rel)
             self.assertTrue(res["passed"], msg=f"{rel} failed preflight: {res['findings']}")
-            self.assertEqual(len(res["metrics"]["subcompositions"]), 4)
+            self.assertEqual(len(res["metrics"]["subcompositions"]), expected_n)
 
     def test_preflight_catches_missing_slot_hold(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -177,7 +181,7 @@ class MotionRecipesTests(unittest.TestCase):
         path = REPO_ROOT / "templates/hyperframes_launch/motion_recipes.json"
         raw = path.read_text(encoding="utf-8")
         data = json.loads(raw)
-        self.assertEqual(len(data["recipes"]), 12)
+        self.assertEqual(len(data["recipes"]), 21)
         self.assertEqual(data["palette"]["accent"], "#E61E32")
         self.assertNotIn("—", raw)
         self.assertNotIn("AIS Live", raw)
@@ -270,8 +274,62 @@ class TalkingHeadRef2UpgradesTests(unittest.TestCase):
 
     def test_preview_ui_has_zero_api_planner(self) -> None:
         html = (REPO_ROOT / "templates/talking_head/preview_ui.html").read_text(encoding="utf-8")
-        for needle in ("copyPromptBtn", "applyJsonBtn", "paper_clean", "framed_speaker", "corner_image", "checklist", "image_slot"):
+        for needle in (
+            "copyPromptBtn",
+            "applyJsonBtn",
+            "paper_clean",
+            "framed_speaker",
+            "corner_image",
+            "split_50_50_top_board",
+            "checklist",
+            "image_slot",
+        ):
             self.assertIn(needle, html)
+
+    def test_split_50_50_top_board_and_step_rail(self) -> None:
+        from templates.talking_head.schema import (
+            THEME_PALETTES,
+            EdlSegment,
+            TalkingHeadPlan,
+            run_plan_gate_structured,
+        )
+
+        plan = TalkingHeadPlan(
+            project="split_50_50_test",
+            aspect="9:16",
+            platform="reels",
+            theme="paper_clean",
+            duration=8.0,
+            brand=dict(THEME_PALETTES["paper_clean"]),
+            segments=[
+                EdlSegment(
+                    id="s1",
+                    start=0.0,
+                    end=4.0,
+                    layout="split_50_50_top_board",
+                    card_type="checklist",
+                    tag="Step 1",
+                    title="একটি ফুটেজ থেকে রিল",
+                    bullets=["ফুটেজ দিন", "বাংলা ক্যাপশন"],
+                    step_index=1,
+                    step_total=3,
+                ),
+                EdlSegment(
+                    id="s2",
+                    start=4.0,
+                    end=8.0,
+                    layout="full_speaker",
+                    card_type="none",
+                    step_index=2,
+                    step_total=3,
+                ),
+            ],
+        )
+        ok, findings, _ = run_plan_gate_structured(plan, media_dur=8.0)
+        self.assertTrue(ok, msg=f"Unexpected failure: {findings}")
+        overlay = (REPO_ROOT / "templates/talking_head/overlay.html").read_text(encoding="utf-8")
+        self.assertIn("split_50_50_top_board", overlay)
+        self.assertIn("stepRail", overlay)
 
 
 if __name__ == "__main__":

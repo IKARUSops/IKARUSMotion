@@ -467,6 +467,64 @@
   #stage.theme-paper_clean #cornerCard.has-photo .corner-title {
     color: #FFFFFF;
   }
+
+  /* 50/50 vertical explainer layout (top animated board + bottom speaker + mid-seam captions) */
+  #topBoard {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 50%;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 44px 56px 44px;
+    background: #0E0E13;
+    border-bottom: 3px solid #E61E32;
+  }
+  #stage.theme-paper_clean #topBoard {
+    background: #F7F5F0;
+    color: #141418;
+  }
+  #stage.theme-paper_clean #topBoard .card-tag { color: #C41628; }
+  #stage.theme-paper_clean #topBoard .card-title { color: #141418; }
+  #stage.theme-paper_clean #topBoard .card-sub { color: #4B4B57; }
+  #stage.theme-paper_clean #topBoard .check-list li {
+    background: #FFFFFF;
+    border-color: rgba(20, 20, 24, 0.12);
+    color: #141418;
+  }
+  #stage.theme-paper_clean #topBoard .icon-list li { color: #141418; }
+  #stage.theme-paper_clean #topBoard .card-icon-box {
+    background: #FFFFFF;
+    color: #141418;
+  }
+  #stepRail {
+    position: absolute;
+    top: 18px;
+    left: 44px;
+    right: 44px;
+    display: none;
+    gap: 8px;
+    align-items: center;
+  }
+  .step-pill {
+    flex: 1;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+  }
+  #stage.theme-paper_clean .step-pill {
+    background: rgba(20, 20, 24, 0.14);
+  }
+  .step-pill.done { background: #16A34A; }
+  .step-pill.active { background: #E61E32; }
+  #stage.layout-50-50 #captionRail {
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0 36px;
+  }
 </style>
 </head>
 <body>
@@ -481,6 +539,8 @@
   <div id="speakerFrame"></div>
   <div id="sideScrim"></div>
   <div id="sideCard"></div>
+  <div id="topBoard"></div>
+  <div id="stepRail"></div>
   <div id="cornerCard"></div>
 
   <div id="keywordLayer">
@@ -611,17 +671,23 @@
     const splitLayer = document.getElementById("splitLayer");
     const sideScrim = document.getElementById("sideScrim");
     const sideCard = document.getElementById("sideCard");
+    const topBoard = document.getElementById("topBoard");
+    const stepRail = document.getElementById("stepRail");
     const cornerCard = document.getElementById("cornerCard");
     const speakerFrame = document.getElementById("speakerFrame");
     const kwLayer = document.getElementById("keywordLayer");
+    const stageEl = document.getElementById("stage");
 
     splitLayer.style.display = "none";
     sideScrim.style.display = "none";
     sideCard.style.display = "none";
+    topBoard.style.display = "none";
+    stepRail.style.display = "none";
     cornerCard.style.display = "none";
     cornerCard.className = "";
     speakerFrame.style.display = "none";
     kwLayer.style.display = "none";
+    stageEl.classList.remove("layout-50-50");
 
     if (seg) {
       const segDur = Math.max(0.2, seg.end - seg.start);
@@ -639,6 +705,20 @@
         hl.textContent = seg.title || "";
         hl.style.opacity = String(0.65 + 0.35 * inEase);
         hl.style.transform = `translateY(${Math.round((1 - inEase) * 10)}px)`;
+      } else if (seg.layout === "split_50_50_top_board") {
+        stageEl.classList.add("layout-50-50");
+        topBoard.style.display = "flex";
+        topBoard.style.opacity = String(Math.min(1, env * 1.15));
+        topBoard.innerHTML = buildCardHtml(seg, localP);
+        if (seg.step_total && seg.step_index) {
+          stepRail.style.display = "flex";
+          const pills = [];
+          for (let k = 1; k <= seg.step_total; k++) {
+            const cls = k < seg.step_index ? "done" : (k === seg.step_index ? "active" : "");
+            pills.push(`<div class="step-pill ${cls}"></div>`);
+          }
+          stepRail.innerHTML = pills.join("");
+        }
       } else if (seg.layout === "side_left_card" || seg.layout === "side_right_card") {
         const isRightCard = seg.layout === "side_left_card";
         sideScrim.className = isRightCard ? "right" : "left";

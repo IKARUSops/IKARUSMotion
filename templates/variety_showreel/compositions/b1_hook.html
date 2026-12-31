@@ -1,0 +1,107 @@
+<template id="b1">
+  <style>
+    #root {
+      position: relative;
+      width: 720px;
+      height: 1280px;
+      overflow: hidden;
+      background: #070709;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px;
+      font-family: "Liberation Sans", "DejaVu Sans", sans-serif;
+    }
+    .b1-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.24;
+    }
+    .b1-ribbon {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 18px;
+      margin-left: -9px;
+      background: #E61E32;
+      box-shadow: 0 0 90px 28px rgba(230, 30, 50, 0.72);
+      transform-origin: center center;
+    }
+    .b1-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      width: 100%;
+    }
+    .b1-brand {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-bottom: 34px;
+    }
+    .b1-brand span { color: #E61E32; }
+    .b1-h1 {
+      font-size: 82px;
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+    }
+    .b1-h2 {
+      font-size: 82px;
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      color: #E61E32;
+      margin-bottom: 34px;
+    }
+    .b1-sub {
+      font-size: 30px;
+      color: #D4D4DE;
+      line-height: 1.35;
+      margin-bottom: 42px;
+    }
+    .b1-bar {
+      width: 160px;
+      height: 6px;
+      border-radius: 3px;
+      background: #E61E32;
+      margin: 0 auto;
+    }
+  </style>
+  <div id="root" data-composition-id="b1" data-width="720" data-height="1280" data-duration="2.8">
+    <img class="b1-bg" id="b1-bg" src="assets/hero_backdrop.jpg" alt="" />
+    <div class="b1-ribbon" id="b1-rib"></div>
+    <div class="b1-content" id="b1-wrap">
+      <div class="b1-brand">IKARUS <span>MOTION</span></div>
+      <div class="b1-h1" id="b1-l1">8 Video Styles.</div>
+      <div class="b1-h2" id="b1-l2">One Studio.</div>
+      <div class="b1-sub" id="b1-sub">Built to win buyers in 48 hours.</div>
+      <div class="b1-bar" id="b1-bar"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#b1-rib", { scaleX: 1.0, opacity: 0.9 }, { scaleX: 16, opacity: 0, duration: 0.85, ease: "power3.out" }, 0.0);
+      tl.fromTo("#b1-bg", { scale: 1.02, opacity: 0.28 }, { scale: 1.12, opacity: 0.34, duration: 2.8, ease: "none" }, 0.0);
+      tl.fromTo("#b1-l1", { y: 0, scale: 1.0 }, { y: -6, scale: 1.03, duration: 0.5, ease: "power2.out" }, 0.05);
+      tl.fromTo("#b1-l2", { y: 12, opacity: 0.9 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.14);
+      tl.fromTo("#b1-sub", { opacity: 0.65, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.28);
+      tl.fromTo("#b1-bar", { scaleX: 0.2 }, { scaleX: 1, duration: 0.55, ease: "power3.out" }, 0.22);
+      tl.to("#b1-wrap", { y: -90, opacity: 0, duration: 0.28, ease: "power2.in" }, 2.48);
+      const SLOT_DURATION = 2.8;
+      tl.to({}, { duration: SLOT_DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["b1"] = tl;
+    })();
+  </script>
+</template>

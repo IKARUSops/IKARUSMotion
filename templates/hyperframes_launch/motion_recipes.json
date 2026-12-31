@@ -142,6 +142,105 @@
       "slot_hold_required": true,
       "inspired_by": "IKARUS Motion",
       "license_note": "Original studio recipe"
+    },
+    {
+      "id": "editorial_monochrome_serif",
+      "category": "documentary",
+      "use_case": "High-contrast B&W cutout portraits paired with one warm gold or vermilion disk and mixed sans plus italic serif display copy.",
+      "duration_s": 2.8,
+      "gsap_snippet": "tl.fromTo('.doc-disk', { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: 'power3.out' }, 0.1).fromTo('.doc-portrait', { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }, 0.15).fromTo('.doc-italic', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'power2.out' }, 0.28);",
+      "css_notes": "Apply filter: grayscale(1) contrast(1.18) on archival portrait; pair clean sans lead-in with serif italic punchline on #070709 or #F7F5F0 ground.",
+      "slot_hold_required": true,
+      "inspired_by": "ref-3 editorial documentary study",
+      "license_note": "Original studio recipe"
+    },
+    {
+      "id": "timeline_monitor_wrapper",
+      "category": "proof",
+      "use_case": "Frames any real video cut inside a dark monitor bezel with a moving timeline scrubber to prove custom editing craft immediately.",
+      "duration_s": 2.8,
+      "gsap_snippet": "tl.fromTo('.tl-playhead', { x: 0 }, { x: 560, duration: SLOT_DURATION, ease: 'none' }, 0); tl.fromTo('.mon-stage', { scale: 0.96, opacity: 0.8 }, { scale: 1, opacity: 1, duration: 0.4, ease: 'power2.out' }, 0);",
+      "css_notes": "Draw clean CSS track strips (V1/V2/A1) below preview viewport with a 2px #E61E32 playhead line; avoid trademarked app logos.",
+      "slot_hold_required": true,
+      "inspired_by": "ref-3 timeline proof format",
+      "license_note": "Original studio recipe"
+    },
+    {
+      "id": "text_mask_video_fill",
+      "category": "typography",
+      "use_case": "Large bold year or brand characters filled with distinct visual clips stepping in on each beat for recap and launch reels.",
+      "duration_s": 2.8,
+      "gsap_snippet": "tl.fromTo('.mask-slot', { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.32, stagger: 0.28, ease: 'power3.out' }, 0.08);",
+      "css_notes": "Use CSS mask-image or SVG clipPath with thick bold glyphs over crisp product or studio imagery on obsidian #070709.",
+      "slot_hold_required": true,
+      "inspired_by": "ref-3 beat-mask recap format",
+      "license_note": "Original studio recipe"
+    },
+    {
+      "id": "style_grid_showreel_28s",
+      "category": "showreel",
+      "use_case": "Rhythm-locked 2.8s beat montage that finishes on a compact multi-tile style wall proving studio breadth and flagship prices.",
+      "duration_s": 4.6,
+      "gsap_snippet": "tl.fromTo('.tile-card', { scale: 0.88, opacity: 0, y: 18 }, { scale: 1, opacity: 1, y: 0, duration: 0.42, stagger: 0.06, ease: 'power3.out' }, 0.12);",
+      "css_notes": "Arrange 6 distinct real demo thumbnails in a clean 2x3 grid with clear offer price pills at the bottom; zero duplicate images.",
+      "slot_hold_required": true,
+      "inspired_by": "ref-3 rapid multi-style reel",
+      "license_note": "Original studio recipe"
+    },
+    {
+      "id": "beat_cache_speed_compare",
+      "category": "data",
+      "use_case": "Side-by-side bar comparison showing slow full re-render vs fast cached single-beat update to win retainer and agency clients.",
+      "duration_s": 3.6,
+      "gsap_snippet": "tl.fromTo('.bar-slow', { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: 'power2.out' }, 0.2).fromTo('.bar-fast', { scaleX: 0 }, { scaleX: 0.16, duration: 0.35, ease: 'power3.out' }, 0.45);",
+      "css_notes": "Keep transform-origin: left center; muted gray bar for 18 min full render, #E61E32 or #16A34A highlight for 20 sec cached beat.",
+      "slot_hold_required": true,
+      "inspired_by": "ref-3 builder proof format",
+      "license_note": "Original studio recipe"
+    },
+    {
+      "id": "floating_ui_stack_behind_head",
+      "category": "talking_head",
+      "use_case": "Floats compact SaaS dashboard, comments, or payment proof cards in the upper backdrop behind or around a speaker cutout.",
+      "duration_s": 2.8,
+      "gsap_snippet": "tl.fromTo('.ui-float', { y: 34, opacity: 0, scale: 0.92 }, { y: 0, opacity: 1, scale: 1, duration: 0.5, stagger: 0.12, ease: 'back.out(1.4)' }, 0.15);",
+      "css_notes": "Use real captured 2x screenshots with solid #111114 cards and crisp borders; pair with Apache-2.0 MODNet or MediaPipe mattes for behind-head layering.",
+      "slot_hold_required": true,
+      "inspired_by": "ref-3 depth UI reel format",
+      "license_note": "Original studio recipe"
+    },
+    {
+      "id": "triple_before_after_wall",
+      "category": "proof",
+      "use_case": "Three vertical phone cards playing side by side, each pairing a big AFTER frame with a small BEFORE corner inset and checklist footer.",
+      "duration_s": 2.8,
+      "gsap_snippet": "tl.fromTo('.trio-card', { y: 40, opacity: 0, rotate: -1 }, { y: 0, opacity: 1, rotate: 0, duration: 0.48, stagger: 0.1, ease: 'power3.out' }, 0.08);",
+      "css_notes": "Ideal 10s skeptical-buyer hook proving repeatable results across multiple clients or industries in one view.",
+      "slot_hold_required": true,
+      "inspired_by": "ref-4 multi-agent proof wall",
+      "license_note": "Original studio recipe"
+    },
+    {
+      "id": "layered_raw_vs_final_reel",
+      "category": "proof",
+      "use_case": "Warm paper canvas with a recessed Raw Video card on the back-left and a raised Final Edit vertical card on the front-right.",
+      "duration_s": 2.8,
+      "gsap_snippet": "tl.fromTo('.raw-back', { x: -24, opacity: 0 }, { x: 0, opacity: 0.92, duration: 0.45, ease: 'power2.out' }, 0.08).fromTo('.final-front', { y: 28, scale: 0.95, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.52, ease: 'power3.out' }, 0.18);",
+      "css_notes": "Use #F7F5F0 ground, #141418 text, and #E61E32 accent badges; keep front card 1.35x larger than raw card for instant visual hierarchy.",
+      "slot_hold_required": true,
+      "inspired_by": "ref-4 service SMB reel format",
+      "license_note": "Original studio recipe"
+    },
+    {
+      "id": "red_ribbon_recap_opener",
+      "category": "hook",
+      "use_case": "High-contrast obsidian opener with a sweeping vertical vermilion light bar that splits open into a bold headline or year recap title.",
+      "duration_s": 2.8,
+      "gsap_snippet": "tl.fromTo('.ribbon-bar', { scaleX: 0.06, opacity: 1 }, { scaleX: 1.6, opacity: 0, duration: 0.65, ease: 'power3.inOut' }, 0.18).fromTo('.opener-copy', { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.48, ease: 'power3.out' }, 0.4);",
+      "css_notes": "Original Signal Vermilion (#E61E32) radial/linear ribbon on #070709; zero streaming-brand trademarks or logos.",
+      "slot_hold_required": true,
+      "inspired_by": "ref-4 streaming recap intro",
+      "license_note": "Original studio recipe"
     }
   ]
 }

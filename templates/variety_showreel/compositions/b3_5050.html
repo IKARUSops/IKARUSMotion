@@ -1,0 +1,155 @@
+<template id="b3">
+  <style>
+    @font-face {
+      font-family: "MuktiLocal";
+      src: url("assets/mukti.ttf") format("truetype");
+      font-weight: 400 700;
+      font-display: block;
+    }
+    #root {
+      position: relative;
+      width: 720px;
+      height: 1280px;
+      overflow: hidden;
+      background: #F7F5F0;
+      font-family: "Liberation Sans", "MuktiLocal", "DejaVu Sans", sans-serif;
+    }
+    .b3-top {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 50%;
+      background: #F7F5F0;
+      padding: 46px 48px 58px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 4px solid #E61E32;
+    }
+    .b3-steps {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+    .b3-sp {
+      flex: 1;
+      height: 8px;
+      border-radius: 4px;
+      background: rgba(20, 20, 24, 0.14);
+    }
+    .b3-sp.done { background: #16A34A; }
+    .b3-sp.on { background: #E61E32; }
+    .b3-tag {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #C41628;
+      margin-bottom: 12px;
+    }
+    .b3-title {
+      font-size: 50px;
+      font-weight: 700;
+      color: #141418;
+      line-height: 1.15;
+      margin-bottom: 22px;
+    }
+    .b3-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .b3-item {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(20, 20, 24, 0.12);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 26px;
+      font-weight: 700;
+      color: #141418;
+    }
+    .b3-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #117A38;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex: 0 0 28px;
+    }
+    .b3-bot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 50%;
+      overflow: hidden;
+      background: #0B0B10;
+    }
+    .b3-bot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .b3-cap {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: #141418;
+      color: #FFFFFF;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-size: 28px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+    .b3-cap span { color: #FF5B6B; }
+  </style>
+  <div id="root" data-composition-id="b3" data-width="720" data-height="1280" data-duration="2.8">
+    <div class="b3-top" id="b3-top">
+      <div class="b3-steps">
+        <div class="b3-sp done"></div>
+        <div class="b3-sp done"></div>
+        <div class="b3-sp on"></div>
+        <div class="b3-sp"></div>
+        <div class="b3-sp"></div>
+      </div>
+      <div class="b3-tag">50/50 Bangla + English</div>
+      <div class="b3-title">একটি ফুটেজ থেকে পুরো রিল</div>
+      <div class="b3-list">
+        <div class="b3-item" id="b3-i1"><span class="b3-dot">&#10003;</span>Clean Bangla captions</div>
+        <div class="b3-item" id="b3-i2"><span class="b3-dot">&#10003;</span>Animated topic board</div>
+        <div class="b3-item" id="b3-i3"><span class="b3-dot">&#10003;</span>Loud &amp; clear -14 LUFS</div>
+      </div>
+    </div>
+    <div class="b3-bot">
+      <img id="b3-img" src="assets/poster_talking_head.jpg" alt="" />
+    </div>
+    <div class="b3-cap" id="b3-cap">সঠিক <span>বাংলা ক্যাপশন</span> + অডিও</div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#b3-top", { y: -26, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.0);
+      tl.fromTo(["#b3-i1", "#b3-i2", "#b3-i3"], { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.36, stagger: 0.14, ease: "power3.out" }, 0.18);
+      tl.fromTo("#b3-img", { scale: 1.0 }, { scale: 1.06, duration: 2.8, ease: "none" }, 0.0);
+      tl.fromTo("#b3-cap", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.32, ease: "back.out(1.6)" }, 0.25);
+      tl.to("#b3-cap", { opacity: 0, duration: 0.22, ease: "power2.in" }, 2.5);
+      const SLOT_DURATION = 2.8;
+      tl.to({}, { duration: SLOT_DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["b3"] = tl;
+    })();
+  </script>
+</template>

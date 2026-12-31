@@ -1,0 +1,117 @@
+<template id="b8">
+  <style>
+    #root {
+      position: relative;
+      width: 720px;
+      height: 1280px;
+      overflow: hidden;
+      background: #070709;
+      padding: 66px 38px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: "Liberation Sans", "DejaVu Sans", sans-serif;
+    }
+    .b8-brand {
+      text-align: center;
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+    }
+    .b8-brand span { color: #E61E32; }
+    .b8-sub {
+      text-align: center;
+      font-size: 24px;
+      color: #D4D4DE;
+      margin-top: 8px;
+    }
+    .b8-wall {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .b8-tile {
+      position: relative;
+      height: 196px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #111116;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+    }
+    .b8-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #0B0B10;
+    }
+    .b8-lbl {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 8px 10px;
+      background: rgba(7, 7, 9, 0.90);
+      font-size: 19px;
+      font-weight: 700;
+      color: #FFFFFF;
+      display: flex;
+      justify-content: space-between;
+    }
+    .b8-lbl span { color: #FF5B6B; }
+    .b8-cta {
+      background: #14141A;
+      border: 2px solid #E61E32;
+      border-radius: 18px;
+      padding: 24px 26px;
+      text-align: center;
+    }
+    .b8-cta-main {
+      font-size: 34px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+    .b8-url {
+      font-size: 25px;
+      font-weight: 700;
+      color: #FF5B6B;
+      margin-bottom: 8px;
+    }
+    .b8-pay {
+      font-size: 20px;
+      color: #D4D4DE;
+    }
+  </style>
+  <div id="root" data-composition-id="b8" data-width="720" data-height="1280" data-duration="4.6">
+    <div id="b8-head">
+      <div class="b8-brand">IKARUS <span>MOTION</span></div>
+      <div class="b8-sub">Pick one format or bundle everything.</div>
+    </div>
+    <div class="b8-wall">
+      <div class="b8-tile" id="b8-t1"><img src="assets/poster_hyperframes_launch.jpg" alt="" /><div class="b8-lbl">Promo Video <span>$25</span></div></div>
+      <div class="b8-tile" id="b8-t2"><img src="assets/poster_talking_head.jpg" alt="" /><div class="b8-lbl">Talking-Head <span>$35</span></div></div>
+      <div class="b8-tile" id="b8-t3"><img src="assets/poster_shorts_styles.jpg" alt="" /><div class="b8-lbl">Shorts Pack <span>$120/mo</span></div></div>
+      <div class="b8-tile" id="b8-t4"><img src="assets/web_showcase.jpg" alt="" /><div class="b8-lbl">Site + Video <span>$95</span></div></div>
+      <div class="b8-tile" id="b8-t5"><img src="assets/erp_dashboard.jpg" alt="" /><div class="b8-lbl">Mini-ERP <span>$190</span></div></div>
+      <div class="b8-tile" id="b8-t6"><img src="assets/poster_photo_25d.jpg" alt="" /><div class="b8-lbl">Photo 2.5D <span>$25</span></div></div>
+    </div>
+    <div class="b8-cta" id="b8-cta">
+      <div class="b8-cta-main">Free 8-second preview first</div>
+      <div class="b8-url">ikarusops.github.io/IKARUSMotion</div>
+      <div class="b8-pay">Payoneer &middot; bKash &middot; Nagad &middot; 48h delivery</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#b8-head", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.05);
+      tl.fromTo(["#b8-t1", "#b8-t2", "#b8-t3", "#b8-t4", "#b8-t5", "#b8-t6"], { scale: 0.88, opacity: 0, y: 16 }, { scale: 1, opacity: 1, y: 0, duration: 0.38, stagger: 0.07, ease: "power3.out" }, 0.14);
+      tl.fromTo("#b8-cta", { y: 24, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.4)" }, 0.56);
+      const SLOT_DURATION = 4.6;
+      tl.to({}, { duration: SLOT_DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["b8"] = tl;
+    })();
+  </script>
+</template>

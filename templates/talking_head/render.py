@@ -269,6 +269,28 @@ def transform_base_frame(
                 print(f"[warn] corner_image '{seg.id}' could not load broll_path: {seg.broll_path}", file=sys.stderr)
                 broll_cache[warn_key] = Image.new("RGB", (1, 1))
 
+    # 50/50 vertical explainer: bottom 50% speaker crop, top 50% owned by overlay.html #topBoard
+    if seg.layout == "split_50_50_top_board":
+        bh = height // 2
+        y_dest = height - bh
+        bg_canvas = Image.new("RGB", (width, height), bg_rgb)
+        box = face_track.at(t)
+        crop_aspect = width / max(1, bh)
+        src_aspect = width / max(1, height)
+        if src_aspect > crop_aspect:
+            cw = int(round(height * crop_aspect))
+            ch = height
+            cx = max(0, min(width - cw, int(round(box.cx * width - cw * 0.5))))
+            cy = 0
+        else:
+            cw = width
+            ch = int(round(width / crop_aspect))
+            cx = 0
+            cy = max(0, min(height - ch, int(round(box.cy * height - ch * 0.36))))
+        speaker_crop = Image.fromarray(arr, mode="RGB").crop((cx, cy, cx + cw, cy + ch)).resize((width, bh), Image.Resampling.BILINEAR)
+        bg_canvas.paste(speaker_crop, (0, y_dest))
+        out_arr = np.asarray(bg_canvas, dtype=np.float32)
+
     if seg.layout == "split_compare":
         mid = width // 2
         left = out_arr[:, :mid, :]

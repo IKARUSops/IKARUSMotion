@@ -1,0 +1,136 @@
+<template id="b2">
+  <style>
+    #root {
+      position: relative;
+      width: 720px;
+      height: 1280px;
+      overflow: hidden;
+      background: #0C0C10;
+      padding: 64px 48px 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: "Liberation Sans", "DejaVu Sans", sans-serif;
+    }
+    .b2-kicker {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #E3A938;
+    }
+    .b2-headline {
+      margin-top: 22px;
+    }
+    .b2-sans {
+      font-size: 58px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+    .b2-serif {
+      font-family: "Liberation Serif", "DejaVu Serif", Georgia, serif;
+      font-style: italic;
+      font-size: 86px;
+      font-weight: 400;
+      color: #E3A938;
+      line-height: 1.0;
+    }
+    .b2-art {
+      position: relative;
+      width: 100%;
+      height: 540px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .b2-disk {
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      background: #E3A938;
+    }
+    .b2-photo {
+      position: relative;
+      width: 560px;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 18px;
+      filter: grayscale(1) contrast(1.22);
+      border: 3px solid #F7F5F0;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
+    }
+    .b2-tl {
+      position: relative;
+      width: 100%;
+      background: #14141A;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .b2-tl-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .b2-tl-row:last-child { margin-bottom: 0; }
+    .b2-blk {
+      height: 20px;
+      border-radius: 4px;
+      background: #2C2C38;
+    }
+    .b2-blk.acc { background: #E61E32; }
+    .b2-blk.gold { background: #E3A938; }
+    .b2-head {
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      left: 20px;
+      width: 4px;
+      border-radius: 2px;
+      background: #E61E32;
+    }
+  </style>
+  <div id="root" data-composition-id="b2" data-width="720" data-height="1280" data-duration="2.8">
+    <div id="b2-top">
+      <div class="b2-kicker">Style 01 &middot; Documentary Cut</div>
+      <div class="b2-headline">
+        <div class="b2-sans">Real craft beats</div>
+        <div class="b2-serif">cheap templates.</div>
+      </div>
+    </div>
+    <div class="b2-art">
+      <div class="b2-disk" id="b2-disk"></div>
+      <img class="b2-photo" id="b2-photo" src="assets/studio_desk.jpg" alt="" />
+    </div>
+    <div class="b2-tl">
+      <div class="b2-tl-row">
+        <div class="b2-blk acc" style="width:28%;"></div>
+        <div class="b2-blk" style="width:36%;"></div>
+        <div class="b2-blk gold" style="width:36%;"></div>
+      </div>
+      <div class="b2-tl-row">
+        <div class="b2-blk" style="width:45%;"></div>
+        <div class="b2-blk acc" style="width:22%;"></div>
+        <div class="b2-blk" style="width:33%;"></div>
+      </div>
+      <div class="b2-head" id="b2-head"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#b2-top", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, 0.05);
+      tl.fromTo("#b2-disk", { scale: 0.65, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.4)" }, 0.12);
+      tl.fromTo("#b2-photo", { scale: 0.92, y: 24, opacity: 0 }, { scale: 1.02, y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.18);
+      tl.fromTo("#b2-head", { x: 0 }, { x: 560, duration: 2.5, ease: "none" }, 0.1);
+      tl.to("#b2-top, #b2-photo, #b2-disk", { opacity: 0, y: -24, duration: 0.28, ease: "power2.in" }, 2.48);
+      const SLOT_DURATION = 2.8;
+      tl.to({}, { duration: SLOT_DURATION }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["b2"] = tl;
+    })();
+  </script>
+</template>

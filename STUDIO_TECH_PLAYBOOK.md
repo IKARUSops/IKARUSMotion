@@ -364,6 +364,20 @@ python3 -m unittest discover -s tests -v
 - **Zero-API AI Planner (`preview_ui.html`):** Built-in `Copy Prompt for Claude / ChatGPT` + `Load Pasted Plan` (strips markdown code fences and validates segments immediately) alongside theme and `framed_speaker` toggles.
 - **QA & tests:** `33/33` unit tests green (`tests/test_studio_qa_and_retakes.py` + `tests/test_talking_head_harness.py`), storyboard verified visually at `score=98/100`.
 
+## 17. 9-Video Reference Audit (`ref-3` x6 + `ref-4` x3) & Matting License Check (Dec 2026)
+
+Analyzed 9 vertical `9:16` Reels/Shorts (`360x640`, continuous beds with `0.0%` dead air on 8 of 9; `v1`/`v2`/`r4_v1`/`r4_v3` clipped true peaks `+0.2` to `+2.4 dBFS`, and `r4_v2` was quiet at `-27.1 LUFS` — confirming our `-14 LUFS` / `-1.5 dBTP` mastering edge!).
+
+### Patterns Captured into Our `$0` Commercial-Safe Arsenal
+- **`templates/talking_head/` v2.2:** Added **`split_50_50_top_board`** (50/50 vertical explainer: warm `#F7F5F0` or obsidian diagram board top half + face-centered speaker bottom half + mid-seam Bangla/English captions + optional `step_index` / `step_total` step progress rail, adapted from `ref-3` `v5` + `v6`).
+- **`templates/hyperframes_launch/motion_recipes.json` (12 -> 21 recipes):** Added `editorial_monochrome_serif` (`ref-3 v1`), `timeline_monitor_wrapper` (`ref-3 v1/v5`), `text_mask_video_fill` (`ref-3 v3`), `style_grid_showreel_28s` (`ref-3 v4`), `beat_cache_speed_compare` (`ref-3 v5`), `floating_ui_stack_behind_head` (`ref-3 v4`), `triple_before_after_wall` (`ref-4 r4_v1`), `layered_raw_vs_final_reel` (`ref-4 r4_v2`), and `red_ribbon_recap_opener` (`ref-4 r4_v3`, original Signal Vermilion opener with zero streaming-brand trademarks).
+- **`templates/variety_showreel/` -> `docs/assets/demo_variety_showreel.mp4`:** Rendered a **`25.0s` `720x1280` `30fps` 8-beat vertical flagship showreel** (`av_diff=0.0s`, **`-13.9 LUFS` / `-1.4 dBFS` TP**, `8/8` slot holds, `55/55` WCAG contrast checks, `0` findings in `scripts/video_qa.py`) + bundled `assets/mukti.ttf` (`MuktiLocal` `@font-face`) for reliable offline Bangla conjunct shaping in HyperFrames + poster `docs/assets/poster_variety_showreel.jpg`.
+
+### Verified Late-2026 Background Matting / Text-Behind-Head Licenses
+- **SAFE (commercial OK):** **`ZHKKKe/MODNet`** (**Apache-2.0**, code + weights), **`ZhengPeng7/BiRefNet` / `BiRefNet-V2`** (**MIT**, code + weights; `lite` ~`2.0 GB` VRAM), **`Google MediaPipe Selfie Segmentation`** (**Apache-2.0**, real-time CPU), **`xuebinqin/U-2-Net`** (**Apache-2.0**).
+- **BLOCKED / Caution:** **`rembg` default `bria-rmbg` (`RMBG 2.0` / `RMBG 3.0`)** is **CC BY-NC 4.0** (non-commercial — NEVER use in paid work!); **`PeterL1n/RobustVideoMatting` (RVM)** is **GPL-3.0** (do not redistribute in closed-source bundles).
+
+
 
 
 

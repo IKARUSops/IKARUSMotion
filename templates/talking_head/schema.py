@@ -15,6 +15,7 @@ LayoutMode = Literal[
     "broll_cutaway",
     "split_compare",
     "corner_image",
+    "split_50_50_top_board",
 ]
 
 CardType = Literal[
@@ -141,6 +142,8 @@ class EdlSegment(BaseModel):
     broll_path: str = ""
     broll_focus: Optional[list[float]] = None  # [x0, y0, x1, y1] normalized 0..1
     image_need: str = ""  # Editorial drop-zone description when photo is pending
+    step_index: Optional[int] = Field(default=None, ge=1, le=9)
+    step_total: Optional[int] = Field(default=None, ge=2, le=9)
     sfx: SfxName = "swoosh"
 
 
